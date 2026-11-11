@@ -219,6 +219,7 @@ To uninstall, stop the service, remove the extension, and delete `~/.browser-tab
 
 ## Documentation
 
+- [API reference web page](docs/api.html) — open locally in a browser; no server required
 - [Architecture and security](docs/architecture.md)
 - [Development, testing, and releases](docs/development.md)
 - [Project scope](docs/project.md)
