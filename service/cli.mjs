@@ -19,6 +19,9 @@ import { join } from "node:path";
 import { createService } from "./server.mjs";
 import { createPiModel } from "./pi-model.mjs";
 import { createOrganizationPlanner } from "./organization-planner.mjs";
+import { createCategoryPlanner } from "./organization-classifier.mjs";
+import { loadCategoryConfig } from "./organization-categories.mjs";
+import { createClassificationCache } from "./classification-cache.mjs";
 import { getDataDir, loadOrCreateCredential } from "./credential.mjs";
 import { DEFAULT_SERVICE_PORT, PROTOCOL_VERSION } from "../extension/protocol.js";
 
@@ -143,6 +146,23 @@ async function cmdStart() {
   await runService();
 }
 
+// BROWSER_TABS_ORGANIZER selects the planner: "categories" (default) sorts
+// tabs into the fixed category list; "freeform" is the original planner that
+// follows the popup's preferences text.
+async function createPlanner() {
+  // Per-session model deadline: the whole job in freeform mode, one batch in
+  // categories mode. Defaults to 90 s.
+  const openModel = createPiModel({ timeoutMs: Number(process.env.BROWSER_TABS_MODEL_TIMEOUT_MS) || undefined });
+  const mode = process.env.BROWSER_TABS_ORGANIZER || "categories";
+  if (mode === "freeform") return createOrganizationPlanner({ openModel });
+  if (mode !== "categories") throw new Error(`Unknown BROWSER_TABS_ORGANIZER: ${mode}`);
+  return createCategoryPlanner({
+    openModel,
+    config: await loadCategoryConfig(dataDir),
+    cache: createClassificationCache({ path: join(dataDir, "classification-cache.json") }),
+  });
+}
+
 async function runService() {
   const port = Number(process.env.BROWSER_TABS_PORT) || DEFAULT_PORT;
 
@@ -163,10 +183,7 @@ async function runService() {
     port,
     host: "127.0.0.1",
     onControlStop: shutdown,
-    // Whole-job model deadline (setup plus both attempts); defaults to 90 s.
-    planOrganization: createOrganizationPlanner({ openModel: createPiModel({
-      timeoutMs: Number(process.env.BROWSER_TABS_MODEL_TIMEOUT_MS) || undefined,
-    }) }),
+    planOrganization: await createPlanner(),
   });
   const address = await service.listen();
 

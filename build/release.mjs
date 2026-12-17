@@ -88,6 +88,9 @@ const SOURCE_FILES = [
   "service/organization-executor.mjs",
   "service/organization-jobs.mjs",
   "service/organization-timing.mjs",
+  "service/organization-categories.mjs",
+  "service/organization-classifier.mjs",
+  "service/classification-cache.mjs",
   "service/cli.mjs",
   "service/credential.mjs",
 ];

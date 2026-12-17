@@ -50,6 +50,8 @@ The service listens on `http://127.0.0.1:8743`. The extension can only reach tha
 
 - `credential` — the pairing token (user-only permissions)
 - `service.port`, `service.pid` — written while the service runs, removed on stop
+- `categories.json` — optional category and host rule overrides for toolbar organization
+- `classification-cache.json` — category labels keyed by hashed page identity; delete it while the service is stopped to reset
 
 `status` and `stop` find the service by probing the recorded port; `stop` asks the service to shut itself down through the authenticated `POST /control/stop`.
 
@@ -196,7 +198,9 @@ Not supported: moving tabs between windows, moving a whole group to another wind
 
 The toolbar preserves pinned tabs and existing memberships. A bounded JSON plan accounts for every eligible tab exactly once: create a group, add to an existing group, or leave ungrouped. Full validation and at most one correction precede any mutation. The executor rechecks state before each change and after the last; failures stop with readback, never retry or rollback. Multiple writes are not atomic.
 
-The Pi SDK uses global config/auth, with `BROWSER_TABS_AGENT_MODEL=openai/gpt-6-luna` by default. Only pre-inference unavailability permits fallback to the current global default, with a visible warning and thinking off required. No agent sessions, tools, shell, extensions, or Pi Web are used. URL credentials, queries, and fragments are stripped, but titles and paths still reach the provider. Jobs are memory-only: four active globally, one per window, 100 retained; a restart yields `unknown_job`, not replay.
+By default tabs are sorted into a fixed list of categories: host rules and a label cache settle most tabs, and the model labels the rest from the closed list in parallel batches without ever seeing tab IDs. `BROWSER_TABS_ORGANIZER=freeform` restores the planner that follows the popup's preferences text. Category names, colours and host rules can be overridden in `~/.browser-tabs/categories.json`.
+
+The Pi SDK uses global config/auth, with `BROWSER_TABS_AGENT_MODEL=openai/gpt-6-luna` by default. Only pre-inference unavailability permits fallback to the current global default, with a visible warning and thinking off required. No agent sessions, tools, shell, extensions, or Pi Web are used. URL credentials, queries, and fragments are stripped, but titles and paths still reach the provider. In category mode the one exception is the search text (`q`) of a recognised search-results page (Google, Bing, DuckDuckGo, Kagi, Brave Search), which is sent because it is what the page is about. Jobs are memory-only: four active globally, one per window, 100 retained; a restart yields `unknown_job`, not replay.
 
 The Luna-backed service is active. The updated extension is built; its reload in the user browser remains unverified. See [toolbar organization](docs/toolbar-agent.md) for the contract and limits.
 
