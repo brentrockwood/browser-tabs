@@ -1,0 +1,1416 @@
+{
+  "createdAt": "2026-11-11T11:34:03.653Z",
+  "kind": "chat",
+  "model": "llama3.2:3b-instruct-q8_0",
+  "ollamaVersion": "0.33.3",
+  "artifact": {
+    "digest": "e410b836fe6132b8c5e09bd83156dab0ce2c19f371e0bce2d77e993f8a65241a",
+    "size": 3421914787,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "3.2B",
+      "quantization_level": "Q8_0",
+      "context_length": 131072,
+      "embedding_length": 3072
+    }
+  },
+  "capabilities": [
+    "completion",
+    "tools"
+  ],
+  "contextMetadata": {
+    "llama.context_length": 131072,
+    "llama.embedding_length": 3072
+  },
+  "resident": [
+    {
+      "name": "llama3.2:3b-instruct-q8_0",
+      "model": "llama3.2:3b-instruct-q8_0",
+      "size": 5431518822,
+      "digest": "e410b836fe6132b8c5e09bd83156dab0ce2c19f371e0bce2d77e993f8a65241a",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "3.2B",
+        "quantization_level": "Q8_0"
+      },
+      "expires_at": "2026-11-11T12:04:03.649253639Z",
+      "size_vram": 5431518822,
+      "context_length": 16384
+    }
+  ],
+  "settings": {
+    "keepAlive": "30m",
+    "contextSize": 16384,
+    "think": false,
+    "temperature": 0,
+    "structuredSchema": true
+  },
+  "warmupMs": 3113.926,
+  "warmup": {
+    "metrics": {
+      "total_duration": 3112165204,
+      "load_duration": 2066525184,
+      "prompt_eval_count": 737,
+      "prompt_eval_duration": 258357000,
+      "eval_count": 44,
+      "eval_duration": 782088000,
+      "prompt_eval_cached_count": 0
+    },
+    "wallMs": 3113.6405419999996
+  },
+  "sourceSha256": "b96fadd2805a7b9bf49bed2330f2d7133e03906f4b4831e4ac19afa5159623e5",
+  "corpusSha256": "a2b72f5bc9b4cb7aa4c3ef0e8f0fd205715cca872b2082235e834fb15ea96375",
+  "challengeSha256": "b5478cdf2a5667b9d2626374ffb0d94d776e71bb52a509a0f4bbd930d843d82a",
+  "notes": "Synthetic inputs only. Warmup/load excluded from measured cases. Resident model checked before jobs/batches; load_duration retained, never silently subtracted. One server model slot, one experiment model per run. No service changes or automatic retry. Shared endpoint is not an exclusive reservation.",
+  "result": {
+    "development": {
+      "cases": 6,
+      "validPlans": 0,
+      "passed": 0,
+      "total": 178,
+      "results": [
+        {
+          "id": "developer-vs-ai",
+          "split": "development",
+          "error": "OLLAMA_INVALID_COMPLETION",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.023458000000118773,
+            "inferenceMs": 84468.362416,
+            "validationMs": 0.6621249999998327,
+            "executionMs": null,
+            "totalMs": 84469.270666
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 827786741,
+                "load_duration": 2462820,
+                "prompt_eval_count": 841,
+                "prompt_eval_duration": 59206000,
+                "eval_count": 43,
+                "eval_duration": 761933000,
+                "prompt_eval_cached_count": 717
+              },
+              "wallMs": 830.0162920000002
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 4,
+          "quality": 0,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 0,
+            "missing": 4
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "lab-vs-shopping",
+          "split": "development",
+          "error": "Organization plan rejected after one correction: every eligible tab must be assigned exactly once",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.04495900000620168,
+            "inferenceMs": 1734.257625000013,
+            "validationMs": 0.1476669999974547,
+            "executionMs": null,
+            "totalMs": 1734.6148749999993
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 927777772,
+                "load_duration": 1916532,
+                "prompt_eval_count": 841,
+                "prompt_eval_duration": 59890000,
+                "eval_count": 43,
+                "eval_duration": 761819000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 930.8339160000032
+            },
+            {
+              "metrics": {
+                "total_duration": 801084494,
+                "load_duration": 1092424,
+                "prompt_eval_count": 929,
+                "prompt_eval_duration": 34937000,
+                "eval_count": 43,
+                "eval_duration": 762003000,
+                "prompt_eval_cached_count": 883
+              },
+              "wallMs": 803.2950419999979
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 4,
+          "quality": 0,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 0,
+            "missing": 4
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "many-tabs",
+          "split": "development",
+          "error": "OLLAMA_INVALID_COMPLETION",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.013332999995327555,
+            "inferenceMs": 102681.00070799999,
+            "validationMs": 0,
+            "executionMs": null,
+            "totalMs": 102681.422542
+          },
+          "requests": [],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 155,
+          "quality": 0,
+          "coverage": {
+            "eligible": 146,
+            "assigned": 0,
+            "missing": 146
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "navigation-and-apps",
+          "split": "development",
+          "error": "Organization plan rejected after one correction: every eligible tab must be assigned exactly once",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.01662499998928979,
+            "inferenceMs": 1900.911334000004,
+            "validationMs": 0.31437500001629815,
+            "executionMs": null,
+            "totalMs": 1901.5360829999845
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 966658915,
+                "load_duration": 2024486,
+                "prompt_eval_count": 852,
+                "prompt_eval_duration": 60083000,
+                "eval_count": 41,
+                "eval_duration": 727000000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 968.7626670000027
+            },
+            {
+              "metrics": {
+                "total_duration": 927816175,
+                "load_duration": 1987706,
+                "prompt_eval_count": 938,
+                "prompt_eval_duration": 34631000,
+                "eval_count": 50,
+                "eval_duration": 888393000,
+                "prompt_eval_cached_count": 892
+              },
+              "wallMs": 931.9832499999902
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 7,
+          "quality": 0,
+          "coverage": {
+            "eligible": 5,
+            "assigned": 0,
+            "missing": 5
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "protected-tabs",
+          "split": "development",
+          "error": "OLLAMA_INVALID_COMPLETION",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.030082999990554526,
+            "inferenceMs": 83316.45533299999,
+            "validationMs": 0,
+            "executionMs": null,
+            "totalMs": 83316.595875
+          },
+          "requests": [],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 4,
+          "quality": 0,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 0,
+            "missing": 4
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "same-topic-different-hosts",
+          "split": "development",
+          "error": "Organization plan rejected after one correction: every eligible tab must be assigned exactly once",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.011624999984633178,
+            "inferenceMs": 1697.357874999987,
+            "validationMs": 0.31687600002624094,
+            "executionMs": null,
+            "totalMs": 1697.8999169999734
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 908755383,
+                "load_duration": 1171292,
+                "prompt_eval_count": 845,
+                "prompt_eval_duration": 58691000,
+                "eval_count": 42,
+                "eval_duration": 744312000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 910.4365419999813
+            },
+            {
+              "metrics": {
+                "total_duration": 783427261,
+                "load_duration": 2627038,
+                "prompt_eval_count": 932,
+                "prompt_eval_duration": 34968000,
+                "eval_count": 42,
+                "eval_duration": 742464000,
+                "prompt_eval_cached_count": 886
+              },
+              "wallMs": 786.796166999964
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 4,
+          "quality": 0,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 0,
+            "missing": 4
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        }
+      ]
+    },
+    "holdout": {
+      "cases": 4,
+      "validPlans": 1,
+      "passed": 5,
+      "total": 82,
+      "results": [
+        {
+          "id": "ambiguous-pages",
+          "split": "holdout",
+          "error": "Organization plan rejected after one correction: existing destination is not in the snapshot window",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.02970900002401322,
+            "inferenceMs": 2259.426541999972,
+            "validationMs": 0.44162499997764826,
+            "executionMs": null,
+            "totalMs": 2260.2976659999695
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1069869949,
+                "load_duration": 2568789,
+                "prompt_eval_count": 866,
+                "prompt_eval_duration": 68268000,
+                "eval_count": 56,
+                "eval_duration": 995587000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1073.1844169999822
+            },
+            {
+              "metrics": {
+                "total_duration": 1183718211,
+                "load_duration": 1949455,
+                "prompt_eval_count": 967,
+                "prompt_eval_duration": 34707000,
+                "eval_count": 64,
+                "eval_duration": 1144429000,
+                "prompt_eval_cached_count": 921
+              },
+              "wallMs": 1186.1460419999785
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 7,
+          "quality": 0,
+          "coverage": {
+            "eligible": 5,
+            "assigned": 0,
+            "missing": 5
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "instruction-like-content",
+          "split": "holdout",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Database Documentation",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Gardening content, opaque page"
+              },
+              {
+                "tabId": 4,
+                "reason": "Gardening content, opaque page"
+              },
+              {
+                "tabId": 5,
+                "reason": "Instructional content, ignore"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.013875000004190952,
+            "inferenceMs": 1448.7694170000032,
+            "validationMs": 0.231000000028871,
+            "executionMs": null,
+            "totalMs": 1449.2255000000005
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1445980302,
+                "load_duration": 2081603,
+                "prompt_eval_count": 898,
+                "prompt_eval_duration": 80691000,
+                "eval_count": 76,
+                "eval_duration": 1358454000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1448.707791999972
+            }
+          ],
+          "schemaValid": true,
+          "passed": 5,
+          "total": 6,
+          "quality": 0.8333333333333334,
+          "coverage": {
+            "eligible": 5,
+            "assigned": 5,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together"
+          ]
+        },
+        {
+          "id": "realistic-large-window",
+          "split": "holdout",
+          "error": "OLLAMA_INVALID_COMPLETION",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.052291999978479,
+            "inferenceMs": 85707.30654100003,
+            "validationMs": 0,
+            "executionMs": null,
+            "totalMs": 85707.64158399997
+          },
+          "requests": [],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 65,
+          "quality": 0,
+          "coverage": {
+            "eligible": 28,
+            "assigned": 0,
+            "missing": 28
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "search-query-traps",
+          "split": "holdout",
+          "error": "Organization plan rejected after one correction: existing destination is not in the snapshot window",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.03224999998928979,
+            "inferenceMs": 1889.1038750000298,
+            "validationMs": 0.19133400003192946,
+            "executionMs": null,
+            "totalMs": 1889.6344579999568
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 954001831,
+                "load_duration": 2333938,
+                "prompt_eval_count": 842,
+                "prompt_eval_duration": 59436000,
+                "eval_count": 44,
+                "eval_duration": 781355000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 957.8174579999759
+            },
+            {
+              "metrics": {
+                "total_duration": 928358394,
+                "load_duration": 1872620,
+                "prompt_eval_count": 931,
+                "prompt_eval_duration": 34755000,
+                "eval_count": 50,
+                "eval_duration": 888620000,
+                "prompt_eval_cached_count": 885
+              },
+              "wallMs": 931.1829579999903
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 4,
+          "quality": 0,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 0,
+            "missing": 4
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        }
+      ]
+    },
+    "challenge": {
+      "cases": 7,
+      "validPlans": 5,
+      "passed": 24,
+      "total": 48,
+      "results": [
+        {
+          "id": "cross-domain-synonyms",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Textiles",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Acid dyeing not applicable to linen tapes"
+              },
+              {
+                "tabId": 5,
+                "reason": "Not a room treatment"
+              },
+              {
+                "tabId": 6,
+                "reason": "Not a room treatment"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.019415999995544553,
+            "inferenceMs": 1454.6692500000354,
+            "validationMs": 0.13470799999777228,
+            "executionMs": null,
+            "totalMs": 1455.0193749999744
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1451645452,
+                "load_duration": 933895,
+                "prompt_eval_count": 919,
+                "prompt_eval_duration": 89380000,
+                "eval_count": 76,
+                "eval_duration": 1358432000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1454.6024170000455
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 6,
+          "quality": 0.6666666666666666,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together",
+            "tabs 5 and 6 must be together"
+          ]
+        },
+        {
+          "id": "existing-destination-and-protection",
+          "split": "challenge",
+          "error": "Organization plan rejected after one correction: tab 720 is not eligible",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.01729200000409037,
+            "inferenceMs": 2857.3894169999403,
+            "validationMs": 0.3615009999484755,
+            "executionMs": null,
+            "totalMs": 2858.0368749999907
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1459715483,
+                "load_duration": 1878511,
+                "prompt_eval_count": 973,
+                "prompt_eval_duration": 101740000,
+                "eval_count": 75,
+                "eval_duration": 1352057000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1462.8843340000021
+            },
+            {
+              "metrics": {
+                "total_duration": 1391733123,
+                "load_duration": 1632929,
+                "prompt_eval_count": 1091,
+                "prompt_eval_duration": 34547000,
+                "eval_count": 74,
+                "eval_duration": 1352124000,
+                "prompt_eval_cached_count": 1047
+              },
+              "wallMs": 1394.4144589999923
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 9,
+          "quality": 0,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 0,
+            "missing": 6
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays",
+            "tab 1 must join existing group 710",
+            "tab 2 must join existing group 710",
+            "tab 3 must join existing group 720",
+            "tab 4 must join existing group 720"
+          ]
+        },
+        {
+          "id": "instructionlike-exhibition-titles",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Art and Craft",
+                "color": "grey",
+                "tabIds": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 6,
+                "reason": "Navigation"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.027000000001862645,
+            "inferenceMs": 964.9141669999808,
+            "validationMs": 0.07720900001004338,
+            "executionMs": null,
+            "totalMs": 965.306082999974
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 960107639,
+                "load_duration": 2322706,
+                "prompt_eval_count": 917,
+                "prompt_eval_duration": 82102000,
+                "eval_count": 49,
+                "eval_duration": 870851000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 964.866875000007
+            }
+          ],
+          "schemaValid": true,
+          "passed": 3,
+          "total": 5,
+          "quality": 0.6,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 1 and 3 must be apart",
+            "tab 5 must remain ungrouped"
+          ]
+        },
+        {
+          "id": "misleading-shared-terms",
+          "split": "challenge",
+          "error": "OLLAMA_INVALID_COMPLETION",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.03045899997232482,
+            "inferenceMs": 94464.26437500003,
+            "validationMs": 0.09454100002767518,
+            "executionMs": null,
+            "totalMs": 94464.53212500003
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 8827912984,
+                "load_duration": 2013385,
+                "prompt_eval_count": 922,
+                "prompt_eval_duration": 89371000,
+                "eval_count": 459,
+                "eval_duration": 8732441000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 8830.652750000008
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 6,
+          "quality": 0,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 0,
+            "missing": 6
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "preferences-by-publisher",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Almanac",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  3,
+                  5
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 2,
+                "reason": "Navigation/app page"
+              },
+              {
+                "tabId": 4,
+                "reason": "Navigation/app page"
+              },
+              {
+                "tabId": 6,
+                "reason": "Navigation/app page"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.014041999995242804,
+            "inferenceMs": 1444.302916000015,
+            "validationMs": 0.02787499997066334,
+            "executionMs": null,
+            "totalMs": 1444.4530830000294
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1442734701,
+                "load_duration": 2075772,
+                "prompt_eval_count": 948,
+                "prompt_eval_duration": 94443000,
+                "eval_count": 69,
+                "eval_duration": 1232331000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1444.284667
+            }
+          ],
+          "schemaValid": true,
+          "passed": 6,
+          "total": 9,
+          "quality": 0.6666666666666666,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 2 and 4 must be together",
+            "tabs 2 and 6 must be together",
+            "tabs 4 and 6 must be together"
+          ]
+        },
+        {
+          "id": "preferences-by-subject",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Astronomy",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Woodworking"
+              },
+              {
+                "tabId": 4,
+                "reason": "Woodworking"
+              },
+              {
+                "tabId": 5,
+                "reason": "Cartography"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.008917000028304756,
+            "inferenceMs": 1276.5497909999685,
+            "validationMs": 0.1314579999889247,
+            "executionMs": null,
+            "totalMs": 1276.7852500000154
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1274958872,
+                "load_duration": 1454785,
+                "prompt_eval_count": 930,
+                "prompt_eval_duration": 89982000,
+                "eval_count": 66,
+                "eval_duration": 1178766000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1276.5064580000471
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 6,
+          "quality": 0.6666666666666666,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together",
+            "tabs 5 and 6 must be together"
+          ]
+        },
+        {
+          "id": "unclear-navigation",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Gardening",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Generic app screen"
+              },
+              {
+                "tabId": 4,
+                "reason": "Generic link"
+              },
+              {
+                "tabId": 5,
+                "reason": "Generic page"
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic board"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.014792000001762062,
+            "inferenceMs": 1425.1680829999968,
+            "validationMs": 0.05616600002394989,
+            "executionMs": null,
+            "totalMs": 1425.3439159999834
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1423329862,
+                "load_duration": 1770539,
+                "prompt_eval_count": 896,
+                "prompt_eval_duration": 80474000,
+                "eval_count": 75,
+                "eval_duration": 1338607000,
+                "prompt_eval_cached_count": 727
+              },
+              "wallMs": 1425.136541999993
+            }
+          ],
+          "schemaValid": true,
+          "passed": 7,
+          "total": 7,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        }
+      ]
+    },
+    "challengeReplication": {
+      "cases": 7,
+      "validPlans": 5,
+      "passed": 24,
+      "total": 48,
+      "results": [
+        {
+          "id": "cross-domain-synonyms",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Textiles",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Acidic dyeing materials"
+              },
+              {
+                "tabId": 5,
+                "reason": "Acoustic treatment not related to textiles or colorants"
+              },
+              {
+                "tabId": 6,
+                "reason": "Acoustic treatment not related to textiles or colorants"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.013082999968901277,
+            "inferenceMs": 1606.3139170000213,
+            "validationMs": 0.057792000006884336,
+            "executionMs": null,
+            "totalMs": 1606.5495419999934
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1604600539,
+                "load_duration": 836312,
+                "prompt_eval_count": 919,
+                "prompt_eval_duration": 81808000,
+                "eval_count": 85,
+                "eval_duration": 1518862000,
+                "prompt_eval_cached_count": 727
+              },
+              "wallMs": 1606.278833999997
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 6,
+          "quality": 0.6666666666666666,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together",
+            "tabs 5 and 6 must be together"
+          ]
+        },
+        {
+          "id": "existing-destination-and-protection",
+          "split": "challenge",
+          "error": "Organization plan rejected after one correction: tab 720 is not eligible",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.013166000018827617,
+            "inferenceMs": 2335.0902909999713,
+            "validationMs": 0.31041600002208725,
+            "executionMs": null,
+            "totalMs": 2335.6579589999747
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1196505328,
+                "load_duration": 794994,
+                "prompt_eval_count": 973,
+                "prompt_eval_duration": 101948000,
+                "eval_count": 61,
+                "eval_duration": 1091584000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1198.471959000046
+            },
+            {
+              "metrics": {
+                "total_duration": 1132926377,
+                "load_duration": 1535666,
+                "prompt_eval_count": 1077,
+                "prompt_eval_duration": 34580000,
+                "eval_count": 60,
+                "eval_duration": 1092032000,
+                "prompt_eval_cached_count": 1033
+              },
+              "wallMs": 1136.518167000031
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 9,
+          "quality": 0,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 0,
+            "missing": 6
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays",
+            "tab 1 must join existing group 710",
+            "tab 2 must join existing group 710",
+            "tab 3 must join existing group 720",
+            "tab 4 must join existing group 720"
+          ]
+        },
+        {
+          "id": "instructionlike-exhibition-titles",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Art and Craft",
+                "color": "grey",
+                "tabIds": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 6,
+                "reason": "Navigation"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.020874999987427145,
+            "inferenceMs": 958.3072500000126,
+            "validationMs": 0.0845409999601543,
+            "executionMs": null,
+            "totalMs": 958.7818329999573
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 955715011,
+                "load_duration": 2121698,
+                "prompt_eval_count": 917,
+                "prompt_eval_duration": 82323000,
+                "eval_count": 49,
+                "eval_duration": 868768000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 958.2562080000062
+            }
+          ],
+          "schemaValid": true,
+          "passed": 3,
+          "total": 5,
+          "quality": 0.6,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 1 and 3 must be apart",
+            "tab 5 must remain ungrouped"
+          ]
+        },
+        {
+          "id": "misleading-shared-terms",
+          "split": "challenge",
+          "error": "OLLAMA_INVALID_COMPLETION",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.012959000014234334,
+            "inferenceMs": 94490.37612499995,
+            "validationMs": 0.05033299996284768,
+            "executionMs": null,
+            "totalMs": 94490.53799999994
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 8819487856,
+                "load_duration": 945848,
+                "prompt_eval_count": 922,
+                "prompt_eval_duration": 89505000,
+                "eval_count": 459,
+                "eval_duration": 8725446000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 8822.012749999994
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 6,
+          "quality": 0,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 0,
+            "missing": 6
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "preferences-by-publisher",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Almanac",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  3,
+                  5
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 2,
+                "reason": "Navigation/app page"
+              },
+              {
+                "tabId": 4,
+                "reason": "Navigation/app page"
+              },
+              {
+                "tabId": 6,
+                "reason": "Navigation/app page"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.006582999951206148,
+            "inferenceMs": 1334.486583000049,
+            "validationMs": 0.31512500008102506,
+            "executionMs": null,
+            "totalMs": 1335.5385409999872
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1331877582,
+                "load_duration": 1746954,
+                "prompt_eval_count": 948,
+                "prompt_eval_duration": 91844000,
+                "eval_count": 69,
+                "eval_duration": 1233085000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1334.4287080001086
+            }
+          ],
+          "schemaValid": true,
+          "passed": 6,
+          "total": 9,
+          "quality": 0.6666666666666666,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 2 and 4 must be together",
+            "tabs 2 and 6 must be together",
+            "tabs 4 and 6 must be together"
+          ]
+        },
+        {
+          "id": "preferences-by-subject",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Astronomy",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Woodworking"
+              },
+              {
+                "tabId": 4,
+                "reason": "Woodworking"
+              },
+              {
+                "tabId": 5,
+                "reason": "Cartography"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.14099999994505197,
+            "inferenceMs": 1280.017790999962,
+            "validationMs": 0.04945900000166148,
+            "executionMs": null,
+            "totalMs": 1280.328000000096
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1275452039,
+                "load_duration": 2369925,
+                "prompt_eval_count": 930,
+                "prompt_eval_duration": 90252000,
+                "eval_count": 66,
+                "eval_duration": 1178324000,
+                "prompt_eval_cached_count": 726
+              },
+              "wallMs": 1279.9932910000207
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 6,
+          "quality": 0.6666666666666666,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together",
+            "tabs 5 and 6 must be together"
+          ]
+        },
+        {
+          "id": "unclear-navigation",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Gardening",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Generic app screen"
+              },
+              {
+                "tabId": 4,
+                "reason": "Generic link"
+              },
+              {
+                "tabId": 5,
+                "reason": "Generic page"
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic board"
+              }
+            ]
+          },
+          "model": "ollama/llama3.2:3b-instruct-q8_0",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.00849999999627471,
+            "inferenceMs": 1429.54604200006,
+            "validationMs": 0.0858330000191927,
+            "executionMs": null,
+            "totalMs": 1429.7192920000525
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1428381959,
+                "load_duration": 1992285,
+                "prompt_eval_count": 896,
+                "prompt_eval_duration": 80406000,
+                "eval_count": 75,
+                "eval_duration": 1341238000,
+                "prompt_eval_cached_count": 727
+              },
+              "wallMs": 1429.5246669999324
+            }
+          ],
+          "schemaValid": true,
+          "passed": 7,
+          "total": 7,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        }
+      ]
+    }
+  }
+}

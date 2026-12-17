@@ -2,7 +2,7 @@
 
 Browser Tabs is a small local interface to your browser. A WebExtension talks to a Node.js service on `127.0.0.1`, and local programs call that service over HTTP to list windows, tabs, and tab groups, read a tab's rendered text, query history, create and pin tabs, and organize tab groups.
 
-Everything stays on your machine. There is one pairing token, no database, and no model integration.
+The browser API runs locally, with one pairing token and no database. The toolbar popup can also organize one window through a service-owned job: a tool-free model proposes groups, and validated code applies them. Compact browser metadata is sent to the configured model provider. See [Toolbar agent setup](docs/toolbar-agent.md).
 
 ## Requirements
 
@@ -30,7 +30,7 @@ Start the service and pair the extension:
 npm run service -- start
 ```
 
-The first start prints a pairing token. Paste it into the extension's options page and save. The extension then connects to `ws://127.0.0.1:8743/extension`. The same token authenticates every API request; there are no other credentials or permission levels.
+The first start prints a pairing token. Paste it into the extension's options page and save. The extension then connects to `ws://127.0.0.1:8743/extension`. The same token authenticates every API request; there are no other browser API credentials or permission levels. Toolbar planning uses the existing global Pi model authentication separately.
 
 The token is printed only when it is created. Show it again with:
 
@@ -82,7 +82,7 @@ curl -H "Authorization: Bearer $TOKEN" -H "X-Protocol-Version: 7" \
   http://127.0.0.1:8743/api/browser.list_windows
 ```
 
-The API has ten methods. Reads use `GET /api/<method>` with query parameters; changes use `POST /api/<method>` with a JSON body. Any other path, or the wrong HTTP method for a name, is `404 not_found`.
+The browser API has ten methods. The separate [agent submission endpoint](docs/toolbar-agent.md#submission-contract) starts asynchronous organization jobs; `GET /agent/status?jobId=...` reports progress. Neither route changes the ten browser methods. Reads use `GET /api/<method>` with query parameters; changes use `POST /api/<method>` with a JSON body. Any other path, or the wrong HTTP method for a name, is `404 not_found`.
 
 | Method | Request |
 | --- | --- |
@@ -192,6 +192,14 @@ Not supported: moving tabs between windows, moving a whole group to another wind
 | 503 | `disconnected`, `service_shutting_down` |
 | 504 | `request_timeout` (10 seconds) |
 
+## Toolbar organization
+
+The toolbar preserves pinned tabs and existing memberships. A bounded JSON plan accounts for every eligible tab exactly once: create a group, add to an existing group, or leave ungrouped. Full validation and at most one correction precede any mutation. The executor rechecks state before each change and after the last; failures stop with readback, never retry or rollback. Multiple writes are not atomic.
+
+The Pi SDK uses global config/auth, with `BROWSER_TABS_AGENT_MODEL=openai/gpt-6-luna` by default. Only pre-inference unavailability permits fallback to the current global default, with a visible warning and thinking off required. No agent sessions, tools, shell, extensions, or Pi Web are used. URL credentials, queries, and fragments are stripped, but titles and paths still reach the provider. Jobs are memory-only: four active globally, one per window, 100 retained; a restart yields `unknown_job`, not replay.
+
+The Luna-backed service is active. The updated extension is built; its reload in the user browser remains unverified. See [toolbar organization](docs/toolbar-agent.md) for the contract and limits.
+
 ## Browser support
 
 | | Chrome / Chromium | Firefox |
@@ -219,6 +227,8 @@ To uninstall, stop the service, remove the extension, and delete `~/.browser-tab
 
 ## Documentation
 
+- [API reference web page](docs/api.html) — open locally in a browser; no server required
+- [Toolbar agent setup](docs/toolbar-agent.md) — organization jobs, model choice, privacy, and fallback warnings
 - [Architecture and security](docs/architecture.md)
 - [Development, testing, and releases](docs/development.md)
 - [Project scope](docs/project.md)

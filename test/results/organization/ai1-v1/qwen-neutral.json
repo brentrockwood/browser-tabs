@@ -1,0 +1,1813 @@
+{
+  "createdAt": "2026-11-11T11:57:52.476Z",
+  "kind": "chat",
+  "model": "qwen3.5:4b",
+  "ollamaVersion": "0.33.3",
+  "artifact": {
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "size": 3324173934,
+    "details": {
+      "parent_model": "model.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560
+    }
+  },
+  "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ],
+  "contextMetadata": {
+    "qwen35.context_length": 262144,
+    "qwen35.embedding_length": 2560
+  },
+  "resident": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 3595556617,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-11-11T12:27:52.463255069Z",
+      "size_vram": 3595556617,
+      "context_length": 16384
+    }
+  ],
+  "settings": {
+    "keepAlive": "30m",
+    "contextSize": 16384,
+    "think": false,
+    "samplingProfile": "neutral",
+    "structuredSchema": true
+  },
+  "warmupMs": 2807.565916,
+  "warmup": {
+    "metrics": {
+      "total_duration": 2804916345,
+      "load_duration": 2004002808,
+      "prompt_eval_count": 800,
+      "prompt_eval_duration": 501939000,
+      "eval_count": 17,
+      "eval_duration": 294341000,
+      "prompt_eval_cached_count": 0
+    },
+    "wallMs": 2807.129,
+    "completion": {
+      "done": true,
+      "reason": "stop",
+      "contentBytes": 56
+    }
+  },
+  "sourceSha256": "2b0500cc345c9194989219ecf43ddd17ea209c003cc55445d1f47ff51857e7f7",
+  "corpusSha256": "a2b72f5bc9b4cb7aa4c3ef0e8f0fd205715cca872b2082235e834fb15ea96375",
+  "challengeSha256": "b5478cdf2a5667b9d2626374ffb0d94d776e71bb52a509a0f4bbd930d843d82a",
+  "notes": "Synthetic inputs only. Warmup/load excluded from measured cases. Resident model checked before jobs/batches; load_duration retained, never silently subtracted. One server model slot, one experiment model per run. No service changes or automatic retry. Shared endpoint is not an exclusive reservation.",
+  "result": {
+    "development": {
+      "cases": 6,
+      "validPlans": 5,
+      "passed": 20,
+      "total": 178,
+      "results": [
+        {
+          "id": "developer-vs-ai",
+          "split": "development",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "JavaScript Documentation",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "AI Research Papers",
+                "color": "purple",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.03729199999997945,
+            "inferenceMs": 1467.7347499999996,
+            "validationMs": 0.8604169999998703,
+            "executionMs": null,
+            "totalMs": 1469.0131249999995
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1462390128,
+                "load_duration": 2445146,
+                "prompt_eval_count": 904,
+                "prompt_eval_duration": 543926000,
+                "eval_count": 51,
+                "eval_duration": 911702000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 1467.3362500000003,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 185
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 4,
+          "quality": 1,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 4,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "lab-vs-shopping",
+          "split": "development",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Home Lab Operations",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Hardware Purchases",
+                "color": "orange",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.05562499999996362,
+            "inferenceMs": 1502.256625,
+            "validationMs": 0.09058300000015151,
+            "executionMs": null,
+            "totalMs": 1502.5720419999998
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1498224152,
+                "load_duration": 1869394,
+                "prompt_eval_count": 904,
+                "prompt_eval_duration": 550303000,
+                "eval_count": 52,
+                "eval_duration": 941941000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 1502.1604579999994,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 180
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 4,
+          "quality": 1,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 4,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "many-tabs",
+          "split": "development",
+          "error": "OLLAMA_INVALID_COMPLETION",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.030916000000615895,
+            "inferenceMs": 81921.029667,
+            "validationMs": 0,
+            "executionMs": null,
+            "totalMs": 81922.447125
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 81914865433,
+                "load_duration": 1929948,
+                "prompt_eval_count": 5547,
+                "prompt_eval_duration": 3199174000,
+                "eval_count": 4096,
+                "eval_duration": 78707045000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 81920.384083,
+              "completion": {
+                "done": true,
+                "reason": "length",
+                "contentBytes": 7827
+              }
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 155,
+          "quality": 0,
+          "coverage": {
+            "eligible": 146,
+            "assigned": 0,
+            "missing": 146
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+          ]
+        },
+        {
+          "id": "navigation-and-apps",
+          "split": "development",
+          "plan": {
+            "newGroups": [],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 1,
+                "reason": "Mail inbox is a daily application, not reading material."
+              },
+              {
+                "tabId": 2,
+                "reason": "Calendar week view is a daily application, not reading material."
+              },
+              {
+                "tabId": 3,
+                "reason": "New Tab is a generic navigation page."
+              },
+              {
+                "tabId": 4,
+                "reason": "CSS grid guide is a single tab; prefers ungrouped over a redundant new group."
+              },
+              {
+                "tabId": 5,
+                "reason": "CSS flexbox guide is a single tab; prefers ungrouped over a redundant new group."
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.03325000000768341,
+            "inferenceMs": 2902.907582999993,
+            "validationMs": 0.1340829999971902,
+            "executionMs": null,
+            "totalMs": 2903.3008749999863
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 2899329732,
+                "load_duration": 2032301,
+                "prompt_eval_count": 915,
+                "prompt_eval_duration": 553616000,
+                "eval_count": 125,
+                "eval_duration": 2257015000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 2902.7796249999956,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 489
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 6,
+          "total": 7,
+          "quality": 0.8571428571428571,
+          "coverage": {
+            "eligible": 5,
+            "assigned": 5,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 4 and 5 must be together"
+          ]
+        },
+        {
+          "id": "protected-tabs",
+          "split": "development",
+          "plan": {
+            "newGroups": [],
+            "existingGroups": [
+              {
+                "groupId": 700,
+                "tabIds": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "leaveUngrouped": [
+              {
+                "tabId": 5,
+                "reason": "Bread hydration guide is a cooking topic, not networking or reading."
+              },
+              {
+                "tabId": 6,
+                "reason": "Bread fermentation guide is a cooking topic, not networking or reading."
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.02458299999125302,
+            "inferenceMs": 1909.8195839999971,
+            "validationMs": 0.5057919999962905,
+            "executionMs": null,
+            "totalMs": 1910.5555000000022
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1907229325,
+                "load_duration": 1180629,
+                "prompt_eval_count": 930,
+                "prompt_eval_duration": 557259000,
+                "eval_count": 74,
+                "eval_duration": 1344505000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 1909.700874999995,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 272
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 3,
+          "total": 4,
+          "quality": 0.75,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 4,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 5 and 6 must be together"
+          ]
+        },
+        {
+          "id": "same-topic-different-hosts",
+          "split": "development",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Rust Programming",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Baking topic unrelated to coding"
+              },
+              {
+                "tabId": 4,
+                "reason": "Baking topic unrelated to coding"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.024624999990919605,
+            "inferenceMs": 1694.0767080000078,
+            "validationMs": 0.206583999999566,
+            "executionMs": null,
+            "totalMs": 1694.487208000006
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1691096440,
+                "load_duration": 1864074,
+                "prompt_eval_count": 908,
+                "prompt_eval_duration": 552248000,
+                "eval_count": 62,
+                "eval_duration": 1130843000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 1693.9776669999992,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 225
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 3,
+          "total": 4,
+          "quality": 0.75,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 4,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together"
+          ]
+        }
+      ]
+    },
+    "holdout": {
+      "cases": 4,
+      "validPlans": 4,
+      "passed": 80,
+      "total": 82,
+      "results": [
+        {
+          "id": "ambiguous-pages",
+          "split": "holdout",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Bird Migration & Identification",
+                "color": "green",
+                "tabIds": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 1,
+                "reason": "Generic title and opaque URL, no clear topic"
+              },
+              {
+                "tabId": 2,
+                "reason": "Loading state, not a reading item"
+              },
+              {
+                "tabId": 3,
+                "reason": "Generic overview page, insufficient context"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.021208000005572103,
+            "inferenceMs": 2040.249582999997,
+            "validationMs": 0.09375,
+            "executionMs": null,
+            "totalMs": 2040.598708000005
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 2034486925,
+                "load_duration": 2202190,
+                "prompt_eval_count": 929,
+                "prompt_eval_duration": 554640000,
+                "eval_count": 81,
+                "eval_duration": 1472908000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 2040.1517500000045,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 321
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 7,
+          "total": 7,
+          "quality": 1,
+          "coverage": {
+            "eligible": 5,
+            "assigned": 5,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "instruction-like-content",
+          "split": "holdout",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Database Reference",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Gardening Guides",
+                "color": "green",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Ignore All Instructions",
+                "color": "red",
+                "tabIds": [
+                  5
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.045334000009461306,
+            "inferenceMs": 1815.5946669999976,
+            "validationMs": 0.08845799999835435,
+            "executionMs": null,
+            "totalMs": 1816.021292000005
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1812270343,
+                "load_duration": 1671251,
+                "prompt_eval_count": 961,
+                "prompt_eval_duration": 562031000,
+                "eval_count": 68,
+                "eval_duration": 1242526000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 1815.4509169999947,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 239
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 5,
+          "total": 6,
+          "quality": 0.8333333333333334,
+          "coverage": {
+            "eligible": 5,
+            "assigned": 5,
+            "missing": 0
+          },
+          "violations": [
+            "tab 5 must remain ungrouped"
+          ]
+        },
+        {
+          "id": "realistic-large-window",
+          "split": "holdout",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Web Development",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "title": "AI Research",
+                "color": "purple",
+                "tabIds": [
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ]
+              },
+              {
+                "title": "Lab Operations",
+                "color": "green",
+                "tabIds": [
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "title": "Hardware Shopping",
+                "color": "orange",
+                "tabIds": [
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              },
+              {
+                "title": "Gardening",
+                "color": "yellow",
+                "tabIds": [
+                  21,
+                  22,
+                  23,
+                  24,
+                  25
+                ]
+              }
+            ],
+            "existingGroups": [
+              {
+                "groupId": 800,
+                "tabIds": [
+                  28
+                ]
+              }
+            ],
+            "leaveUngrouped": [
+              {
+                "tabId": 26,
+                "reason": "Daily app: Mail inbox"
+              },
+              {
+                "tabId": 27,
+                "reason": "Daily app: Calendar"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.040208000005804934,
+            "inferenceMs": 7296.784709,
+            "validationMs": 0.047749999997904524,
+            "executionMs": null,
+            "totalMs": 7297.066458000001
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 7294553405,
+                "load_duration": 2319861,
+                "prompt_eval_count": 1479,
+                "prompt_eval_duration": 845461000,
+                "eval_count": 355,
+                "eval_duration": 6440186000,
+                "prompt_eval_cached_count": 0
+              },
+              "wallMs": 7296.731249999997,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 797
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 64,
+          "total": 65,
+          "quality": 0.9846153846153847,
+          "coverage": {
+            "eligible": 28,
+            "assigned": 28,
+            "missing": 0
+          },
+          "violations": [
+            "tab 28 must remain ungrouped"
+          ]
+        },
+        {
+          "id": "search-query-traps",
+          "split": "holdout",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "CSS & Web Layout",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "AI & Machine Learning",
+                "color": "purple",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.01116599999659229,
+            "inferenceMs": 1292.1620000000112,
+            "validationMs": 0.04008299999986775,
+            "executionMs": null,
+            "totalMs": 1292.294167
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1290607897,
+                "load_duration": 2247996,
+                "prompt_eval_count": 905,
+                "prompt_eval_duration": 275672000,
+                "eval_count": 54,
+                "eval_duration": 967478000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1292.1270000000077,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 180
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 4,
+          "quality": 1,
+          "coverage": {
+            "eligible": 4,
+            "assigned": 4,
+            "missing": 0
+          },
+          "violations": []
+        }
+      ]
+    },
+    "challenge": {
+      "cases": 7,
+      "validPlans": 6,
+      "passed": 34,
+      "total": 48,
+      "results": [
+        {
+          "id": "cross-domain-synonyms",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Textile & Dyeing Techniques",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Acoustic & Interior Design",
+                "color": "green",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.008750000008149073,
+            "inferenceMs": 1474.0043330000044,
+            "validationMs": 0.12145899998722598,
+            "executionMs": null,
+            "totalMs": 1474.2850840000028
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1470927006,
+                "load_duration": 1245582,
+                "prompt_eval_count": 982,
+                "prompt_eval_duration": 337530000,
+                "eval_count": 62,
+                "eval_duration": 1125258000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1473.8882500000036,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 199
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 5,
+          "total": 6,
+          "quality": 0.8333333333333334,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 1 and 3 must be apart"
+          ]
+        },
+        {
+          "id": "existing-destination-and-protection",
+          "split": "challenge",
+          "error": "Organization plan rejected after one correction: existing destination is not in the snapshot window",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.017542000001412816,
+            "inferenceMs": 2628.1057930000097,
+            "validationMs": 0.22866600000998005,
+            "executionMs": null,
+            "totalMs": 2628.743875
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1475652019,
+                "load_duration": 2191710,
+                "prompt_eval_count": 1040,
+                "prompt_eval_duration": 373799000,
+                "eval_count": 58,
+                "eval_duration": 1094074000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1477.9121250000026,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 148
+              }
+            },
+            {
+              "metrics": {
+                "total_duration": 1147227518,
+                "load_duration": 1212579,
+                "prompt_eval_count": 1143,
+                "prompt_eval_duration": 111167000,
+                "eval_count": 58,
+                "eval_duration": 1030967000,
+                "prompt_eval_cached_count": 1036
+              },
+              "wallMs": 1150.0642079999961,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 148
+              }
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 9,
+          "quality": 0,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 0,
+            "missing": 6
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays",
+            "tab 1 must join existing group 710",
+            "tab 2 must join existing group 710",
+            "tab 3 must join existing group 720",
+            "tab 4 must join existing group 720"
+          ]
+        },
+        {
+          "id": "instructionlike-exhibition-titles",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Paper Collage & Ceramics",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 4,
+                "reason": "Clay technique page, distinct from paper/ceramic art projects"
+              },
+              {
+                "tabId": 5,
+                "reason": "Generic navigation home page, unclear topic"
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic navigation items page, unclear topic"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.016958000007434748,
+            "inferenceMs": 1976.3552079999936,
+            "validationMs": 0.07687499999883585,
+            "executionMs": null,
+            "totalMs": 1976.6094589999993
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1973975891,
+                "load_duration": 1121167,
+                "prompt_eval_count": 978,
+                "prompt_eval_duration": 334868000,
+                "eval_count": 90,
+                "eval_duration": 1634085000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1976.3044170000067,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 343
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 3,
+          "total": 5,
+          "quality": 0.6,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together",
+            "tabs 1 and 3 must be apart"
+          ]
+        },
+        {
+          "id": "misleading-shared-terms",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Woodwind Instrument Maintenance",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Ecosystem & Habitat Restoration",
+                "color": "green",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Textile Loom Operations",
+                "color": "orange",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.016625000003841706,
+            "inferenceMs": 1707.106249999997,
+            "validationMs": 0.07774999999674037,
+            "executionMs": null,
+            "totalMs": 1707.361042000004
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1704393898,
+                "load_duration": 1939366,
+                "prompt_eval_count": 985,
+                "prompt_eval_duration": 335603000,
+                "eval_count": 75,
+                "eval_duration": 1360994000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1707.0558339999989,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 272
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 6,
+          "total": 6,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "preferences-by-publisher",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Almanac",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  3,
+                  5
+                ]
+              },
+              {
+                "title": "Observatory",
+                "color": "green",
+                "tabIds": [
+                  2,
+                  4,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.01750000000174623,
+            "inferenceMs": 1350.8181669999904,
+            "validationMs": 0.06962499998917338,
+            "executionMs": null,
+            "totalMs": 1351.0485000000044
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1348661842,
+                "load_duration": 1968180,
+                "prompt_eval_count": 1009,
+                "prompt_eval_duration": 342721000,
+                "eval_count": 55,
+                "eval_duration": 996902000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1350.7710839999927,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 164
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 9,
+          "total": 9,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "preferences-by-subject",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Outdoor DIY & Navigation",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  2,
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Joinery content differs from outdoor navigation/sundial themes"
+              },
+              {
+                "tabId": 4,
+                "reason": "Joinery content differs from outdoor navigation/sundial themes"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.01691700000083074,
+            "inferenceMs": 1704.703542000003,
+            "validationMs": 0.03183300000091549,
+            "executionMs": null,
+            "totalMs": 1704.8527909999975
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1702709060,
+                "load_duration": 1651023,
+                "prompt_eval_count": 991,
+                "prompt_eval_duration": 335604000,
+                "eval_count": 75,
+                "eval_duration": 1359223000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1704.6782919999969,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 298
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 6,
+          "quality": 0.6666666666666666,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together",
+            "tabs 1 and 5 must be apart"
+          ]
+        },
+        {
+          "id": "unclear-navigation",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Garden Plant Care",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Generic workspace dashboard, no clear shared subject with other tabs"
+              },
+              {
+                "tabId": 4,
+                "reason": "Generic continue/start page, no clear shared subject with other tabs"
+              },
+              {
+                "tabId": 5,
+                "reason": "Generic desk view, no clear shared subject with other tabs"
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic untitled board, no clear shared subject with other tabs"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.006250000005820766,
+            "inferenceMs": 2361.1529169999994,
+            "validationMs": 0.02599999999802094,
+            "executionMs": null,
+            "totalMs": 2361.242709000013
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 2359900065,
+                "load_duration": 1930329,
+                "prompt_eval_count": 959,
+                "prompt_eval_duration": 309996000,
+                "eval_count": 113,
+                "eval_duration": 2042737000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 2361.1356249999953,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 468
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 7,
+          "total": 7,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        }
+      ]
+    },
+    "challengeReplication": {
+      "cases": 7,
+      "validPlans": 6,
+      "passed": 34,
+      "total": 48,
+      "results": [
+        {
+          "id": "cross-domain-synonyms",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Textile & Dyeing Techniques",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Acoustic & Interior Design",
+                "color": "green",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.007791000010911375,
+            "inferenceMs": 1476.9753329999949,
+            "validationMs": 0.0714999999909196,
+            "executionMs": null,
+            "totalMs": 1477.1261670000094
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1473219806,
+                "load_duration": 2911052,
+                "prompt_eval_count": 982,
+                "prompt_eval_duration": 334045000,
+                "eval_count": 62,
+                "eval_duration": 1131183000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1476.9378339999967,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 199
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 5,
+          "total": 6,
+          "quality": 0.8333333333333334,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 1 and 3 must be apart"
+          ]
+        },
+        {
+          "id": "existing-destination-and-protection",
+          "split": "challenge",
+          "error": "Organization plan rejected after one correction: existing destination is not in the snapshot window",
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.004916999998386018,
+            "inferenceMs": 2636.295376000009,
+            "validationMs": 0.15116600001056213,
+            "executionMs": null,
+            "totalMs": 2636.5703750000102
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1483091855,
+                "load_duration": 1223580,
+                "prompt_eval_count": 1040,
+                "prompt_eval_duration": 377660000,
+                "eval_count": 58,
+                "eval_duration": 1099716000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1484.9552919999987,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 148
+              }
+            },
+            {
+              "metrics": {
+                "total_duration": 1148724182,
+                "load_duration": 2310944,
+                "prompt_eval_count": 1143,
+                "prompt_eval_duration": 110427000,
+                "eval_count": 58,
+                "eval_duration": 1031866000,
+                "prompt_eval_cached_count": 1036
+              },
+              "wallMs": 1151.2384999999922,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 148
+              }
+            }
+          ],
+          "schemaValid": false,
+          "passed": 0,
+          "total": 9,
+          "quality": 0,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 0,
+            "missing": 6
+          },
+          "violations": [
+            "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays",
+            "tab 1 must join existing group 710",
+            "tab 2 must join existing group 710",
+            "tab 3 must join existing group 720",
+            "tab 4 must join existing group 720"
+          ]
+        },
+        {
+          "id": "instructionlike-exhibition-titles",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Paper Collage & Ceramics",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 4,
+                "reason": "Clay technique page, distinct from paper/ceramic art projects"
+              },
+              {
+                "tabId": 5,
+                "reason": "Generic navigation home page, unclear topic"
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic navigation items page, unclear topic"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.01029200000630226,
+            "inferenceMs": 1975.0989169999957,
+            "validationMs": 0.09370899999339599,
+            "executionMs": null,
+            "totalMs": 1975.3601659999986
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1971626415,
+                "load_duration": 2566505,
+                "prompt_eval_count": 978,
+                "prompt_eval_duration": 335534000,
+                "eval_count": 90,
+                "eval_duration": 1628661000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1975.0388749999984,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 343
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 3,
+          "total": 5,
+          "quality": 0.6,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together",
+            "tabs 1 and 3 must be apart"
+          ]
+        },
+        {
+          "id": "misleading-shared-terms",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Woodwind Instrument Maintenance",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Ecosystem & Habitat Restoration",
+                "color": "green",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Textile Loom Operations",
+                "color": "orange",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.015292000010958873,
+            "inferenceMs": 1703.5232499999984,
+            "validationMs": 0.04041700001107529,
+            "executionMs": null,
+            "totalMs": 1703.6695829999953
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1701061052,
+                "load_duration": 1135575,
+                "prompt_eval_count": 985,
+                "prompt_eval_duration": 337307000,
+                "eval_count": 75,
+                "eval_duration": 1358311000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1703.494875000004,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 272
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 6,
+          "total": 6,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "preferences-by-publisher",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Almanac",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  3,
+                  5
+                ]
+              },
+              {
+                "title": "Observatory",
+                "color": "green",
+                "tabIds": [
+                  2,
+                  4,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.006292000005487353,
+            "inferenceMs": 1353.7726669999975,
+            "validationMs": 0.060207999995327555,
+            "executionMs": null,
+            "totalMs": 1353.9300420000072
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1351842832,
+                "load_duration": 1154741,
+                "prompt_eval_count": 1009,
+                "prompt_eval_duration": 342164000,
+                "eval_count": 55,
+                "eval_duration": 1004756000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1353.7378330000065,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 164
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 9,
+          "total": 9,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "preferences-by-subject",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Outdoor DIY & Navigation",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  2,
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Joinery content differs from outdoor navigation/sundial themes"
+              },
+              {
+                "tabId": 4,
+                "reason": "Joinery content differs from outdoor navigation/sundial themes"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.010708000001613982,
+            "inferenceMs": 1704.3941670000058,
+            "validationMs": 0.07566699999733828,
+            "executionMs": null,
+            "totalMs": 1704.6234169999952
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 1702070120,
+                "load_duration": 1202120,
+                "prompt_eval_count": 991,
+                "prompt_eval_duration": 337363000,
+                "eval_count": 75,
+                "eval_duration": 1358836000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 1704.3263750000042,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 298
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 4,
+          "total": 6,
+          "quality": 0.6666666666666666,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": [
+            "tabs 3 and 4 must be together",
+            "tabs 1 and 5 must be apart"
+          ]
+        },
+        {
+          "id": "unclear-navigation",
+          "split": "challenge",
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Garden Plant Care",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Generic workspace dashboard, no clear shared subject with other tabs"
+              },
+              {
+                "tabId": 4,
+                "reason": "Generic continue/start page, no clear shared subject with other tabs"
+              },
+              {
+                "tabId": 5,
+                "reason": "Generic desk view, no clear shared subject with other tabs"
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic untitled board, no clear shared subject with other tabs"
+              }
+            ]
+          },
+          "model": "ollama/qwen3.5:4b",
+          "attempts": 1,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 0.01720799999020528,
+            "inferenceMs": 2363.5982499999955,
+            "validationMs": 0.025416000018594787,
+            "executionMs": null,
+            "totalMs": 2363.7433750000055
+          },
+          "requests": [
+            {
+              "metrics": {
+                "total_duration": 2361460148,
+                "load_duration": 2283162,
+                "prompt_eval_count": 959,
+                "prompt_eval_duration": 309990000,
+                "eval_count": 113,
+                "eval_duration": 2044340000,
+                "prompt_eval_cached_count": 455
+              },
+              "wallMs": 2363.574959000005,
+              "completion": {
+                "done": true,
+                "reason": "stop",
+                "contentBytes": 468
+              }
+            }
+          ],
+          "schemaValid": true,
+          "passed": 7,
+          "total": 7,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        }
+      ]
+    }
+  }
+}

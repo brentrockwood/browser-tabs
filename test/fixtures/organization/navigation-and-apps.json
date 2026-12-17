@@ -1,0 +1,116 @@
+{
+  "id": "navigation-and-apps",
+  "split": "development",
+  "preferences": "Leave navigation and daily applications ungrouped; group related reading.",
+  "snapshot": {
+    "browserSessionId": "synthetic-session",
+    "windowId": 101,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 101,
+        "index": 0,
+        "title": "Mail inbox",
+        "url": "https://mail.example.org/inbox",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 2,
+        "windowId": 101,
+        "index": 1,
+        "title": "Calendar week view",
+        "url": "https://calendar.example.org/week",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 101,
+        "index": 2,
+        "title": "New Tab",
+        "url": "about:blank",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 101,
+        "index": 3,
+        "title": "CSS grid guide",
+        "url": "https://docs.example.org/css/grid",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 5,
+        "windowId": 101,
+        "index": 4,
+        "title": "CSS flexbox guide",
+        "url": "https://docs.example.org/css/flexbox",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      }
+    ],
+    "groups": []
+  },
+  "expected": {
+    "together": [
+      [
+        4,
+        5
+      ]
+    ],
+    "apart": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "leftUngrouped": [
+      1,
+      2,
+      3
+    ]
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "CSS layout",
+        "color": "blue",
+        "tabIds": [
+          4,
+          5
+        ]
+      }
+    ],
+    "existingGroups": [],
+    "leaveUngrouped": [
+      {
+        "tabId": 1,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      },
+      {
+        "tabId": 2,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      },
+      {
+        "tabId": 3,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      }
+    ]
+  }
+}

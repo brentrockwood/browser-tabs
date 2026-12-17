@@ -1,0 +1,97 @@
+{
+  "id": "developer-vs-ai",
+  "split": "development",
+  "preferences": "Separate implementation documentation from AI research.",
+  "snapshot": {
+    "browserSessionId": "synthetic-session",
+    "windowId": 101,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 101,
+        "index": 0,
+        "title": "JavaScript modules reference",
+        "url": "https://docs.example.org/javascript/modules",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 2,
+        "windowId": 101,
+        "index": 1,
+        "title": "JavaScript asynchronous functions",
+        "url": "https://docs.example.org/javascript/async",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 101,
+        "index": 2,
+        "title": "Attention mechanisms in language models",
+        "url": "https://reading.example.org/papers/attention",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 101,
+        "index": 3,
+        "title": "Evaluating language model reasoning",
+        "url": "https://reading.example.org/papers/reasoning",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      }
+    ],
+    "groups": []
+  },
+  "expected": {
+    "together": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "apart": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "leftUngrouped": []
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "JavaScript docs",
+        "color": "blue",
+        "tabIds": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "AI research",
+        "color": "blue",
+        "tabIds": [
+          3,
+          4
+        ]
+      }
+    ],
+    "existingGroups": [],
+    "leaveUngrouped": []
+  }
+}

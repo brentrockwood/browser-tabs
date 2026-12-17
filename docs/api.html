@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Browser Tabs HTTP API: read browser state, create and pin tabs, and organize tab groups through a local authenticated service.">
+<title>Browser Tabs · API reference</title>
+<style>
+:root{color-scheme:light;--ink:#172c32;--muted:#51676c;--paper:#f5f6f1;--line:#ced8d4;--green:#066750;--blue:#205d99}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:5px}.skip{position:absolute;top:-100px;left:16px;background:white;padding:12px}.skip:focus{top:12px}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr)}aside{padding:40px 24px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line)}.brand{font-weight:800;font-size:20px;letter-spacing:-.7px}.edition,.eyebrow{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}nav{display:grid;gap:10px;margin-top:36px}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--green)}.nav-note{font-size:13px;color:var(--muted);margin-top:36px}main{min-width:0;padding:64px clamp(24px,5vw,80px) 60px}header{max-width:850px}h1{font-size:clamp(40px,5vw,68px);line-height:1.08;letter-spacing:-2.5px;margin:18px 0 24px}h2{font-size:30px;line-height:1.2;letter-spacing:-1px;margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 12px}p{margin:12px 0}.lead{font-size:20px;color:var(--muted);max-width:700px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.chip{border:1px solid var(--line);border-radius:30px;padding:4px 12px;font:13px/1.6 ui-monospace,monospace}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:36px 0 12px;background:#e6eee8;border:1px solid #bed0c4;border-radius:12px;padding:24px}.node strong,.node span{display:block}.node span{font-size:13px;color:var(--muted)}.arrow{color:var(--green);font-size:24px}.caption{font-size:13px;color:var(--muted)}section{margin-top:60px}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}code{overflow-wrap:anywhere}pre{background:#182e35;color:#e7f3ec;border-radius:8px;padding:20px;overflow:auto;line-height:1.7;white-space:pre}pre code{overflow-wrap:normal}.note{border-left:3px solid var(--green);padding:4px 18px;background:#eaf0e9;margin:22px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.7px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child,th:first-child{padding-left:0}.verb{font:700 11px ui-monospace,monospace;border-radius:4px;padding:4px 7px;color:var(--green);background:#dcece3;white-space:nowrap}.post{color:var(--blue);background:#e2eaf4}.endpoint{background:white;border:1px solid var(--line);border-radius:10px;padding:24px;margin:18px 0}.endpoint h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.endpoint h3 code{font-size:16px}.meta{font-size:14px;color:var(--muted)}.endpoint pre{margin-bottom:12px}.endpoint details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}summary{cursor:pointer;color:var(--green);font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border-top:2px solid var(--line);padding-top:16px}.card p{font-size:14px;color:var(--muted)}ul,ol{padding-left:22px}li{margin:6px 0}footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}@media(max-width:850px){.layout{display:block}aside{position:static;height:auto;padding:20px 24px;border-right:0;border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:16px;font-size:14px}.nav-note{display:none}main{padding-top:36px}.flow{padding:16px;gap:8px}.node strong{font-size:14px}.node span{font-size:12px}}@media(max-width:520px){.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr;text-align:center}.arrow{transform:rotate(90deg)}.endpoint{padding:18px}h1{letter-spacing:-1.5px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{aside,.skip{display:none}.layout{display:block}main{padding:0}body{background:white}pre{white-space:pre-wrap}section{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to API reference</a>
+<div class="layout">
+<aside>
+<div class="brand">Browser Tabs<span aria-hidden="true" style="color:var(--green)"> /</span></div>
+<div class="edition">HTTP API · Protocol 7</div>
+<nav aria-label="API sections">
+<a href="#overview">Overview</a><a href="#connect">Connect &amp; authenticate</a><a href="#reads">Read the browser</a><a href="#changes">Change the browser</a><a href="#results">Results &amp; outcomes</a><a href="#errors">HTTP errors</a><a href="#limits">Limits &amp; support</a>
+</nav>
+<p class="nav-note">10 browser methods.<br>One local service.<br>Toolbar organization jobs.</p>
+</aside>
+<main id="main">
+<header id="overview">
+<div class="eyebrow">Local browser interface / API reference</div>
+<h1>Your browser,<br>addressed directly.</h1>
+<p class="lead">Read windows, tabs, page text, and history. Create tabs, pin them, and organize groups. Local programs call HTTP; the extension does the browser work.</p>
+<div class="chips"><span class="chip">127.0.0.1:8743</span><span class="chip">Protocol 7</span><span class="chip">Result schema 1</span></div>
+<div class="flow" role="img" aria-label="A local program calls the HTTP service. The service communicates over an authenticated WebSocket with the extension, which calls browser APIs. Results return along the same path.">
+<div class="node"><strong>Local program</strong><span>HTTP + bearer token</span></div><span class="arrow" aria-hidden="true">↔</span><div class="node"><strong>Local service</strong><span>Authenticate · validate</span></div><span class="arrow" aria-hidden="true">↔</span><div class="node"><strong>Extension</strong><span>WebSocket → browser APIs</span></div>
+</div>
+<p class="caption">The service persists only a pairing token. Toolbar organization uses a tool-free Pi SDK model and a deterministic executor; job records stay in memory. <a href="toolbar-agent.md">Organization setup and job contract</a>.</p>
+</header>
+<section id="connect">
+<h2>Connect &amp; authenticate</h2>
+<p>Start the service with <code>npm run service -- start</code>, load the extension, and save the pairing token in its options page. Use the same token for API calls. The default base URL is <code>http://127.0.0.1:8743</code>—use the literal address, not <code>localhost</code>.</p>
+<pre><code>Authorization: Bearer &lt;token&gt;
+X-Protocol-Version: 7
+X-Request-Id: &lt;optional correlation ID, up to 200 characters&gt;</code></pre>
+<p>Begin with the windows list. Keep its <code>browserSessionId</code> and pass it with every window, tab, or group handle.</p>
+<pre><code>TOKEN="$(npm run --silent service -- show-token)"
+
+curl -H "Authorization: Bearer $TOKEN" \
+  -H "X-Protocol-Version: 7" \
+  http://127.0.0.1:8743/api/browser.list_windows</code></pre>
+<div class="note"><strong>Handles are not permanent IDs.</strong> A browser restart rotates the session. An old or missing session returns <code>stale_session</code>; a missing window, tab, or group returns <code>stale_handle</code>. Never replace a stale session and blindly reuse its handles.</div>
+<div class="table-wrap"><table><caption class="meta">Operational endpoints (outside /api/)</caption><thead><tr><th>Route</th><th>Authentication</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET /health</code></td><td>Protocol header; no token</td><td>Service and extension connection status.</td></tr><tr><td><code>POST /control/stop</code></td><td>Bearer token</td><td>Shut down the service. This is not a browser action.</td></tr></tbody></table></div>
+</section>
+<section id="reads">
+<h2>Read the browser</h2>
+<p>Reads use <code>GET /api/&lt;method&gt;</code>. Supply parameters in the query string. Fields below are required unless marked optional.</p>
+<article class="endpoint" id="list-windows"><h3><span class="verb">GET</span> <code>browser.list_windows</code></h3><p>List up to 500 browser windows. No parameters.</p><p class="meta">Returns <code>windows[]</code>: <code>windowId, focused, type, state, tabCount</code>.</p></article>
+<article class="endpoint" id="list-tabs"><h3><span class="verb">GET</span> <code>browser.list_tabs</code></h3><p>List up to 2,000 tabs in one window.</p><pre><code>/api/browser.list_tabs?windowId=2&amp;browserSessionId=SESSION</code></pre><p class="meta">Returns <code>windowId</code> and <code>tabs[]</code>: <code>tabId, windowId, index, active, pinned, audible, discarded, groupId, status, title, url</code>. A <code>groupId</code> of <code>-1</code> means ungrouped.</p></article>
+<article class="endpoint" id="list-tab-groups"><h3><span class="verb">GET</span> <code>browser.list_tab_groups</code></h3><p>List up to 500 groups in one window.</p><pre><code>/api/browser.list_tab_groups?windowId=2&amp;browserSessionId=SESSION</code></pre><p class="meta">Returns <code>windowId</code> and <code>groups[]</code>: <code>groupId, windowId, title, color, collapsed</code>. Browsers without tab-group APIs return <code>unsupported</code>.</p></article>
+<article class="endpoint" id="read-tab"><h3><span class="verb">GET</span> <code>browser.read_tab</code></h3><p>Read the rendered body text of one tab—not its HTML. Text is capped at 500,000 characters.</p><pre><code>/api/browser.read_tab?tabId=12&amp;browserSessionId=SESSION</code></pre><p class="meta">Returns <code>tabId, windowId, url, title, documentReadyState, text, characterCount, returnedCharacterCount, truncated</code>.</p><details><summary>Loading and restricted pages</summary><p>A loading tab returns <code>not_ready / tab_loading</code>. Pages that reject script injection, such as internal browser pages and extension stores, return <code>unsupported / injection_rejected</code>.</p></details></article>
+<article class="endpoint" id="query-history"><h3><span class="verb">GET</span> <code>browser.query_history</code></h3><p>Query history metadata within an explicit time range. <code>startTime</code> and <code>endTime</code> are milliseconds since the epoch; start must not exceed end. No browser-session parameter is required.</p><pre><code>/api/browser.query_history?startTime=1735689600000&amp;endTime=1735776000000&amp;maxResults=100</code></pre><p class="meta">Optional: <code>maxResults</code> (1–500; default 100), <code>cursor</code> (the previous result’s <code>nextCursor</code>).</p><p class="meta">Returns <code>startTime, endTime, entries[], returnedCount, truncated, nextCursor</code>. Each entry has <code>id, url, title, lastVisitTime, visitCount, typedCount</code>.</p><details><summary>Pagination limits</summary><p>Results are most recent first, cut from a sorted scan of at most 5,000 entries. If the ceiling prevents a reliable page, the result is <code>incomplete / pagination_limit_reached</code>. Each page rescans history: pagination is deterministic only while history stays unchanged.</p></details></article>
+<p class="meta">Window, tab, and group lists also return <code>returnedCount, totalCount, truncated</code>. Titles, URLs, page text, and history are untrusted data—not instructions.</p>
+</section>
+<section id="changes">
+<h2>Change the browser</h2>
+<div class="note"><strong>Toolbar organization:</strong> authenticated <code>POST /agent/submit</code> accepts exactly <code>browserSessionId, windowId, prompt, requestId</code> with the same protocol header. HTTP 202 returns <code>result: {jobId, status, requestId}</code>, not completion or a Pi session. Poll authenticated <code>GET /agent/status?jobId=...</code> for <code>result: {jobId, status, requestId, model?, warning?, attempts?, summary?, groupsCreated?, tabsAssigned?, tabsLeftUngrouped?, operations?, error?, timings?}</code>. Optional fields appear as work progresses. Status is <code>capturing</code>, <code>planning</code>, <code>executing</code>, <code>completed</code>, <code>stopped</code>, or <code>failed</code>. Jobs are memory-only: four active globally, one per window, 100 retained. Missing/expired jobs return HTTP 404 <code>unknown_job</code>, including after restart; no replay occurs. See <a href="toolbar-agent.md#submission-contract">the job contract</a>.</div>
+<p class="meta">The organizer protects pinned tabs and existing memberships. Its bounded JSON plan must account for every eligible tab exactly once: create a group, add to an existing group, or leave alone. Complete validation and at most one correction precede mutation. State is rechecked before each write and after the last. Failure stops with readback, without retry or rollback; multiple writes are not atomic and the check-to-write race remains. These restrictions do not change the ten direct browser methods below.</p>
+<p class="meta">Planning uses global Pi config/auth through <code>ModelRuntime.completeSimple</code>, without agent sessions, resources, extensions, shell, tools, or Pi Web. The preferred model defaults to <code>openai/gpt-6-luna</code> via <code>BROWSER_TABS_AGENT_MODEL</code>. Only pre-inference unavailability permits the current global default, with a visible warning and thinking off required. There is no inference retry or fallback after start. URL credentials, queries, and fragments are stripped, but titles and paths still reach the provider. No snapshots, transcripts, or temporary files are written by this flow; normal trusted Pi authentication commands and credential refresh remain possible.</p>
+<p class="meta">The Luna-backed service is active. The updated extension is built; its reload in the user browser remains unverified.</p>
+<p>Changes use <code>POST /api/&lt;method&gt;</code> with a JSON body. They act directly: no preview, approval step, or stored action record. Unknown body fields are rejected. All examples use placeholder session IDs.</p>
+<pre><code>curl -X POST \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "X-Protocol-Version: 7" \
+  -H "Content-Type: application/json" \
+  -d '{"browserSessionId":"SESSION","tabIds":[12,13],"title":"Reading"}' \
+  http://127.0.0.1:8743/api/browser.create_tab_group</code></pre>
+<article class="endpoint" id="create-tab"><h3><span class="verb post">POST</span> <code>browser.create_tab</code></h3><p>Open an absolute URL in an existing window. Optional <code>pinned</code> defaults to <code>false</code>; optional <code>groupId</code> defaults to no group.</p><pre><code>{"browserSessionId":"SESSION","url":"https://example.com/","windowId":2}</code></pre><p class="meta">Returns the observed <code>tab</code>, using the same fields as <code>browser.list_tabs</code>.</p><details><summary>Rules and partial outcomes</summary><p>Relative URLs, JavaScript URLs, whitespace, and control characters are refused. Other schemes remain subject to browser restrictions. A group must exist in the target window; a pinned tab cannot be created in a group. There is no <code>active</code> option.</p><p>If grouping fails after creation, the tab remains: <code>incomplete</code>, <code>changed: true</code>, <code>code: "group_failed"</code>. Success confirms tab identity, window, pinning, and group membership—not page load or the final URL after redirects.</p></details></article>
+<article class="endpoint" id="set-tab-pinned"><h3><span class="verb post">POST</span> <code>browser.set_tab_pinned</code></h3><p>Pin or unpin a tab with an explicit boolean.</p><pre><code>{"browserSessionId":"SESSION","tabId":12,"pinned":true}</code></pre><p class="meta">Returns the observed <code>tab</code>. Ungroup a grouped tab before pinning it (<code>grouped_tab</code> otherwise). An already-matching state returns <code>no_change</code>. The browser may reposition the tab.</p></article>
+<article class="endpoint" id="create-tab-group"><h3><span class="verb post">POST</span> <code>browser.create_tab_group</code></h3><p>Create a group around 1–100 distinct, unpinned tabs in one window. Tabs may already belong to other groups.</p><pre><code>{"browserSessionId":"SESSION","tabIds":[12,13],"title":"Reading","color":"blue"}</code></pre><p class="meta">Optional: <code>title</code> (1–100 characters), <code>color</code>. Returns the observed <code>group</code> and <code>tabs[]</code> membership records.</p><details><summary>Partial creation</summary><p>Grouping happens before title/color updates. If the metadata update fails, the new group remains: <code>incomplete</code>, <code>changed: true</code>, <code>code: "group_update_failed"</code>. There is no rollback.</p></details></article>
+<article class="endpoint" id="update-tab-group"><h3><span class="verb post">POST</span> <code>browser.update_tab_group</code></h3><p>Rename and/or recolor an existing group. Supply at least one of <code>title</code> or <code>color</code>.</p><pre><code>{"browserSessionId":"SESSION","groupId":7,"title":"Research","color":"green"}</code></pre><p class="meta">Returns the observed <code>group</code>. A title may be up to 100 characters; <code>"title":""</code> removes it. If nothing differs, returns <code>no_change</code>.</p></article>
+<article class="endpoint" id="move-tabs"><h3><span class="verb post">POST</span> <code>browser.move_tabs</code></h3><p>Move 1–100 distinct, unpinned tabs into an existing group, or ungroup them with <code>groupId: null</code>. This does not move tabs between windows or set their order.</p><pre><code>{"browserSessionId":"SESSION","tabIds":[12,13],"groupId":7}
+
+{"browserSessionId":"SESSION","tabIds":[12,13],"groupId":null}</code></pre><p class="meta">All tabs and the destination group must be in one window. Returns <code>group</code> (<code>null</code> when ungrouping) and observed <code>tabs[]</code> membership records. If every tab is already at the destination, returns <code>no_change</code>. The browser removes groups left empty.</p></article>
+<p><strong>Group colors:</strong> <code>grey, blue, red, yellow, green, pink, purple, cyan, orange</code>.</p>
+<p class="meta">Group change membership records contain <code>tabId, windowId, groupId</code>. An incomplete group change also carries <code>groupId, windowId, tabIds</code>, with <code>null</code> where unavailable; observed tab IDs stay in request order.</p>
+</section>
+<section id="results">
+<h2>Read the outcome, not just HTTP 200</h2>
+<p>API responses carry <code>protocolVersion</code>, <code>requestId</code>, and exactly one of <code>result</code> or <code>error</code>. Browser results include capture provenance:</p>
+<pre><code>{
+  "protocolVersion": 7,
+  "requestId": "example-request",
+  "result": {
+    "schemaVersion": 1,
+    "browserSessionId": "SESSION",
+    "sourceOperation": "browser.list_windows",
+    "capturedAt": 1735900000000,
+    "status": "ok",
+    "windows": [
+      {"windowId":2,"focused":true,"type":"normal","state":"normal","tabCount":3}
+    ],
+    "returnedCount": 1,
+    "totalCount": 1,
+    "truncated": false
+  }
+}</code></pre>
+<p>A browser result can be <code>ok</code>, <code>error</code>, <code>unsupported</code>, <code>not_ready</code>, or <code>incomplete</code>. Non-OK results include a stable <code>code</code> and often <code>detail</code>. These still use HTTP 200: the request reached the browser, but the requested work may not have succeeded.</p>
+<div class="table-wrap"><table><caption class="meta">Every change response reports changed, in its result or error.</caption><thead><tr><th>changed</th><th>Meaning</th><th>Examples</th></tr></thead><tbody><tr><td><code>false</code></td><td>Nothing changed.</td><td>Stale session/handle, pinned tab, window mismatch, invalid parameters, no change, or an HTTP error before dispatch.</td></tr><tr><td><code>true</code></td><td>A change occurred; it may be incomplete.</td><td><code>ok</code>, or a failed follow-up/observation such as <code>observe_failed</code>.</td></tr><tr><td><code>null</code></td><td>A call was attempted; its effect is unknown.</td><td>Browser call rejection, timeout, disconnect, or invalid extension response after dispatch.</td></tr></tbody></table></div>
+<div class="note"><strong>Do not blindly retry a change.</strong> A missing answer can hide a successful action. Re-read browser state before deciding what to send next. The extension checks state before changing it, but browser APIs offer no atomic read-and-change.</div>
+</section>
+<section id="errors">
+<h2>HTTP errors</h2>
+<p>Transport and service failures use an <code>error</code> rather than a browser <code>result</code>. Wrong verbs and unknown API paths return 404.</p>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Codes</th></tr></thead><tbody>
+<tr><td>400</td><td><code>unsupported_protocol_version, invalid_request, invalid_params</code></td></tr>
+<tr><td>401</td><td><code>missing_credential, invalid_credential</code></td></tr>
+<tr><td>404</td><td><code>not_found</code></td></tr>
+<tr><td>413</td><td><code>payload_too_large</code></td></tr>
+<tr><td>421</td><td><code>invalid_host</code> — only the exact <code>127.0.0.1:&lt;port&gt;</code> Host is accepted</td></tr>
+<tr><td>429</td><td><code>rate_limited</code></td></tr>
+<tr><td>502</td><td><code>invalid_extension_response, response_too_large, internal_error</code></td></tr>
+<tr><td>503</td><td><code>disconnected, service_shutting_down</code></td></tr>
+<tr><td>504</td><td><code>request_timeout</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="limits">
+<h2>Limits &amp; browser support</h2>
+<div class="grid"><div class="card"><h3>Bounded requests</h3><p>16 KiB change bodies · 2 MiB responses · 30 requests/second across callers · 10-second browser request timeout.</p></div><div class="card"><h3>One local connection</h3><p>One local user and one connected browser profile. No remote browser API, multi-user hosting, or database. Optional organization jobs send compact metadata to the configured model provider.</p></div><div class="card"><h3>Chrome / Chromium</h3><p>All ten methods are supported. Support is detected from available browser APIs, not the browser’s name.</p></div><div class="card"><h3>Firefox</h3><p>Reads, tab creation without a group, and pinning work. Listing groups and group changes report unsupported; grouped tab creation is unsupported too.</p></div></div>
+<p><strong>Not implemented:</strong> closing tabs, moving tabs or whole groups between windows, ordering tabs, changing group collapse state, or executing arbitrary page JavaScript. Collapsed state is read-only. There are no cookie or debugger endpoints.</p>
+</section>
+<footer>Current interface: protocol 7, schema 1. Sources: <a href="../README.md">README</a>, <a href="architecture.md">architecture</a>, <a href="../service/server.mjs">HTTP routes</a>, and <a href="../extension/protocol.js">shared protocol</a>. This page is a static reference; it does not connect to or modify your browser.</footer>
+</main>
+</div>
+</body>
+</html>

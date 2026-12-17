@@ -10,7 +10,8 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Browser Tabs"
+    "default_title": "Browser Tabs",
+    "default_popup": "popup.html"
   },
   "options_ui": {
     "page": "options.html",

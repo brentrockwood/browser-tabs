@@ -1,0 +1,1282 @@
+{
+  "createdAt": "2026-11-11T10:57:34.162Z",
+  "sourceSha256": "dd12a6786d30831154a860fab704ba9e58a54c832464cdfdca210aa9bca6d53f",
+  "backendSha256": "75cdd99c4407184a7eac8f97d9028e00406cff6989c35d673c3a400dfaab7439",
+  "priorSha256": "f9049be26deb6097854119ae7b9c902f28acef9aac0ec779666eba707aa6a6d8",
+  "notes": "Fresh Python processes with cached model weights, offline. CPU threads/batch grid tests performance only; quality configs remain frozen. coldRequestMs includes imports, loading, and first encode of five tabs, not process startup. processWallMs includes all workload repetitions, not just the first request. Warm/cached timings exclude clustering. No browser access.",
+  "runs": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 147.3346670391038,
+      "encodeMs": 170.57195794768631,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 10.086458991281688,
+          "warmEncodeMs": [
+            8.486083010211587,
+            8.738167001865804,
+            8.36304109543562
+          ],
+          "cachedLookupMs": [
+            0.0010409858077764511,
+            0.000333995558321476,
+            0.00020791776478290558
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 224.27691600751132,
+          "warmEncodeMs": [
+            231.17200005799532,
+            160.2689999854192,
+            173.10625000391155
+          ],
+          "cachedLookupMs": [
+            0.010124989785254002,
+            0.003500026650726795,
+            0.0032080570235848427
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 360.4973750188947,
+          "warmEncodeMs": [
+            325.4081669729203,
+            331.31745806895196,
+            351.124917040579
+          ],
+          "cachedLookupMs": [
+            0.018541933968663216,
+            0.009124982170760632,
+            0.006749993190169334
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 38.715583039447665,
+          "warmEncodeMs": [
+            43.00287493970245,
+            72.6443330058828,
+            52.54845798481256
+          ],
+          "newOnlyEncodeMs": [
+            9.012459078803658,
+            8.701667073182762,
+            8.127624983899295
+          ],
+          "fullWarmEncodeMs": [
+            63.95637500099838,
+            62.08004197105765,
+            63.93441604450345
+          ],
+          "cachedLookupMs": [
+            0.0013330718502402306,
+            0.0005420297384262085,
+            0.00033294782042503357
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 1,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 4888.129708007909,
+      "coldRequestMs": 5206.0363329946995,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 532152320
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 8475.193374999999
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 206.03087509516627,
+      "encodeMs": 31.525625032372773,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 11.47479098290205,
+          "warmEncodeMs": [
+            8.707124972715974,
+            8.60800000373274,
+            8.692582952789962
+          ],
+          "cachedLookupMs": [
+            0.001166015863418579,
+            0.00037497375160455704,
+            0.00020791776478290558
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 156.41741699073464,
+          "warmEncodeMs": [
+            151.37058403342962,
+            154.60875001735985,
+            150.26083309203386
+          ],
+          "cachedLookupMs": [
+            0.009207986295223236,
+            0.0036249402910470963,
+            0.003250082954764366
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 298.73470799066126,
+          "warmEncodeMs": [
+            299.1645419970155,
+            341.6175409220159,
+            320.0879580108449
+          ],
+          "cachedLookupMs": [
+            0.01616694498807192,
+            0.007166992872953415,
+            0.006417045369744301
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 32.82429196406156,
+          "warmEncodeMs": [
+            32.968792016617954,
+            32.42562501691282,
+            32.81279094517231
+          ],
+          "newOnlyEncodeMs": [
+            8.599416934885085,
+            8.503874996677041,
+            8.860875037498772
+          ],
+          "fullWarmEncodeMs": [
+            64.58062492311001,
+            63.6292090639472,
+            62.88191699422896
+          ],
+          "cachedLookupMs": [
+            0.0012080417945981026,
+            0.0004159519448876381,
+            0.0002909218892455101
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 1,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3322.9448329657316,
+      "coldRequestMs": 3560.5013330932707,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 540393472
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 6340.069792
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 90.60187498107553,
+      "encodeMs": 31.636083964258432,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 9.368957951664925,
+          "warmEncodeMs": [
+            8.795416099019349,
+            9.102625073865056,
+            8.006709045730531
+          ],
+          "cachedLookupMs": [
+            0.0007910421118140221,
+            0.0002919696271419525,
+            0.0002080341801047325
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 150.9468329604715,
+          "warmEncodeMs": [
+            141.81416691280901,
+            143.67704198230058,
+            149.22683301847428
+          ],
+          "cachedLookupMs": [
+            0.008040922693908215,
+            0.0034170225262641907,
+            0.003166031092405319
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 269.9222919763997,
+          "warmEncodeMs": [
+            362.99633292946965,
+            278.9254169911146,
+            402.63970906380564
+          ],
+          "cachedLookupMs": [
+            0.01845892984420061,
+            0.007207971066236496,
+            0.006458023563027382
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 26.08995803166181,
+          "warmEncodeMs": [
+            27.44383306708187,
+            37.22466598264873,
+            40.32816702965647
+          ],
+          "newOnlyEncodeMs": [
+            10.685875080525875,
+            10.067000053822994,
+            11.546707944944501
+          ],
+          "fullWarmEncodeMs": [
+            64.60387504193932,
+            46.287584002129734,
+            57.62462492566556
+          ],
+          "cachedLookupMs": [
+            0.0013330718502402306,
+            0.0005419133231043816,
+            0.00037497375160455704
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 2,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3085.2514160797,
+      "coldRequestMs": 3207.489375025034,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 543473664
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 6034.983750000001
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 100.42970906943083,
+      "encodeMs": 30.16983298584819,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 10.883542010560632,
+          "warmEncodeMs": [
+            10.736625059507787,
+            10.030540986917913,
+            9.765166090801358
+          ],
+          "cachedLookupMs": [
+            0.0014170072972774506,
+            0.0003330642357468605,
+            0.0002080341801047325
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 132.20720796380192,
+          "warmEncodeMs": [
+            131.95633399300277,
+            133.72549996711314,
+            129.5207500224933
+          ],
+          "cachedLookupMs": [
+            0.010582967661321163,
+            0.003625056706368923,
+            0.0034580007195472717
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 244.90366608370095,
+          "warmEncodeMs": [
+            240.45220797415823,
+            361.2342089181766,
+            241.970791015774
+          ],
+          "cachedLookupMs": [
+            0.014708028174936771,
+            0.006624963134527206,
+            0.00600004568696022
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 25.053333025425673,
+          "warmEncodeMs": [
+            23.551124962978065,
+            24.81412491761148,
+            24.178332998417318
+          ],
+          "newOnlyEncodeMs": [
+            8.436374948360026,
+            8.274791995063424,
+            8.027000003494322
+          ],
+          "fullWarmEncodeMs": [
+            44.87199999857694,
+            44.32187497150153,
+            44.68362499028444
+          ],
+          "cachedLookupMs": [
+            0.005500041879713535,
+            0.0004169996827840805,
+            0.00029208604246377945
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 2,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3379.5272919815034,
+      "coldRequestMs": 3510.1268340367824,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 543408128
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 5971.110916999998
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 92.58708299603313,
+      "encodeMs": 31.285790959373116,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 11.412874911911786,
+          "warmEncodeMs": [
+            10.385583969764411,
+            9.71983396448195,
+            9.428500081412494
+          ],
+          "cachedLookupMs": [
+            0.0007919734343886375,
+            0.00037509016692638397,
+            0.00016705598682165146
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 179.9646249273792,
+          "warmEncodeMs": [
+            159.7310829674825,
+            149.03220895212144,
+            140.73404192458838
+          ],
+          "cachedLookupMs": [
+            0.008165952749550343,
+            0.003625056706368923,
+            0.0034170225262641907
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 264.9276669835672,
+          "warmEncodeMs": [
+            275.2888329559937,
+            377.46166600845754,
+            258.3435419946909
+          ],
+          "cachedLookupMs": [
+            0.015791039913892746,
+            0.0069999368861317635,
+            0.008458970114588737
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 21.816084044985473,
+          "warmEncodeMs": [
+            20.67020907998085,
+            20.970124984160066,
+            20.6632079789415
+          ],
+          "newOnlyEncodeMs": [
+            8.99800006300211,
+            8.888000040315092,
+            8.958416990935802
+          ],
+          "fullWarmEncodeMs": [
+            32.97829197254032,
+            32.57454198319465,
+            31.75716707482934
+          ],
+          "cachedLookupMs": [
+            0.001125037670135498,
+            0.0003330642357468605,
+            0.00029103830456733704
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 4,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3187.1500839479268,
+      "coldRequestMs": 3311.022957903333,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 540688384
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 5903.3842079999995
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 96.16737498436123,
+      "encodeMs": 28.173415921628475,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 9.391916915774345,
+          "warmEncodeMs": [
+            9.619625052437186,
+            8.914874983020127,
+            8.650165982544422
+          ],
+          "cachedLookupMs": [
+            0.00100000761449337,
+            0.000333995558321476,
+            0.00020791776478290558
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 101.45629104226828,
+          "warmEncodeMs": [
+            98.81804196629673,
+            102.84299997147173,
+            100.55741702672094
+          ],
+          "cachedLookupMs": [
+            0.01129100564867258,
+            0.0037080608308315277,
+            0.0034580007195472717
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 202.32287503313273,
+          "warmEncodeMs": [
+            203.6631250521168,
+            203.44270800706,
+            201.15925010759383
+          ],
+          "cachedLookupMs": [
+            0.015374971553683281,
+            0.008500064723193645,
+            0.008042086847126484
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 21.690582972951233,
+          "warmEncodeMs": [
+            20.94612503424287,
+            21.5672500198707,
+            22.413917002268136
+          ],
+          "newOnlyEncodeMs": [
+            9.319082950241864,
+            8.914375095628202,
+            9.554832940921187
+          ],
+          "fullWarmEncodeMs": [
+            38.16745907533914,
+            37.59454202372581,
+            37.497624987736344
+          ],
+          "cachedLookupMs": [
+            0.0009170034900307655,
+            0.000416068360209465,
+            0.000250060111284256
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 4,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3092.020791955292,
+      "coldRequestMs": 3216.361582861282,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 541196288
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 5421.866792000004
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 134.0432920260355,
+      "encodeMs": 288.6747500160709,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 17.885749926790595,
+          "warmEncodeMs": [
+            16.644875053316355,
+            16.014790977351367,
+            16.78579207509756
+          ],
+          "cachedLookupMs": [
+            0.0008749775588512421,
+            0.000333995558321476,
+            0.000250060111284256
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 350.6685419706628,
+          "warmEncodeMs": [
+            327.99716701265424,
+            318.19374999031425,
+            324.0321249468252
+          ],
+          "cachedLookupMs": [
+            0.007333001121878624,
+            0.003458932042121887,
+            0.003249966539442539
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 830.2617500303313,
+          "warmEncodeMs": [
+            654.7851669602096,
+            684.241333976388,
+            737.257165950723
+          ],
+          "cachedLookupMs": [
+            0.026165973395109177,
+            0.00700005330145359,
+            0.006499933078885078
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 63.82466701325029,
+          "warmEncodeMs": [
+            61.6136658936739,
+            61.03479105513543,
+            63.40958294458687
+          ],
+          "newOnlyEncodeMs": [
+            16.087249969132245,
+            15.652957954443991,
+            16.352707985788584
+          ],
+          "fullWarmEncodeMs": [
+            123.60783398617059,
+            121.79624999407679,
+            130.04433398600668
+          ],
+          "cachedLookupMs": [
+            0.0009170034900307655,
+            0.00033294782042503357,
+            0.00024994369596242905
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 1,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3213.1948330206797,
+      "coldRequestMs": 3635.912875062786,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 588824576
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 9134.070040999999
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 116.21212505269796,
+      "encodeMs": 38.70337503030896,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 17.226333962753415,
+          "warmEncodeMs": [
+            15.878041973337531,
+            16.483083949424326,
+            15.90112503618002
+          ],
+          "cachedLookupMs": [
+            0.001125037670135498,
+            0.0005419133231043816,
+            0.00033294782042503357
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 301.9309169612825,
+          "warmEncodeMs": [
+            301.3504999689758,
+            305.32279203180224,
+            366.3272080011666
+          ],
+          "cachedLookupMs": [
+            0.009874929673969746,
+            0.0037499703466892242,
+            0.003334018401801586
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 586.6092080250382,
+          "warmEncodeMs": [
+            571.6905420413241,
+            643.5378340538591,
+            660.9059170586988
+          ],
+          "cachedLookupMs": [
+            0.02787495031952858,
+            0.006833928637206554,
+            0.006167101673781872
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 67.57112499326468,
+          "warmEncodeMs": [
+            73.17141606472433,
+            65.11262501589954,
+            63.16916598007083
+          ],
+          "newOnlyEncodeMs": [
+            15.976249938830733,
+            16.5290420409292,
+            15.75258292723447
+          ],
+          "fullWarmEncodeMs": [
+            123.69400006718934,
+            123.47662507090718,
+            123.64541599527001
+          ],
+          "cachedLookupMs": [
+            0.001375097781419754,
+            0.0004169996827840805,
+            0.00029103830456733704
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 1,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3143.907624995336,
+      "coldRequestMs": 3298.823125078343,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 588169216
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 8377.020250000001
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 117.83145798835903,
+      "encodeMs": 48.01600007340312,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 18.3827499859035,
+          "warmEncodeMs": [
+            16.898041940294206,
+            16.725959023460746,
+            17.358999932184815
+          ],
+          "cachedLookupMs": [
+            0.00100000761449337,
+            0.00037497375160455704,
+            0.0002080341801047325
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 282.9553330084309,
+          "warmEncodeMs": [
+            285.0121669471264,
+            392.4531249795109,
+            267.0106249861419
+          ],
+          "cachedLookupMs": [
+            0.008999952115118504,
+            0.003500026650726795,
+            0.003374996595084667
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 601.0506669990718,
+          "warmEncodeMs": [
+            522.5572909694165,
+            634.9510420113802,
+            573.558459058404
+          ],
+          "cachedLookupMs": [
+            0.019458006136119366,
+            0.006749993190169334,
+            0.006334041245281696
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 53.36595803964883,
+          "warmEncodeMs": [
+            55.55170797742903,
+            51.79912503808737,
+            51.29858409054577
+          ],
+          "newOnlyEncodeMs": [
+            16.836166032589972,
+            16.07787504326552,
+            17.51879195217043
+          ],
+          "fullWarmEncodeMs": [
+            91.66650008410215,
+            94.43879104219377,
+            88.9277079841122
+          ],
+          "cachedLookupMs": [
+            0.001458916813135147,
+            0.0004159519448876381,
+            0.0002919696271419525
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 2,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3053.1782920006663,
+      "coldRequestMs": 3219.0257500624284,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 588218368
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 7949.070583000001
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 115.62454095110297,
+      "encodeMs": 42.82879095990211,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 20.517874974757433,
+          "warmEncodeMs": [
+            17.82341697253287,
+            17.174249980598688,
+            17.845875001512468
+          ],
+          "cachedLookupMs": [
+            0.0009589130058884621,
+            0.000333995558321476,
+            0.0002080341801047325
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 239.09645795356482,
+          "warmEncodeMs": [
+            226.41870798543096,
+            320.43704204261303,
+            233.83295896928757
+          ],
+          "cachedLookupMs": [
+            0.011167023330926895,
+            0.0036660348996520042,
+            0.003416091203689575
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 462.5189999351278,
+          "warmEncodeMs": [
+            463.2413340732455,
+            465.0612080004066,
+            620.7519590388983
+          ],
+          "cachedLookupMs": [
+            0.12554205022752285,
+            0.06595905870199203,
+            0.010624993592500687
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 58.163750101812184,
+          "warmEncodeMs": [
+            55.095499963499606,
+            56.34529097005725,
+            71.53820805251598
+          ],
+          "newOnlyEncodeMs": [
+            34.49070802889764,
+            38.24150003492832,
+            28.178000007756054
+          ],
+          "fullWarmEncodeMs": [
+            99.32999999728054,
+            101.60754097159952,
+            98.7878330051899
+          ],
+          "cachedLookupMs": [
+            0.001375097781419754,
+            0.00045797787606716156,
+            0.0003330642357468605
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 2,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3147.7276660734788,
+      "coldRequestMs": 3306.180997984484,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 588185600
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 7725.330791
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 127.74908309802413,
+      "encodeMs": 39.77941698394716,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 18.20670801680535,
+          "warmEncodeMs": [
+            15.931957983411849,
+            16.04833302553743,
+            16.447374946437776
+          ],
+          "cachedLookupMs": [
+            0.0008749775588512421,
+            0.00033294782042503357,
+            0.00020791776478290558
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 271.7071669176221,
+          "warmEncodeMs": [
+            269.0843330929056,
+            617.2100419644266,
+            263.05362500716
+          ],
+          "cachedLookupMs": [
+            0.012457952834665775,
+            0.003915978595614433,
+            0.0032909447327256203
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 559.271042002365,
+          "warmEncodeMs": [
+            489.35525002889335,
+            711.871457984671,
+            506.0129170306027
+          ],
+          "cachedLookupMs": [
+            0.015915953554213047,
+            0.006875023245811462,
+            0.006207963451743126
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 44.05074997339398,
+          "warmEncodeMs": [
+            40.77554203104228,
+            41.03816708084196,
+            40.949834045022726
+          ],
+          "newOnlyEncodeMs": [
+            17.32779201120138,
+            16.619417001493275,
+            17.02575001399964
+          ],
+          "fullWarmEncodeMs": [
+            84.38091701827943,
+            190.4500409727916,
+            81.25399996060878
+          ],
+          "cachedLookupMs": [
+            0.001374981366097927,
+            0.0004580942913889885,
+            0.0002919696271419525
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 4,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3354.589542024769,
+      "coldRequestMs": 3522.11804210674,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 598065152
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 8471.855208000008
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 116.82070791721344,
+      "encodeMs": 42.663541971705854,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 19.266666029579937,
+          "warmEncodeMs": [
+            18.434457946568727,
+            17.211708007380366,
+            17.549291951581836
+          ],
+          "cachedLookupMs": [
+            0.0007919734343886375,
+            0.0002919696271419525,
+            0.000208965502679348
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 223.18908292800188,
+          "warmEncodeMs": [
+            293.03050006274134,
+            213.8984170742333,
+            184.5577920321375
+          ],
+          "cachedLookupMs": [
+            0.010041985660791397,
+            0.004584086127579212,
+            0.0037499703466892242
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 395.392999984324,
+          "warmEncodeMs": [
+            368.05166595149785,
+            365.09729200042784,
+            467.7227090578526
+          ],
+          "cachedLookupMs": [
+            0.02437504008412361,
+            0.01166702713817358,
+            0.00666698906570673
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 61.00824999157339,
+          "warmEncodeMs": [
+            43.541249935515225,
+            41.419959045015275,
+            40.564666967839
+          ],
+          "newOnlyEncodeMs": [
+            16.868832986801863,
+            16.622832976281643,
+            16.953166923485696
+          ],
+          "fullWarmEncodeMs": [
+            65.14362501911819,
+            62.77912494260818,
+            62.98229098320007
+          ],
+          "cachedLookupMs": [
+            0.0012909295037388802,
+            0.00045797787606716156,
+            0.0003330642357468605
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 4,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "fullWarmEncodeMs": "entire unique existing-plus-new batch encoded with a warm model, without a vector cache",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3132.9295840114355,
+      "coldRequestMs": 3292.413833900355,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 587563008
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 6833.262167000008
+    }
+  ],
+  "luna": []
+}

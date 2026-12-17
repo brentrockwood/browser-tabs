@@ -995,3 +995,40 @@ test("the registered onMessage listener returns a stable error for a malformed o
   assert.equal(emptyResult.status, "error");
   assert.equal(emptyResult.code, "unknown_method");
 });
+
+test("toolbar messages keep the response channel open and answer through sendResponse", async () => {
+  let listener;
+  const runtime = {
+    id: "test-extension", getURL: (file) => `chrome-extension://test-extension/${file}`,
+    onMessage: { addListener: (fn) => { listener = fn; } },
+  };
+  installBrowserApi({ runtime, storage: { session: { get: async () => ({}), set: async () => {} } } });
+  await importServiceWorker();
+  let answer;
+  const channel = listener({ method: "agent.status", windowId: 2 }, { id: runtime.id, url: runtime.getURL("popup.html") }, (value) => { answer = value; });
+  assert.equal(channel, true, "must return literal true, not a Promise");
+  await new Promise(setImmediate);
+  assert.deepEqual(answer, {});
+  const rejected = new Promise((resolve) => {
+    assert.equal(listener({ method: "agent.submit", windowId: 2, prompt: "test", requestId: "test" }, { id: runtime.id, url: "https://example.com" }, resolve), true);
+  });
+  assert.equal((await rejected).error.code, "forbidden");
+  const cleared = new Promise((resolve) => {
+    assert.equal(listener({ method: "agent.clear", windowId: 2, confirmed: true }, { id: runtime.id, url: runtime.getURL("popup.html") }, resolve), true);
+  });
+  assert.equal((await cleared).error.code, "reset_refused", "clear routes through the guarded toolbar handler");
+});
+
+test("toolbar callback reports storage failure without leaving a silent open channel", async () => {
+  let listener;
+  const runtime = {
+    id: "test-extension", getURL: (file) => `chrome-extension://test-extension/${file}`,
+    onMessage: { addListener: (fn) => { listener = fn; } },
+  };
+  installBrowserApi({ runtime, storage: { session: { get: async () => { throw new Error("storage unavailable"); } } } });
+  await importServiceWorker();
+  const result = await new Promise((resolve) => {
+    assert.equal(listener({ method: "agent.status", windowId: 2 }, { id: runtime.id, url: runtime.getURL("popup.html") }, resolve), true);
+  });
+  assert.equal(result.error.code, "outcome_unknown");
+});

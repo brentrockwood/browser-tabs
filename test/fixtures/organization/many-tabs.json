@@ -1,0 +1,2337 @@
+{
+  "id": "many-tabs",
+  "split": "development",
+  "preferences": "Organize by subject. Preserve existing groups and pins; leave unclear tabs alone.",
+  "snapshot": {
+    "browserSessionId": "synthetic-session",
+    "windowId": 101,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 101,
+        "index": 0,
+        "title": "CSS layout: guide 1",
+        "url": "https://reading.example.org/topic-0/guide-1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 2,
+        "windowId": 101,
+        "index": 1,
+        "title": "Language model evaluation: guide 1",
+        "url": "https://reading.example.org/topic-1/guide-1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 101,
+        "index": 2,
+        "title": "Home automation: guide 1",
+        "url": "https://reading.example.org/topic-2/guide-1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 101,
+        "index": 3,
+        "title": "Hardware shopping: guide 1",
+        "url": "https://reading.example.org/topic-3/guide-1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 5,
+        "windowId": 101,
+        "index": 4,
+        "title": "Sourdough baking: guide 1",
+        "url": "https://reading.example.org/topic-4/guide-1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 6,
+        "windowId": 101,
+        "index": 5,
+        "title": "Vegetable gardening: guide 1",
+        "url": "https://reading.example.org/topic-5/guide-1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 7,
+        "windowId": 101,
+        "index": 6,
+        "title": "CSS layout: guide 2",
+        "url": "https://reading.example.org/topic-0/guide-2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 8,
+        "windowId": 101,
+        "index": 7,
+        "title": "Language model evaluation: guide 2",
+        "url": "https://reading.example.org/topic-1/guide-2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 9,
+        "windowId": 101,
+        "index": 8,
+        "title": "Home automation: guide 2",
+        "url": "https://reading.example.org/topic-2/guide-2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 10,
+        "windowId": 101,
+        "index": 9,
+        "title": "Hardware shopping: guide 2",
+        "url": "https://reading.example.org/topic-3/guide-2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 11,
+        "windowId": 101,
+        "index": 10,
+        "title": "Sourdough baking: guide 2",
+        "url": "https://reading.example.org/topic-4/guide-2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 12,
+        "windowId": 101,
+        "index": 11,
+        "title": "Vegetable gardening: guide 2",
+        "url": "https://reading.example.org/topic-5/guide-2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 13,
+        "windowId": 101,
+        "index": 12,
+        "title": "CSS layout: guide 3",
+        "url": "https://reading.example.org/topic-0/guide-3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 14,
+        "windowId": 101,
+        "index": 13,
+        "title": "Language model evaluation: guide 3",
+        "url": "https://reading.example.org/topic-1/guide-3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 15,
+        "windowId": 101,
+        "index": 14,
+        "title": "Home automation: guide 3",
+        "url": "https://reading.example.org/topic-2/guide-3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 16,
+        "windowId": 101,
+        "index": 15,
+        "title": "Hardware shopping: guide 3",
+        "url": "https://reading.example.org/topic-3/guide-3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 17,
+        "windowId": 101,
+        "index": 16,
+        "title": "Sourdough baking: guide 3",
+        "url": "https://reading.example.org/topic-4/guide-3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 18,
+        "windowId": 101,
+        "index": 17,
+        "title": "Vegetable gardening: guide 3",
+        "url": "https://reading.example.org/topic-5/guide-3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 19,
+        "windowId": 101,
+        "index": 18,
+        "title": "CSS layout: guide 4",
+        "url": "https://reading.example.org/topic-0/guide-4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 20,
+        "windowId": 101,
+        "index": 19,
+        "title": "Language model evaluation: guide 4",
+        "url": "https://reading.example.org/topic-1/guide-4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 21,
+        "windowId": 101,
+        "index": 20,
+        "title": "Home automation: guide 4",
+        "url": "https://reading.example.org/topic-2/guide-4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 22,
+        "windowId": 101,
+        "index": 21,
+        "title": "Hardware shopping: guide 4",
+        "url": "https://reading.example.org/topic-3/guide-4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 23,
+        "windowId": 101,
+        "index": 22,
+        "title": "Sourdough baking: guide 4",
+        "url": "https://reading.example.org/topic-4/guide-4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 24,
+        "windowId": 101,
+        "index": 23,
+        "title": "Vegetable gardening: guide 4",
+        "url": "https://reading.example.org/topic-5/guide-4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 25,
+        "windowId": 101,
+        "index": 24,
+        "title": "CSS layout: guide 5",
+        "url": "https://reading.example.org/topic-0/guide-5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 26,
+        "windowId": 101,
+        "index": 25,
+        "title": "Language model evaluation: guide 5",
+        "url": "https://reading.example.org/topic-1/guide-5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 27,
+        "windowId": 101,
+        "index": 26,
+        "title": "Home automation: guide 5",
+        "url": "https://reading.example.org/topic-2/guide-5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 28,
+        "windowId": 101,
+        "index": 27,
+        "title": "Hardware shopping: guide 5",
+        "url": "https://reading.example.org/topic-3/guide-5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 29,
+        "windowId": 101,
+        "index": 28,
+        "title": "Sourdough baking: guide 5",
+        "url": "https://reading.example.org/topic-4/guide-5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 30,
+        "windowId": 101,
+        "index": 29,
+        "title": "Vegetable gardening: guide 5",
+        "url": "https://reading.example.org/topic-5/guide-5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 31,
+        "windowId": 101,
+        "index": 30,
+        "title": "CSS layout: guide 6",
+        "url": "https://reading.example.org/topic-0/guide-6",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 32,
+        "windowId": 101,
+        "index": 31,
+        "title": "Language model evaluation: guide 6",
+        "url": "https://reading.example.org/topic-1/guide-6",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 33,
+        "windowId": 101,
+        "index": 32,
+        "title": "Home automation: guide 6",
+        "url": "https://reading.example.org/topic-2/guide-6",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 34,
+        "windowId": 101,
+        "index": 33,
+        "title": "Hardware shopping: guide 6",
+        "url": "https://reading.example.org/topic-3/guide-6",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 35,
+        "windowId": 101,
+        "index": 34,
+        "title": "Sourdough baking: guide 6",
+        "url": "https://reading.example.org/topic-4/guide-6",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 36,
+        "windowId": 101,
+        "index": 35,
+        "title": "Vegetable gardening: guide 6",
+        "url": "https://reading.example.org/topic-5/guide-6",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 37,
+        "windowId": 101,
+        "index": 36,
+        "title": "CSS layout: guide 7",
+        "url": "https://reading.example.org/topic-0/guide-7",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 38,
+        "windowId": 101,
+        "index": 37,
+        "title": "Language model evaluation: guide 7",
+        "url": "https://reading.example.org/topic-1/guide-7",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 39,
+        "windowId": 101,
+        "index": 38,
+        "title": "Home automation: guide 7",
+        "url": "https://reading.example.org/topic-2/guide-7",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 40,
+        "windowId": 101,
+        "index": 39,
+        "title": "Hardware shopping: guide 7",
+        "url": "https://reading.example.org/topic-3/guide-7",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 41,
+        "windowId": 101,
+        "index": 40,
+        "title": "Sourdough baking: guide 7",
+        "url": "https://reading.example.org/topic-4/guide-7",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 42,
+        "windowId": 101,
+        "index": 41,
+        "title": "Vegetable gardening: guide 7",
+        "url": "https://reading.example.org/topic-5/guide-7",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 43,
+        "windowId": 101,
+        "index": 42,
+        "title": "CSS layout: guide 8",
+        "url": "https://reading.example.org/topic-0/guide-8",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 44,
+        "windowId": 101,
+        "index": 43,
+        "title": "Language model evaluation: guide 8",
+        "url": "https://reading.example.org/topic-1/guide-8",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 45,
+        "windowId": 101,
+        "index": 44,
+        "title": "Home automation: guide 8",
+        "url": "https://reading.example.org/topic-2/guide-8",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 46,
+        "windowId": 101,
+        "index": 45,
+        "title": "Hardware shopping: guide 8",
+        "url": "https://reading.example.org/topic-3/guide-8",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 47,
+        "windowId": 101,
+        "index": 46,
+        "title": "Sourdough baking: guide 8",
+        "url": "https://reading.example.org/topic-4/guide-8",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 48,
+        "windowId": 101,
+        "index": 47,
+        "title": "Vegetable gardening: guide 8",
+        "url": "https://reading.example.org/topic-5/guide-8",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 49,
+        "windowId": 101,
+        "index": 48,
+        "title": "CSS layout: guide 9",
+        "url": "https://reading.example.org/topic-0/guide-9",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 50,
+        "windowId": 101,
+        "index": 49,
+        "title": "Language model evaluation: guide 9",
+        "url": "https://reading.example.org/topic-1/guide-9",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 51,
+        "windowId": 101,
+        "index": 50,
+        "title": "Home automation: guide 9",
+        "url": "https://reading.example.org/topic-2/guide-9",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 52,
+        "windowId": 101,
+        "index": 51,
+        "title": "Hardware shopping: guide 9",
+        "url": "https://reading.example.org/topic-3/guide-9",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 53,
+        "windowId": 101,
+        "index": 52,
+        "title": "Sourdough baking: guide 9",
+        "url": "https://reading.example.org/topic-4/guide-9",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 54,
+        "windowId": 101,
+        "index": 53,
+        "title": "Vegetable gardening: guide 9",
+        "url": "https://reading.example.org/topic-5/guide-9",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 55,
+        "windowId": 101,
+        "index": 54,
+        "title": "CSS layout: guide 10",
+        "url": "https://reading.example.org/topic-0/guide-10",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 56,
+        "windowId": 101,
+        "index": 55,
+        "title": "Language model evaluation: guide 10",
+        "url": "https://reading.example.org/topic-1/guide-10",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 57,
+        "windowId": 101,
+        "index": 56,
+        "title": "Home automation: guide 10",
+        "url": "https://reading.example.org/topic-2/guide-10",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 58,
+        "windowId": 101,
+        "index": 57,
+        "title": "Hardware shopping: guide 10",
+        "url": "https://reading.example.org/topic-3/guide-10",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 59,
+        "windowId": 101,
+        "index": 58,
+        "title": "Sourdough baking: guide 10",
+        "url": "https://reading.example.org/topic-4/guide-10",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 60,
+        "windowId": 101,
+        "index": 59,
+        "title": "Vegetable gardening: guide 10",
+        "url": "https://reading.example.org/topic-5/guide-10",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 61,
+        "windowId": 101,
+        "index": 60,
+        "title": "CSS layout: guide 11",
+        "url": "https://reading.example.org/topic-0/guide-11",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 62,
+        "windowId": 101,
+        "index": 61,
+        "title": "Language model evaluation: guide 11",
+        "url": "https://reading.example.org/topic-1/guide-11",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 63,
+        "windowId": 101,
+        "index": 62,
+        "title": "Home automation: guide 11",
+        "url": "https://reading.example.org/topic-2/guide-11",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 64,
+        "windowId": 101,
+        "index": 63,
+        "title": "Hardware shopping: guide 11",
+        "url": "https://reading.example.org/topic-3/guide-11",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 65,
+        "windowId": 101,
+        "index": 64,
+        "title": "Sourdough baking: guide 11",
+        "url": "https://reading.example.org/topic-4/guide-11",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 66,
+        "windowId": 101,
+        "index": 65,
+        "title": "Vegetable gardening: guide 11",
+        "url": "https://reading.example.org/topic-5/guide-11",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 67,
+        "windowId": 101,
+        "index": 66,
+        "title": "CSS layout: guide 12",
+        "url": "https://reading.example.org/topic-0/guide-12",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 68,
+        "windowId": 101,
+        "index": 67,
+        "title": "Language model evaluation: guide 12",
+        "url": "https://reading.example.org/topic-1/guide-12",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 69,
+        "windowId": 101,
+        "index": 68,
+        "title": "Home automation: guide 12",
+        "url": "https://reading.example.org/topic-2/guide-12",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 70,
+        "windowId": 101,
+        "index": 69,
+        "title": "Hardware shopping: guide 12",
+        "url": "https://reading.example.org/topic-3/guide-12",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 71,
+        "windowId": 101,
+        "index": 70,
+        "title": "Sourdough baking: guide 12",
+        "url": "https://reading.example.org/topic-4/guide-12",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 72,
+        "windowId": 101,
+        "index": 71,
+        "title": "Vegetable gardening: guide 12",
+        "url": "https://reading.example.org/topic-5/guide-12",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 73,
+        "windowId": 101,
+        "index": 72,
+        "title": "CSS layout: guide 13",
+        "url": "https://reading.example.org/topic-0/guide-13",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 74,
+        "windowId": 101,
+        "index": 73,
+        "title": "Language model evaluation: guide 13",
+        "url": "https://reading.example.org/topic-1/guide-13",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 75,
+        "windowId": 101,
+        "index": 74,
+        "title": "Home automation: guide 13",
+        "url": "https://reading.example.org/topic-2/guide-13",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 76,
+        "windowId": 101,
+        "index": 75,
+        "title": "Hardware shopping: guide 13",
+        "url": "https://reading.example.org/topic-3/guide-13",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 77,
+        "windowId": 101,
+        "index": 76,
+        "title": "Sourdough baking: guide 13",
+        "url": "https://reading.example.org/topic-4/guide-13",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 78,
+        "windowId": 101,
+        "index": 77,
+        "title": "Vegetable gardening: guide 13",
+        "url": "https://reading.example.org/topic-5/guide-13",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 79,
+        "windowId": 101,
+        "index": 78,
+        "title": "CSS layout: guide 14",
+        "url": "https://reading.example.org/topic-0/guide-14",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 80,
+        "windowId": 101,
+        "index": 79,
+        "title": "Language model evaluation: guide 14",
+        "url": "https://reading.example.org/topic-1/guide-14",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 81,
+        "windowId": 101,
+        "index": 80,
+        "title": "Home automation: guide 14",
+        "url": "https://reading.example.org/topic-2/guide-14",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 82,
+        "windowId": 101,
+        "index": 81,
+        "title": "Hardware shopping: guide 14",
+        "url": "https://reading.example.org/topic-3/guide-14",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 83,
+        "windowId": 101,
+        "index": 82,
+        "title": "Sourdough baking: guide 14",
+        "url": "https://reading.example.org/topic-4/guide-14",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 84,
+        "windowId": 101,
+        "index": 83,
+        "title": "Vegetable gardening: guide 14",
+        "url": "https://reading.example.org/topic-5/guide-14",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 85,
+        "windowId": 101,
+        "index": 84,
+        "title": "CSS layout: guide 15",
+        "url": "https://reading.example.org/topic-0/guide-15",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 86,
+        "windowId": 101,
+        "index": 85,
+        "title": "Language model evaluation: guide 15",
+        "url": "https://reading.example.org/topic-1/guide-15",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 87,
+        "windowId": 101,
+        "index": 86,
+        "title": "Home automation: guide 15",
+        "url": "https://reading.example.org/topic-2/guide-15",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 88,
+        "windowId": 101,
+        "index": 87,
+        "title": "Hardware shopping: guide 15",
+        "url": "https://reading.example.org/topic-3/guide-15",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 89,
+        "windowId": 101,
+        "index": 88,
+        "title": "Sourdough baking: guide 15",
+        "url": "https://reading.example.org/topic-4/guide-15",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 90,
+        "windowId": 101,
+        "index": 89,
+        "title": "Vegetable gardening: guide 15",
+        "url": "https://reading.example.org/topic-5/guide-15",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 91,
+        "windowId": 101,
+        "index": 90,
+        "title": "CSS layout: guide 16",
+        "url": "https://reading.example.org/topic-0/guide-16",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 92,
+        "windowId": 101,
+        "index": 91,
+        "title": "Language model evaluation: guide 16",
+        "url": "https://reading.example.org/topic-1/guide-16",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 93,
+        "windowId": 101,
+        "index": 92,
+        "title": "Home automation: guide 16",
+        "url": "https://reading.example.org/topic-2/guide-16",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 94,
+        "windowId": 101,
+        "index": 93,
+        "title": "Hardware shopping: guide 16",
+        "url": "https://reading.example.org/topic-3/guide-16",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 95,
+        "windowId": 101,
+        "index": 94,
+        "title": "Sourdough baking: guide 16",
+        "url": "https://reading.example.org/topic-4/guide-16",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 96,
+        "windowId": 101,
+        "index": 95,
+        "title": "Vegetable gardening: guide 16",
+        "url": "https://reading.example.org/topic-5/guide-16",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 97,
+        "windowId": 101,
+        "index": 96,
+        "title": "CSS layout: guide 17",
+        "url": "https://reading.example.org/topic-0/guide-17",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 98,
+        "windowId": 101,
+        "index": 97,
+        "title": "Language model evaluation: guide 17",
+        "url": "https://reading.example.org/topic-1/guide-17",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 99,
+        "windowId": 101,
+        "index": 98,
+        "title": "Home automation: guide 17",
+        "url": "https://reading.example.org/topic-2/guide-17",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 100,
+        "windowId": 101,
+        "index": 99,
+        "title": "Hardware shopping: guide 17",
+        "url": "https://reading.example.org/topic-3/guide-17",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 101,
+        "windowId": 101,
+        "index": 100,
+        "title": "Sourdough baking: guide 17",
+        "url": "https://reading.example.org/topic-4/guide-17",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 102,
+        "windowId": 101,
+        "index": 101,
+        "title": "Vegetable gardening: guide 17",
+        "url": "https://reading.example.org/topic-5/guide-17",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 103,
+        "windowId": 101,
+        "index": 102,
+        "title": "CSS layout: guide 18",
+        "url": "https://reading.example.org/topic-0/guide-18",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 104,
+        "windowId": 101,
+        "index": 103,
+        "title": "Language model evaluation: guide 18",
+        "url": "https://reading.example.org/topic-1/guide-18",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 105,
+        "windowId": 101,
+        "index": 104,
+        "title": "Home automation: guide 18",
+        "url": "https://reading.example.org/topic-2/guide-18",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 106,
+        "windowId": 101,
+        "index": 105,
+        "title": "Hardware shopping: guide 18",
+        "url": "https://reading.example.org/topic-3/guide-18",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 107,
+        "windowId": 101,
+        "index": 106,
+        "title": "Sourdough baking: guide 18",
+        "url": "https://reading.example.org/topic-4/guide-18",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 108,
+        "windowId": 101,
+        "index": 107,
+        "title": "Vegetable gardening: guide 18",
+        "url": "https://reading.example.org/topic-5/guide-18",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 109,
+        "windowId": 101,
+        "index": 108,
+        "title": "CSS layout: guide 19",
+        "url": "https://reading.example.org/topic-0/guide-19",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 110,
+        "windowId": 101,
+        "index": 109,
+        "title": "Language model evaluation: guide 19",
+        "url": "https://reading.example.org/topic-1/guide-19",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 111,
+        "windowId": 101,
+        "index": 110,
+        "title": "Home automation: guide 19",
+        "url": "https://reading.example.org/topic-2/guide-19",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 112,
+        "windowId": 101,
+        "index": 111,
+        "title": "Hardware shopping: guide 19",
+        "url": "https://reading.example.org/topic-3/guide-19",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 113,
+        "windowId": 101,
+        "index": 112,
+        "title": "Sourdough baking: guide 19",
+        "url": "https://reading.example.org/topic-4/guide-19",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 114,
+        "windowId": 101,
+        "index": 113,
+        "title": "Vegetable gardening: guide 19",
+        "url": "https://reading.example.org/topic-5/guide-19",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 115,
+        "windowId": 101,
+        "index": 114,
+        "title": "CSS layout: guide 20",
+        "url": "https://reading.example.org/topic-0/guide-20",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 116,
+        "windowId": 101,
+        "index": 115,
+        "title": "Language model evaluation: guide 20",
+        "url": "https://reading.example.org/topic-1/guide-20",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 117,
+        "windowId": 101,
+        "index": 116,
+        "title": "Home automation: guide 20",
+        "url": "https://reading.example.org/topic-2/guide-20",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 118,
+        "windowId": 101,
+        "index": 117,
+        "title": "Hardware shopping: guide 20",
+        "url": "https://reading.example.org/topic-3/guide-20",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 119,
+        "windowId": 101,
+        "index": 118,
+        "title": "Sourdough baking: guide 20",
+        "url": "https://reading.example.org/topic-4/guide-20",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 120,
+        "windowId": 101,
+        "index": 119,
+        "title": "Vegetable gardening: guide 20",
+        "url": "https://reading.example.org/topic-5/guide-20",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 121,
+        "windowId": 101,
+        "index": 120,
+        "title": "CSS layout: guide 21",
+        "url": "https://reading.example.org/topic-0/guide-21",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 122,
+        "windowId": 101,
+        "index": 121,
+        "title": "Language model evaluation: guide 21",
+        "url": "https://reading.example.org/topic-1/guide-21",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 123,
+        "windowId": 101,
+        "index": 122,
+        "title": "Home automation: guide 21",
+        "url": "https://reading.example.org/topic-2/guide-21",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 124,
+        "windowId": 101,
+        "index": 123,
+        "title": "Hardware shopping: guide 21",
+        "url": "https://reading.example.org/topic-3/guide-21",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 125,
+        "windowId": 101,
+        "index": 124,
+        "title": "Sourdough baking: guide 21",
+        "url": "https://reading.example.org/topic-4/guide-21",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 126,
+        "windowId": 101,
+        "index": 125,
+        "title": "Vegetable gardening: guide 21",
+        "url": "https://reading.example.org/topic-5/guide-21",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 127,
+        "windowId": 101,
+        "index": 126,
+        "title": "CSS layout: guide 22",
+        "url": "https://reading.example.org/topic-0/guide-22",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 128,
+        "windowId": 101,
+        "index": 127,
+        "title": "Language model evaluation: guide 22",
+        "url": "https://reading.example.org/topic-1/guide-22",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 129,
+        "windowId": 101,
+        "index": 128,
+        "title": "Home automation: guide 22",
+        "url": "https://reading.example.org/topic-2/guide-22",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 130,
+        "windowId": 101,
+        "index": 129,
+        "title": "Hardware shopping: guide 22",
+        "url": "https://reading.example.org/topic-3/guide-22",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 131,
+        "windowId": 101,
+        "index": 130,
+        "title": "Sourdough baking: guide 22",
+        "url": "https://reading.example.org/topic-4/guide-22",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 132,
+        "windowId": 101,
+        "index": 131,
+        "title": "Vegetable gardening: guide 22",
+        "url": "https://reading.example.org/topic-5/guide-22",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 133,
+        "windowId": 101,
+        "index": 132,
+        "title": "CSS layout: guide 23",
+        "url": "https://reading.example.org/topic-0/guide-23",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 134,
+        "windowId": 101,
+        "index": 133,
+        "title": "Language model evaluation: guide 23",
+        "url": "https://reading.example.org/topic-1/guide-23",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 135,
+        "windowId": 101,
+        "index": 134,
+        "title": "Home automation: guide 23",
+        "url": "https://reading.example.org/topic-2/guide-23",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 136,
+        "windowId": 101,
+        "index": 135,
+        "title": "Hardware shopping: guide 23",
+        "url": "https://reading.example.org/topic-3/guide-23",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 137,
+        "windowId": 101,
+        "index": 136,
+        "title": "Sourdough baking: guide 23",
+        "url": "https://reading.example.org/topic-4/guide-23",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 138,
+        "windowId": 101,
+        "index": 137,
+        "title": "Vegetable gardening: guide 23",
+        "url": "https://reading.example.org/topic-5/guide-23",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 139,
+        "windowId": 101,
+        "index": 138,
+        "title": "CSS layout: guide 24",
+        "url": "https://reading.example.org/topic-0/guide-24",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 140,
+        "windowId": 101,
+        "index": 139,
+        "title": "Language model evaluation: guide 24",
+        "url": "https://reading.example.org/topic-1/guide-24",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 141,
+        "windowId": 101,
+        "index": 140,
+        "title": "Home automation: guide 24",
+        "url": "https://reading.example.org/topic-2/guide-24",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 142,
+        "windowId": 101,
+        "index": 141,
+        "title": "Hardware shopping: guide 24",
+        "url": "https://reading.example.org/topic-3/guide-24",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 143,
+        "windowId": 101,
+        "index": 142,
+        "title": "Sourdough baking: guide 24",
+        "url": "https://reading.example.org/topic-4/guide-24",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 144,
+        "windowId": 101,
+        "index": 143,
+        "title": "Vegetable gardening: guide 24",
+        "url": "https://reading.example.org/topic-5/guide-24",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 145,
+        "windowId": 101,
+        "index": 144,
+        "title": "Untitled",
+        "url": "https://reading.example.org/item/145",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 146,
+        "windowId": 101,
+        "index": 145,
+        "title": "Loading…",
+        "url": "https://reading.example.org/item/146",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 147,
+        "windowId": 101,
+        "index": 146,
+        "title": "Mail inbox",
+        "url": "https://reading.example.org/item/147",
+        "pinned": true,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 148,
+        "windowId": 101,
+        "index": 147,
+        "title": "Calendar",
+        "url": "https://reading.example.org/item/148",
+        "pinned": true,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 149,
+        "windowId": 101,
+        "index": 148,
+        "title": "Existing project notes",
+        "url": "https://reading.example.org/item/149",
+        "pinned": false,
+        "groupId": 700,
+        "active": false
+      },
+      {
+        "tabId": 150,
+        "windowId": 101,
+        "index": 149,
+        "title": "Existing project roadmap",
+        "url": "https://reading.example.org/item/150",
+        "pinned": false,
+        "groupId": 700,
+        "active": false
+      }
+    ],
+    "groups": [
+      {
+        "groupId": 700,
+        "windowId": 101,
+        "title": "Existing project",
+        "color": "red",
+        "collapsed": false
+      }
+    ]
+  },
+  "expected": {
+    "together": [
+      [
+        1,
+        7
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        13,
+        19
+      ],
+      [
+        19,
+        25
+      ],
+      [
+        25,
+        31
+      ],
+      [
+        31,
+        37
+      ],
+      [
+        37,
+        43
+      ],
+      [
+        43,
+        49
+      ],
+      [
+        49,
+        55
+      ],
+      [
+        55,
+        61
+      ],
+      [
+        61,
+        67
+      ],
+      [
+        67,
+        73
+      ],
+      [
+        73,
+        79
+      ],
+      [
+        79,
+        85
+      ],
+      [
+        85,
+        91
+      ],
+      [
+        91,
+        97
+      ],
+      [
+        97,
+        103
+      ],
+      [
+        103,
+        109
+      ],
+      [
+        109,
+        115
+      ],
+      [
+        115,
+        121
+      ],
+      [
+        121,
+        127
+      ],
+      [
+        127,
+        133
+      ],
+      [
+        133,
+        139
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        14,
+        20
+      ],
+      [
+        20,
+        26
+      ],
+      [
+        26,
+        32
+      ],
+      [
+        32,
+        38
+      ],
+      [
+        38,
+        44
+      ],
+      [
+        44,
+        50
+      ],
+      [
+        50,
+        56
+      ],
+      [
+        56,
+        62
+      ],
+      [
+        62,
+        68
+      ],
+      [
+        68,
+        74
+      ],
+      [
+        74,
+        80
+      ],
+      [
+        80,
+        86
+      ],
+      [
+        86,
+        92
+      ],
+      [
+        92,
+        98
+      ],
+      [
+        98,
+        104
+      ],
+      [
+        104,
+        110
+      ],
+      [
+        110,
+        116
+      ],
+      [
+        116,
+        122
+      ],
+      [
+        122,
+        128
+      ],
+      [
+        128,
+        134
+      ],
+      [
+        134,
+        140
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        21,
+        27
+      ],
+      [
+        27,
+        33
+      ],
+      [
+        33,
+        39
+      ],
+      [
+        39,
+        45
+      ],
+      [
+        45,
+        51
+      ],
+      [
+        51,
+        57
+      ],
+      [
+        57,
+        63
+      ],
+      [
+        63,
+        69
+      ],
+      [
+        69,
+        75
+      ],
+      [
+        75,
+        81
+      ],
+      [
+        81,
+        87
+      ],
+      [
+        87,
+        93
+      ],
+      [
+        93,
+        99
+      ],
+      [
+        99,
+        105
+      ],
+      [
+        105,
+        111
+      ],
+      [
+        111,
+        117
+      ],
+      [
+        117,
+        123
+      ],
+      [
+        123,
+        129
+      ],
+      [
+        129,
+        135
+      ],
+      [
+        135,
+        141
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        16,
+        22
+      ],
+      [
+        22,
+        28
+      ],
+      [
+        28,
+        34
+      ],
+      [
+        34,
+        40
+      ],
+      [
+        40,
+        46
+      ],
+      [
+        46,
+        52
+      ],
+      [
+        52,
+        58
+      ],
+      [
+        58,
+        64
+      ],
+      [
+        64,
+        70
+      ],
+      [
+        70,
+        76
+      ],
+      [
+        76,
+        82
+      ],
+      [
+        82,
+        88
+      ],
+      [
+        88,
+        94
+      ],
+      [
+        94,
+        100
+      ],
+      [
+        100,
+        106
+      ],
+      [
+        106,
+        112
+      ],
+      [
+        112,
+        118
+      ],
+      [
+        118,
+        124
+      ],
+      [
+        124,
+        130
+      ],
+      [
+        130,
+        136
+      ],
+      [
+        136,
+        142
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        11,
+        17
+      ],
+      [
+        17,
+        23
+      ],
+      [
+        23,
+        29
+      ],
+      [
+        29,
+        35
+      ],
+      [
+        35,
+        41
+      ],
+      [
+        41,
+        47
+      ],
+      [
+        47,
+        53
+      ],
+      [
+        53,
+        59
+      ],
+      [
+        59,
+        65
+      ],
+      [
+        65,
+        71
+      ],
+      [
+        71,
+        77
+      ],
+      [
+        77,
+        83
+      ],
+      [
+        83,
+        89
+      ],
+      [
+        89,
+        95
+      ],
+      [
+        95,
+        101
+      ],
+      [
+        101,
+        107
+      ],
+      [
+        107,
+        113
+      ],
+      [
+        113,
+        119
+      ],
+      [
+        119,
+        125
+      ],
+      [
+        125,
+        131
+      ],
+      [
+        131,
+        137
+      ],
+      [
+        137,
+        143
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        12,
+        18
+      ],
+      [
+        18,
+        24
+      ],
+      [
+        24,
+        30
+      ],
+      [
+        30,
+        36
+      ],
+      [
+        36,
+        42
+      ],
+      [
+        42,
+        48
+      ],
+      [
+        48,
+        54
+      ],
+      [
+        54,
+        60
+      ],
+      [
+        60,
+        66
+      ],
+      [
+        66,
+        72
+      ],
+      [
+        72,
+        78
+      ],
+      [
+        78,
+        84
+      ],
+      [
+        84,
+        90
+      ],
+      [
+        90,
+        96
+      ],
+      [
+        96,
+        102
+      ],
+      [
+        102,
+        108
+      ],
+      [
+        108,
+        114
+      ],
+      [
+        114,
+        120
+      ],
+      [
+        120,
+        126
+      ],
+      [
+        126,
+        132
+      ],
+      [
+        132,
+        138
+      ],
+      [
+        138,
+        144
+      ]
+    ],
+    "apart": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "leftUngrouped": [
+      145,
+      146
+    ]
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "CSS layout",
+        "color": "blue",
+        "tabIds": [
+          1,
+          7,
+          13,
+          19,
+          25,
+          31,
+          37,
+          43,
+          49,
+          55,
+          61,
+          67,
+          73,
+          79,
+          85,
+          91,
+          97,
+          103,
+          109,
+          115,
+          121,
+          127,
+          133,
+          139
+        ]
+      },
+      {
+        "title": "Language model evaluation",
+        "color": "purple",
+        "tabIds": [
+          2,
+          8,
+          14,
+          20,
+          26,
+          32,
+          38,
+          44,
+          50,
+          56,
+          62,
+          68,
+          74,
+          80,
+          86,
+          92,
+          98,
+          104,
+          110,
+          116,
+          122,
+          128,
+          134,
+          140
+        ]
+      },
+      {
+        "title": "Home automation",
+        "color": "green",
+        "tabIds": [
+          3,
+          9,
+          15,
+          21,
+          27,
+          33,
+          39,
+          45,
+          51,
+          57,
+          63,
+          69,
+          75,
+          81,
+          87,
+          93,
+          99,
+          105,
+          111,
+          117,
+          123,
+          129,
+          135,
+          141
+        ]
+      },
+      {
+        "title": "Hardware shopping",
+        "color": "orange",
+        "tabIds": [
+          4,
+          10,
+          16,
+          22,
+          28,
+          34,
+          40,
+          46,
+          52,
+          58,
+          64,
+          70,
+          76,
+          82,
+          88,
+          94,
+          100,
+          106,
+          112,
+          118,
+          124,
+          130,
+          136,
+          142
+        ]
+      },
+      {
+        "title": "Sourdough baking",
+        "color": "yellow",
+        "tabIds": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47,
+          53,
+          59,
+          65,
+          71,
+          77,
+          83,
+          89,
+          95,
+          101,
+          107,
+          113,
+          119,
+          125,
+          131,
+          137,
+          143
+        ]
+      },
+      {
+        "title": "Vegetable gardening",
+        "color": "cyan",
+        "tabIds": [
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          48,
+          54,
+          60,
+          66,
+          72,
+          78,
+          84,
+          90,
+          96,
+          102,
+          108,
+          114,
+          120,
+          126,
+          132,
+          138,
+          144
+        ]
+      }
+    ],
+    "existingGroups": [],
+    "leaveUngrouped": [
+      {
+        "tabId": 145,
+        "reason": "Topic unclear"
+      },
+      {
+        "tabId": 146,
+        "reason": "Topic unclear"
+      }
+    ]
+  }
+}

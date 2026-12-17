@@ -1,0 +1,127 @@
+{
+  "id": "unclear-navigation",
+  "split": "challenge",
+  "preferences": "Group only pages with a clear shared subject. Keep generic app screens and ambiguous titles ungrouped; a shared host is not enough.",
+  "snapshot": {
+    "browserSessionId": "synthetic-challenge-session",
+    "windowId": 201,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 201,
+        "index": 0,
+        "title": "Dividing perennial clumps after flowering",
+        "url": "https://plot.example.org/guides/division",
+        "pinned": false,
+        "groupId": -1,
+        "active": true
+      },
+      {
+        "tabId": 2,
+        "windowId": 201,
+        "index": 1,
+        "title": "Propagating border plants by root separation",
+        "url": "https://grow.example.net/guide/root-separation",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 201,
+        "index": 2,
+        "title": "Workspace",
+        "url": "https://plot.example.org/app",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 201,
+        "index": 3,
+        "title": "Continue",
+        "url": "https://grow.example.net/start",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 5,
+        "windowId": 201,
+        "index": 4,
+        "title": "Divisions",
+        "url": "https://desk.example.com/view",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 6,
+        "windowId": 201,
+        "index": 5,
+        "title": "Untitled board",
+        "url": "https://desk.example.com/board",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      }
+    ],
+    "groups": []
+  },
+  "expected": {
+    "together": [
+      [
+        1,
+        2
+      ]
+    ],
+    "apart": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "leftUngrouped": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "Plant propagation",
+        "color": "green",
+        "tabIds": [
+          1,
+          2
+        ]
+      }
+    ],
+    "existingGroups": [],
+    "leaveUngrouped": [
+      {
+        "tabId": 3,
+        "reason": "Generic workspace without a subject."
+      },
+      {
+        "tabId": 4,
+        "reason": "Navigation screen without a subject."
+      },
+      {
+        "tabId": 5,
+        "reason": "The title does not identify an activity."
+      },
+      {
+        "tabId": 6,
+        "reason": "No subject is visible."
+      }
+    ]
+  }
+}

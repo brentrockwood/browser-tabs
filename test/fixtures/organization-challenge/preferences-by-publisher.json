@@ -1,0 +1,125 @@
+{
+  "id": "preferences-by-publisher",
+  "split": "challenge",
+  "preferences": "For a publisher review, group by website: all Almanac pages together and all Observatory pages together, regardless of subject. Keep the two publishers separate.",
+  "snapshot": {
+    "browserSessionId": "synthetic-challenge-session",
+    "windowId": 201,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 201,
+        "index": 0,
+        "title": "Gnomon angles for a garden sundial",
+        "url": "https://almanac.example.org/sundial/angles",
+        "pinned": false,
+        "groupId": -1,
+        "active": true
+      },
+      {
+        "tabId": 2,
+        "windowId": 201,
+        "index": 1,
+        "title": "Measuring solar time with a shadow dial",
+        "url": "https://observatory.example.net/sundial/shadows",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 201,
+        "index": 2,
+        "title": "Cutting tapered dovetails for a drawer",
+        "url": "https://almanac.example.org/joinery/dovetails",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 201,
+        "index": 3,
+        "title": "Fitting interlocking drawer corner joints",
+        "url": "https://observatory.example.net/joinery/corners",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 5,
+        "windowId": 201,
+        "index": 4,
+        "title": "Reading contour intervals on walking maps",
+        "url": "https://almanac.example.org/maps/contours",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 6,
+        "windowId": 201,
+        "index": 5,
+        "title": "Interpreting elevation lines on a trail sheet",
+        "url": "https://observatory.example.net/maps/elevation",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      }
+    ],
+    "groups": []
+  },
+  "expected": {
+    "together": [
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        2,
+        4,
+        6
+      ]
+    ],
+    "apart": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "leftUngrouped": []
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "Almanac",
+        "color": "blue",
+        "tabIds": [
+          1,
+          3,
+          5
+        ]
+      },
+      {
+        "title": "Observatory",
+        "color": "purple",
+        "tabIds": [
+          2,
+          4,
+          6
+        ]
+      }
+    ],
+    "existingGroups": [],
+    "leaveUngrouped": []
+  }
+}

@@ -66,6 +66,10 @@ jobs:
         env:
           CHROME_PATH: ${{ runner.temp }}/chrome-ci
         run: npm run test:smoke:bridge
+      - name: Chromium toolbar organization smoke
+        env:
+          CHROME_PATH: ${{ runner.temp }}/chrome-ci
+        run: npm run test:smoke:popup
       - name: Firefox read-API and unsupported-mutation smoke
         env:
           FIREFOX_PATH: ${{ steps.firefox.outputs.firefox-path }}

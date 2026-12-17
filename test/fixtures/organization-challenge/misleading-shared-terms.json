@@ -1,0 +1,133 @@
+{
+  "id": "misleading-shared-terms",
+  "split": "challenge",
+  "preferences": "Keep distinct activities separate even when their terminology overlaps.",
+  "snapshot": {
+    "browserSessionId": "synthetic-challenge-session",
+    "windowId": 201,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 201,
+        "index": 0,
+        "title": "Reed selection for a bassoon mouthpiece",
+        "url": "https://workshop.example.org/reed/selection",
+        "pinned": false,
+        "groupId": -1,
+        "active": true
+      },
+      {
+        "tabId": 2,
+        "windowId": 201,
+        "index": 1,
+        "title": "Adjusting cane blades for woodwind response",
+        "url": "https://manual.example.net/cane/blades",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 201,
+        "index": 2,
+        "title": "Reed beds as nesting habitat",
+        "url": "https://workshop.example.org/reed/habitat",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 201,
+        "index": 3,
+        "title": "Restoring marsh vegetation for wetland birds",
+        "url": "https://manual.example.net/marsh/restoration",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 5,
+        "windowId": 201,
+        "index": 4,
+        "title": "Reed spacing in a floor loom",
+        "url": "https://workshop.example.org/reed/spacing",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 6,
+        "windowId": 201,
+        "index": 5,
+        "title": "Sleying warp ends through the beater",
+        "url": "https://manual.example.net/warp/sleying",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      }
+    ],
+    "groups": []
+  },
+  "expected": {
+    "together": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "apart": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "leftUngrouped": []
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "Woodwind repair",
+        "color": "blue",
+        "tabIds": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Wetland habitat",
+        "color": "green",
+        "tabIds": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Weaving",
+        "color": "orange",
+        "tabIds": [
+          5,
+          6
+        ]
+      }
+    ],
+    "existingGroups": [],
+    "leaveUngrouped": []
+  }
+}

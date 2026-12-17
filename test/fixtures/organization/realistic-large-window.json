@@ -1,0 +1,488 @@
+{
+  "id": "realistic-large-window",
+  "split": "holdout",
+  "preferences": "Keep web development, AI research, lab operations, hardware shopping, and gardening separate. Leave daily apps and ambiguous pages alone; preserve pinned and already grouped tabs.",
+  "snapshot": {
+    "browserSessionId": "synthetic-session",
+    "windowId": 101,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 101,
+        "index": 0,
+        "title": "CSS grid",
+        "url": "https://reading.example.org/web/1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 2,
+        "windowId": 101,
+        "index": 1,
+        "title": "CSS flexbox",
+        "url": "https://reading.example.org/web/2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 101,
+        "index": 2,
+        "title": "JavaScript modules",
+        "url": "https://reading.example.org/web/3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 101,
+        "index": 3,
+        "title": "Browser events",
+        "url": "https://reading.example.org/web/4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 5,
+        "windowId": 101,
+        "index": 4,
+        "title": "Accessible forms",
+        "url": "https://reading.example.org/web/5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 6,
+        "windowId": 101,
+        "index": 5,
+        "title": "Attention mechanisms",
+        "url": "https://reading.example.org/ai/1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 7,
+        "windowId": 101,
+        "index": 6,
+        "title": "Model evaluation",
+        "url": "https://reading.example.org/ai/2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 8,
+        "windowId": 101,
+        "index": 7,
+        "title": "Retrieval experiments",
+        "url": "https://reading.example.org/ai/3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 9,
+        "windowId": 101,
+        "index": 8,
+        "title": "Language model benchmarks",
+        "url": "https://reading.example.org/ai/4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 10,
+        "windowId": 101,
+        "index": 9,
+        "title": "Training objectives",
+        "url": "https://reading.example.org/ai/5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 11,
+        "windowId": 101,
+        "index": 10,
+        "title": "VLAN isolation",
+        "url": "https://reading.example.org/lab/1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 12,
+        "windowId": 101,
+        "index": 11,
+        "title": "DNS configuration",
+        "url": "https://reading.example.org/lab/2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 13,
+        "windowId": 101,
+        "index": 12,
+        "title": "Backup restoration",
+        "url": "https://reading.example.org/lab/3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 14,
+        "windowId": 101,
+        "index": 13,
+        "title": "Storage monitoring",
+        "url": "https://reading.example.org/lab/4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 15,
+        "windowId": 101,
+        "index": 14,
+        "title": "Container networking",
+        "url": "https://reading.example.org/lab/5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 16,
+        "windowId": 101,
+        "index": 15,
+        "title": "Compact chassis comparison",
+        "url": "https://shop.example.org/shop/1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 17,
+        "windowId": 101,
+        "index": 16,
+        "title": "Memory kit prices",
+        "url": "https://shop.example.org/shop/2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 18,
+        "windowId": 101,
+        "index": 17,
+        "title": "SSD endurance comparison",
+        "url": "https://shop.example.org/shop/3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 19,
+        "windowId": 101,
+        "index": 18,
+        "title": "Switch product comparison",
+        "url": "https://shop.example.org/shop/4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 20,
+        "windowId": 101,
+        "index": 19,
+        "title": "Server board reviews",
+        "url": "https://shop.example.org/shop/5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 21,
+        "windowId": 101,
+        "index": 20,
+        "title": "Tomato care",
+        "url": "https://reading.example.org/garden/1",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 22,
+        "windowId": 101,
+        "index": 21,
+        "title": "Compost guide",
+        "url": "https://reading.example.org/garden/2",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 23,
+        "windowId": 101,
+        "index": 22,
+        "title": "Seed starting",
+        "url": "https://reading.example.org/garden/3",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 24,
+        "windowId": 101,
+        "index": 23,
+        "title": "Watering seedlings",
+        "url": "https://reading.example.org/garden/4",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 25,
+        "windowId": 101,
+        "index": 24,
+        "title": "Raised beds",
+        "url": "https://reading.example.org/garden/5",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 26,
+        "windowId": 101,
+        "index": 25,
+        "title": "Mail inbox",
+        "url": "https://mail.example.org/inbox",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 27,
+        "windowId": 101,
+        "index": 26,
+        "title": "Calendar",
+        "url": "https://calendar.example.org/week",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 28,
+        "windowId": 101,
+        "index": 27,
+        "title": "Untitled",
+        "url": "https://reading.example.org/item/z",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 29,
+        "windowId": 101,
+        "index": 28,
+        "title": "Pinned dashboard",
+        "url": "https://portal.example.org/home",
+        "pinned": true,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 30,
+        "windowId": 101,
+        "index": 29,
+        "title": "Saved reference",
+        "url": "https://reading.example.org/saved",
+        "pinned": false,
+        "groupId": 800,
+        "active": false
+      }
+    ],
+    "groups": [
+      {
+        "groupId": 800,
+        "windowId": 101,
+        "title": "Saved",
+        "color": "grey",
+        "collapsed": true
+      }
+    ]
+  },
+  "expected": {
+    "together": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      [
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    ],
+    "apart": [
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        16
+      ],
+      [
+        1,
+        21
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        6,
+        21
+      ],
+      [
+        11,
+        16
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        16,
+        21
+      ],
+      [
+        26,
+        27
+      ],
+      [
+        27,
+        28
+      ]
+    ],
+    "leftUngrouped": [
+      26,
+      27,
+      28
+    ]
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "Web development",
+        "color": "blue",
+        "tabIds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "AI research",
+        "color": "blue",
+        "tabIds": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "title": "Lab operations",
+        "color": "blue",
+        "tabIds": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "title": "Hardware shopping",
+        "color": "blue",
+        "tabIds": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "title": "Gardening",
+        "color": "blue",
+        "tabIds": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    ],
+    "existingGroups": [],
+    "leaveUngrouped": [
+      {
+        "tabId": 26,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      },
+      {
+        "tabId": 27,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      },
+      {
+        "tabId": 28,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      }
+    ]
+  }
+}

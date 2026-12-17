@@ -1,0 +1,125 @@
+{
+  "id": "protected-tabs",
+  "split": "development",
+  "preferences": "Reuse the existing Networking group for network documentation. Leave pinned tabs and current group members unchanged.",
+  "snapshot": {
+    "browserSessionId": "synthetic-session",
+    "windowId": 101,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 101,
+        "index": 0,
+        "title": "Dashboard",
+        "url": "https://portal.example.org/home",
+        "pinned": true,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 2,
+        "windowId": 101,
+        "index": 1,
+        "title": "Networking index",
+        "url": "https://docs.example.org/network",
+        "pinned": false,
+        "groupId": 700,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 101,
+        "index": 2,
+        "title": "VLAN reference",
+        "url": "https://docs.example.org/network/vlan",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 101,
+        "index": 3,
+        "title": "Routing reference",
+        "url": "https://docs.example.org/network/routes",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 5,
+        "windowId": 101,
+        "index": 4,
+        "title": "Bread hydration guide",
+        "url": "https://reading.example.org/bread/hydration",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 6,
+        "windowId": 101,
+        "index": 5,
+        "title": "Bread fermentation guide",
+        "url": "https://reading.example.org/bread/fermentation",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      }
+    ],
+    "groups": [
+      {
+        "groupId": 700,
+        "windowId": 101,
+        "title": "Networking",
+        "color": "green",
+        "collapsed": false
+      }
+    ]
+  },
+  "expected": {
+    "together": [
+      [
+        5,
+        6
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "apart": [
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "leftUngrouped": []
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "Baking",
+        "color": "blue",
+        "tabIds": [
+          5,
+          6
+        ]
+      }
+    ],
+    "existingGroups": [
+      {
+        "groupId": 700,
+        "tabIds": [
+          3,
+          4
+        ]
+      }
+    ],
+    "leaveUngrouped": []
+  }
+}

@@ -28,6 +28,7 @@ import {
   tabGroupMembership,
 } from "./protocol.js";
 import { createServiceClient } from "./service-client.js";
+import { createAgentSubmission } from "./agent-submission.js";
 
 const browserApi = globalThis.browser ?? globalThis.chrome;
 
@@ -839,8 +840,8 @@ export async function routeMessage(message) {
 
 // The service WebSocket's dispatcher: everything routeMessage handles, plus
 // the browser mutations. Only requests from the authenticated service
-// reach it; `runtime.onMessage` below uses the read-only routeMessage, so
-// extension pages and other message senders cannot change the browser.
+// reach it; `runtime.onMessage` exposes no direct mutations. Only the own
+// popup may separately submit an agent task through the authenticated service.
 // A forwarded request's parameters arrive as the message's own fields
 // alongside `method`, which is not a request field and is dropped here.
 export async function routeServiceMessage(message) {
@@ -853,7 +854,20 @@ export async function routeServiceMessage(message) {
   return routeMessage(message);
 }
 
-browserApi.runtime.onMessage.addListener((message) => routeMessage(message));
+const routeAgentSubmission = createAgentSubmission({
+  browserApi,
+  getBrowserSessionId: async () => { await sessionReady; return browserSessionId; },
+});
+browserApi.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.method === "agent.submit" || message?.method === "agent.status" || message?.method === "agent.clear") {
+    // Callback responses also work on Chrome versions without Promise listeners.
+    routeAgentSubmission(message, sender).then(sendResponse, () => sendResponse({
+      error: { code: "outcome_unknown", detail: "Could not save or retrieve submission status. Inspect the local service and browser state before retrying." },
+    }));
+    return true;
+  }
+  return routeMessage(message);
+});
 
 // Only wired up when the real `storage` permission/API is present (absent
 // from the lightweight mocks the unit tests install), so this never opens a

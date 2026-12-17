@@ -1,0 +1,286 @@
+{
+  "mode": "MODEL benchmark — synthetic windows, no browser execution",
+  "promptVersion": "organization-v1",
+  "createdAt": "2026-11-11T10:17:32.800Z",
+  "cases": 5,
+  "validPlans": 5,
+  "passed": 23,
+  "total": 23,
+  "results": [
+    {
+      "id": "developer-vs-ai",
+      "split": "development",
+      "elapsedMs": 1825,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "JavaScript Documentation",
+            "color": "blue",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "AI Research",
+            "color": "purple",
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 835,
+        "output": 54,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 889,
+        "cost": {
+          "input": 0.00008350000000000001,
+          "output": 0.000027,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001105
+        }
+      },
+      "schemaValid": true,
+      "passed": 4,
+      "total": 4,
+      "quality": 1,
+      "coverage": {
+        "eligible": 4,
+        "assigned": 4,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "lab-vs-shopping",
+      "split": "development",
+      "elapsedMs": 1834,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Home Lab Operations",
+            "color": "blue",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "Hardware Purchases",
+            "color": "orange",
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 836,
+        "output": 55,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 891,
+        "cost": {
+          "input": 0.00008360000000000001,
+          "output": 0.000027499999999999998,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.00011110000000000002
+        }
+      },
+      "schemaValid": true,
+      "passed": 4,
+      "total": 4,
+      "quality": 1,
+      "coverage": {
+        "eligible": 4,
+        "assigned": 4,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "navigation-and-apps",
+      "split": "development",
+      "elapsedMs": 4265,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "CSS Layout Guides",
+            "color": "blue",
+            "tabIds": [
+              4,
+              5
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": [
+          {
+            "tabId": 1,
+            "reason": "Mail is a daily application."
+          },
+          {
+            "tabId": 2,
+            "reason": "Calendar is a daily application."
+          },
+          {
+            "tabId": 3,
+            "reason": "New Tab is a generic navigation page."
+          }
+        ]
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 845,
+        "output": 82,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 927,
+        "cost": {
+          "input": 0.00008450000000000001,
+          "output": 0.000041,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.00012550000000000001
+        }
+      },
+      "schemaValid": true,
+      "passed": 7,
+      "total": 7,
+      "quality": 1,
+      "coverage": {
+        "eligible": 5,
+        "assigned": 5,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "protected-tabs",
+      "split": "development",
+      "elapsedMs": 2059,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Bread Baking",
+            "color": "orange",
+            "tabIds": [
+              5,
+              6
+            ]
+          }
+        ],
+        "existingGroups": [
+          {
+            "groupId": 700,
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 860,
+        "output": 49,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 909,
+        "cost": {
+          "input": 0.000086,
+          "output": 0.0000245,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001105
+        }
+      },
+      "schemaValid": true,
+      "passed": 4,
+      "total": 4,
+      "quality": 1,
+      "coverage": {
+        "eligible": 4,
+        "assigned": 4,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "same-topic-different-hosts",
+      "split": "development",
+      "elapsedMs": 2079,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Rust Ownership and Borrowing",
+            "color": "blue",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "Sourdough Starter",
+            "color": "orange",
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 838,
+        "output": 58,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 896,
+        "cost": {
+          "input": 0.0000838,
+          "output": 0.000029,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001128
+        }
+      },
+      "schemaValid": true,
+      "passed": 4,
+      "total": 4,
+      "quality": 1,
+      "coverage": {
+        "eligible": 4,
+        "assigned": 4,
+        "missing": 0
+      },
+      "violations": []
+    }
+  ]
+}
