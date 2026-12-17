@@ -21,8 +21,12 @@
     "service": "node service/cli.mjs"
   },
   "dependencies": {
-    "@earendil-works/pi-ai": "1.5.2",
-    "@earendil-works/pi-coding-agent": "1.5.2",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
     "ws": "^8.18.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.13",
+    "semver": "7.8.6"
   }
 }
