@@ -191,6 +191,9 @@ test("queries outside recognised search-result endpoints stay stripped", () => {
     `https://www.google.com/sorry/index?continue=${encodeURIComponent("https://evil.example/search?q=private")}`,
     `https://www.google.com/sorry/index?continue=${encodeURIComponent("https://www.google.com/maps?q=private")}`,
     `https://evil.example/sorry/index?continue=${encodeURIComponent("https://www.google.com/search?q=x")}`,
+    "https://google.co.nl/search?q=private-value",
+    "https://www.google.com.de/search?q=private-value",
+    `https://www.google.com/sorry/index?continue=${encodeURIComponent("https://google.co.nl/search?q=private-value")}`,
   ]) assert.equal(searchQuery(url), undefined, url);
 });
 

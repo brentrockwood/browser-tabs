@@ -22,16 +22,26 @@ Reply with only one JSON object that maps each tab's n to its label, for example
 Version: ${CLASSIFIER_PROMPT_VERSION}`;
 }
 
+// Google search domains are an explicit allowlist: a pattern such as
+// google.co.XX would also match hosts under independently operated
+// second-level domains.
+const GOOGLE_DOMAINS = new Set([
+  "google.com", "google.ca", "google.co.uk", "google.com.au", "google.co.nz", "google.ie",
+  "google.de", "google.fr", "google.nl", "google.es", "google.it", "google.ch", "google.at",
+  "google.be", "google.se", "google.no", "google.dk", "google.fi", "google.pl", "google.pt",
+  "google.co.in", "google.co.jp", "google.com.br", "google.com.mx",
+]);
+const isGoogleHost = (host) => GOOGLE_DOMAINS.has(host.replace(/^www\./, ""));
+
 // Only these search-result endpoints may contribute a query; every other
 // query string stays stripped.
 const SEARCH_ENDPOINTS = [
-  { host: /^(www\.)?google\.(com|[a-z]{2}|com?\.[a-z]{2})$/, path: "/search" },
-  { host: /^(www\.)?bing\.com$/, path: "/search" },
-  { host: /^(html\.)?duckduckgo\.com$/, path: "/" },
-  { host: /^(www\.)?kagi\.com$/, path: "/search" },
-  { host: /^search\.brave\.com$/, path: "/search" },
+  { host: isGoogleHost, path: "/search" },
+  { host: (host) => host === "www.bing.com" || host === "bing.com", path: "/search" },
+  { host: (host) => host === "duckduckgo.com" || host === "html.duckduckgo.com", path: "/" },
+  { host: (host) => host === "kagi.com" || host === "www.kagi.com", path: "/search" },
+  { host: (host) => host === "search.brave.com", path: "/search" },
 ];
-const GOOGLE_HOST = SEARCH_ENDPOINTS[0].host;
 
 function parseHttps(rawUrl) {
   try {
@@ -43,7 +53,7 @@ function parseHttps(rawUrl) {
 }
 
 function resultQuery(url) {
-  if (!url || !SEARCH_ENDPOINTS.some(({ host, path }) => host.test(url.hostname) && url.pathname === path)) return undefined;
+  if (!url || !SEARCH_ENDPOINTS.some(({ host, path }) => host(url.hostname) && url.pathname === path)) return undefined;
   const query = url.searchParams.get("q");
   return query?.trim() ? query.trim().slice(0, 200) : undefined;
 }
@@ -53,9 +63,9 @@ function resultQuery(url) {
 // used only when that target is itself a Google search-result URL.
 export function searchQuery(rawUrl) {
   const url = parseHttps(rawUrl);
-  if (url && GOOGLE_HOST.test(url.hostname) && url.pathname === "/sorry/index") {
+  if (url && isGoogleHost(url.hostname) && url.pathname === "/sorry/index") {
     const target = parseHttps(url.searchParams.get("continue") ?? "");
-    return target && GOOGLE_HOST.test(target.hostname) ? resultQuery(target) : undefined;
+    return target && isGoogleHost(target.hostname) ? resultQuery(target) : undefined;
   }
   return resultQuery(url);
 }

@@ -51,7 +51,7 @@ The service listens on `http://127.0.0.1:8743`. The extension can only reach tha
 - `credential` — the pairing token (user-only permissions)
 - `service.port`, `service.pid` — written while the service runs, removed on stop
 - `categories.json` — optional category and host rule overrides for toolbar organization
-- `classification-cache.json` — category labels keyed by hashed page identity; safe to delete
+- `classification-cache.json` — category labels keyed by hashed page identity; delete it while the service is stopped to reset
 
 `status` and `stop` find the service by probing the recorded port; `stop` asks the service to shut itself down through the authenticated `POST /control/stop`.
 
