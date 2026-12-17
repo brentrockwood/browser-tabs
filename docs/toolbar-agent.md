@@ -1,0 +1,90 @@
+# Toolbar organization
+
+Click the Browser Tabs toolbar button to organize the window that opened the popup. The editable prompt starts with **Organize the tabs in this window**. It supplies grouping preferences, not instructions for a general-purpose agent. The popup displays service-owned job status, the selected model, any fallback warning, and the final counts. There is no Pi session or session link. Closing the popup does not cancel the job; reopen it and use **Refresh status**.
+
+## Setup and model selection
+
+The service uses the Pi SDK with the existing global Pi configuration and authentication in Pi's normal agent directory. No Pi Web server, registered workspace, or agent session is required. `BROWSER_TABS_AGENT_MODEL` selects an exact provider/model ID; its default is `openai/gpt-6-luna`.
+
+If the preferred model is missing or unavailable in the configured model catalog **before inference**, the adapter selects Pi's current global default and exposes a warning:
+
+> Preferred model unavailable. Started with Pi's default: provider/model.
+
+There is no separate fallback setting and no change to the global default. If no usable default exists, planning fails. Thinking must be **off**, including on fallback; a model that cannot support off is rejected. Configured availability does not establish provider uptime, quota, or entitlement. After inference starts, a provider failure causes no retry or model fallback. One correction of an invalid JSON plan is a separate, bounded planning step, not a transport retry.
+
+`service/pi-model.mjs` uses `ModelRuntime.completeSimple`, with no agent sessions, resource loading, extensions, shell, or tools. Normal Pi authentication may refresh global credentials or run trusted credential/configuration commands. This is not model-granted shell access.
+
+The Luna-backed service is active: its organization status endpoint and Luna selection were verified without inference. Release artifacts and unpacked extensions are built. Reload Browser Tabs on `chrome://extensions` to activate the updated popup and background code; that browser reload remains unverified. Pi Web was not restarted.
+
+## Submission contract
+
+Both routes require the same bearer token and `X-Protocol-Version: 7` as the browser API. `POST /agent/submit` accepts exactly:
+
+```json
+{
+  "browserSessionId": "CURRENT_BROWSER_SESSION",
+  "windowId": 2,
+  "prompt": "Organize the tabs in this window",
+  "requestId": "unique-submission-id"
+}
+```
+
+The prompt must be nonblank and at most 8,000 characters; the request ID is 1–200 characters. The 16 KiB body limit can be reached earlier with multibyte text. Authentication and request validation happen before acceptance. Browser capture and validation happen asynchronously: HTTP 202 means a job was accepted, not that the target was valid or that anything changed.
+
+```json
+{
+  "protocolVersion": 7,
+  "requestId": "unique-submission-id",
+  "result": {
+    "jobId": "JOB_ID",
+    "status": "capturing",
+    "requestId": "unique-submission-id"
+  }
+}
+```
+
+Poll `GET /agent/status?jobId=JOB_ID`. HTTP 200 returns the usual envelope with this result shape (a `?` marks an optional field):
+
+```text
+{result: {jobId, status, requestId, timings, model?, warning?, attempts?, summary?,
+          groupsCreated?, tabsAssigned?, tabsLeftUngrouped?, operations?, error?}}
+```
+
+The envelope request ID identifies the status request; `result.requestId` identifies the original submission. Status is `capturing`, `planning`, `executing`, `completed`, `stopped`, or `failed`. Model selection and planning fields appear as work progresses. Execution counts describe acknowledged operations; `tabsLeftUngrouped` describes the last observation and can be `null` when unknown. An execution error can be text; a job failure can carry `{code, detail}`. A stopped or failed job can have partial effects: inspect browser state rather than treating it as a rollback.
+
+`timings` contains nonnegative milliseconds measured with monotonic `performance.now()`:
+
+- `captureMs`: initial tab/group snapshot, including its consistency checks (parallel reads timed together).
+- `modelSetupMs`: opening the model adapter, including configuration, authentication availability and selection; no model calls.
+- `inferenceMs`: model completion calls, including any correction and adapter response handling; excludes setup and planner validation.
+- `validationMs`: planner output-size checks, JSON parsing and deterministic plan validation, summed across attempts.
+- `executionMs`: the entire executor, including defensive plan validation, snapshot rechecks, browser round trips and failure readback. These are not counted again in capture or planner validation.
+- `totalMs`: elapsed job work from initial capture through completion/failure, including input preparation, cleanup and other overhead. It is not another stage to add to the others.
+
+Stage counters update when each measured operation settles, including failures or cancellation; zero means no settled work yet (or below clock resolution). `totalMs` is `null` until the job settles. Timings do not change execution or appear in the popup.
+
+The service allows four active jobs globally and one per browser-session/window, retaining at most 100 job records in memory. Jobs are nonpersistent. Missing or expired IDs, including after a restart, return HTTP 404 with `error.code: "unknown_job"`; jobs are never replayed. Request IDs are correlation IDs, not durable idempotency keys. If submission or status becomes uncertain, inspect the service and browser before submitting again. The popup blocks blind resubmission and retains only the last status per window in browser-session storage, not a job history, snapshot, or plan. If a submission has no recoverable job handle, or the service confirms `unknown_job`, **Clear uncertain status…** becomes available. After inspecting the service and window, confirm to clear only the saved status. This does not cancel, undo, or retry prior work; starting another job requires a separate click. Known active jobs and unreachable jobs with retained handles must be refreshed, not cleared.
+
+Authentication, protocol, body-size, and rate-limit errors follow the browser API. An unconfigured planner returns `agent_not_configured`; start rejection returns `agent_dispatch_failed`. These routes do not use the browser mutation `changed` field. The ten browser methods are unchanged.
+
+## Planning and execution
+
+The service captures complete tab and group lists for the specified browser session and window. Truncated, inconsistent, stale, or unsupported captures fail before planning. Only unpinned, ungrouped tabs are eligible. Existing memberships and pinned tabs are protected.
+
+The model returns bounded JSON with exactly three arrays:
+
+- `newGroups`: `{title, color, tabIds}` to create groups.
+- `existingGroups`: `{groupId, tabIds}` to add eligible tabs to existing groups.
+- `leaveUngrouped`: `{tabId, reason}` to leave eligible tabs alone.
+
+Every eligible tab must occur exactly once. No other tabs, destinations, fields, or actions are accepted. The complete plan is validated before any mutation, with at most one model correction. This path cannot open, close, navigate, pin, unpin, rename existing groups, or move already-grouped tabs.
+
+The deterministic executor validates again, then rechecks relevant state before each mutation and after the last. A mismatch stops further changes. Failed, partial, or uncertain mutations trigger readback and stop; there is no retry, replay, or rollback. Multiple writes are not atomic, and the browser's check-to-write race remains.
+
+## Privacy and trust
+
+The planner sends compact metadata and the grouping preferences to the selected provider, not page bodies or history. It strips URL credentials, queries, and fragments; titles, hostnames, URL paths, group names, and example member titles still leave the machine and can contain sensitive data. This is data reduction, not anonymization. Input is bounded to 512 KiB and model output to 256 KiB.
+
+Browser metadata and preferences are untrusted data. The model has no browser or host tools; deterministic validation and execution enforce window scope and allowed operations. Browser Tabs writes no organization snapshots, transcripts, or temporary files. In-flight context and bounded job records are held in memory; operation results can include browser metadata until the job record expires. Provider retention policies and normal Pi credential storage are separate from this rule.
+
+Only the extension's own popup can invoke its organization message handler, never ordinary content scripts. The existing pairing token authorizes organization submissions as well as direct browser operations; keep it private. Firefox's missing tab-group APIs prevent this organization flow, although its supported direct browser methods remain available.

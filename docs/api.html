@@ -18,7 +18,7 @@
 <nav aria-label="API sections">
 <a href="#overview">Overview</a><a href="#connect">Connect &amp; authenticate</a><a href="#reads">Read the browser</a><a href="#changes">Change the browser</a><a href="#results">Results &amp; outcomes</a><a href="#errors">HTTP errors</a><a href="#limits">Limits &amp; support</a>
 </nav>
-<p class="nav-note">10 browser methods.<br>One local service.<br>No model integration.</p>
+<p class="nav-note">10 browser methods.<br>One local service.<br>Toolbar organization jobs.</p>
 </aside>
 <main id="main">
 <header id="overview">
@@ -29,7 +29,7 @@
 <div class="flow" role="img" aria-label="A local program calls the HTTP service. The service communicates over an authenticated WebSocket with the extension, which calls browser APIs. Results return along the same path.">
 <div class="node"><strong>Local program</strong><span>HTTP + bearer token</span></div><span class="arrow" aria-hidden="true">↔</span><div class="node"><strong>Local service</strong><span>Authenticate · validate</span></div><span class="arrow" aria-hidden="true">↔</span><div class="node"><strong>Extension</strong><span>WebSocket → browser APIs</span></div>
 </div>
-<p class="caption">The service stores only a pairing token. Reasoning happens outside Browser Tabs; there is no prompt-submission or agent-dispatch endpoint.</p>
+<p class="caption">The service persists only a pairing token. Toolbar organization uses a tool-free Pi SDK model and a deterministic executor; job records stay in memory. <a href="toolbar-agent.md">Organization setup and job contract</a>.</p>
 </header>
 <section id="connect">
 <h2>Connect &amp; authenticate</h2>
@@ -58,6 +58,10 @@ curl -H "Authorization: Bearer $TOKEN" \
 </section>
 <section id="changes">
 <h2>Change the browser</h2>
+<div class="note"><strong>Toolbar organization:</strong> authenticated <code>POST /agent/submit</code> accepts exactly <code>browserSessionId, windowId, prompt, requestId</code> with the same protocol header. HTTP 202 returns <code>result: {jobId, status, requestId}</code>, not completion or a Pi session. Poll authenticated <code>GET /agent/status?jobId=...</code> for <code>result: {jobId, status, requestId, model?, warning?, attempts?, summary?, groupsCreated?, tabsAssigned?, tabsLeftUngrouped?, operations?, error?, timings?}</code>. Optional fields appear as work progresses. Status is <code>capturing</code>, <code>planning</code>, <code>executing</code>, <code>completed</code>, <code>stopped</code>, or <code>failed</code>. Jobs are memory-only: four active globally, one per window, 100 retained. Missing/expired jobs return HTTP 404 <code>unknown_job</code>, including after restart; no replay occurs. See <a href="toolbar-agent.md#submission-contract">the job contract</a>.</div>
+<p class="meta">The organizer protects pinned tabs and existing memberships. Its bounded JSON plan must account for every eligible tab exactly once: create a group, add to an existing group, or leave alone. Complete validation and at most one correction precede mutation. State is rechecked before each write and after the last. Failure stops with readback, without retry or rollback; multiple writes are not atomic and the check-to-write race remains. These restrictions do not change the ten direct browser methods below.</p>
+<p class="meta">Planning uses global Pi config/auth through <code>ModelRuntime.completeSimple</code>, without agent sessions, resources, extensions, shell, tools, or Pi Web. The preferred model defaults to <code>openai/gpt-6-luna</code> via <code>BROWSER_TABS_AGENT_MODEL</code>. Only pre-inference unavailability permits the current global default, with a visible warning and thinking off required. There is no inference retry or fallback after start. URL credentials, queries, and fragments are stripped, but titles and paths still reach the provider. No snapshots, transcripts, or temporary files are written by this flow; normal trusted Pi authentication commands and credential refresh remain possible.</p>
+<p class="meta">The Luna-backed service is active. The updated extension is built; its reload in the user browser remains unverified.</p>
 <p>Changes use <code>POST /api/&lt;method&gt;</code> with a JSON body. They act directly: no preview, approval step, or stored action record. Unknown body fields are rejected. All examples use placeholder session IDs.</p>
 <pre><code>curl -X POST \
   -H "Authorization: Bearer $TOKEN" \
@@ -116,7 +120,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 </section>
 <section id="limits">
 <h2>Limits &amp; browser support</h2>
-<div class="grid"><div class="card"><h3>Bounded requests</h3><p>16 KiB change bodies · 2 MiB responses · 30 requests/second across callers · 10-second browser request timeout.</p></div><div class="card"><h3>One local connection</h3><p>One local user and one connected browser profile. No remote access, multi-user hosting, model calls, or database.</p></div><div class="card"><h3>Chrome / Chromium</h3><p>All ten methods are supported. Support is detected from available browser APIs, not the browser’s name.</p></div><div class="card"><h3>Firefox</h3><p>Reads, tab creation without a group, and pinning work. Listing groups and group changes report unsupported; grouped tab creation is unsupported too.</p></div></div>
+<div class="grid"><div class="card"><h3>Bounded requests</h3><p>16 KiB change bodies · 2 MiB responses · 30 requests/second across callers · 10-second browser request timeout.</p></div><div class="card"><h3>One local connection</h3><p>One local user and one connected browser profile. No remote browser API, multi-user hosting, or database. Optional organization jobs send compact metadata to the configured model provider.</p></div><div class="card"><h3>Chrome / Chromium</h3><p>All ten methods are supported. Support is detected from available browser APIs, not the browser’s name.</p></div><div class="card"><h3>Firefox</h3><p>Reads, tab creation without a group, and pinning work. Listing groups and group changes report unsupported; grouped tab creation is unsupported too.</p></div></div>
 <p><strong>Not implemented:</strong> closing tabs, moving tabs or whole groups between windows, ordering tabs, changing group collapse state, or executing arbitrary page JavaScript. Collapsed state is read-only. There are no cookie or debugger endpoints.</p>
 </section>
 <footer>Current interface: protocol 7, schema 1. Sources: <a href="../README.md">README</a>, <a href="architecture.md">architecture</a>, <a href="../service/server.mjs">HTTP routes</a>, and <a href="../extension/protocol.js">shared protocol</a>. This page is a static reference; it does not connect to or modify your browser.</footer>

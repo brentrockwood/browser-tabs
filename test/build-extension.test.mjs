@@ -50,7 +50,7 @@ test("buildFirefoxExtension produces a scripts-array manifest with no tabGroups 
     assert.equal(manifest.version, result.version);
     assert.equal(
       manifest.content_security_policy.extension_pages,
-      "script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:8743",
+      "script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:8743 http://127.0.0.1:8743",
     );
 
     // The real options page imports these modules directly; Firefox's
@@ -133,3 +133,20 @@ test("buildChromeExtension and buildFirefoxExtension are deterministic across re
     assert.equal(first, second);
   });
 });
+
+for (const build of [buildChromeExtension, buildFirefoxExtension]) {
+  test(`${build.name} packages the toolbar popup and its script unchanged`, async () => {
+    await withTempDir(async (dir) => {
+      const outDir = join(dir, "extension");
+      await build(outDir);
+      const manifest = JSON.parse(await readFile(join(outDir, "manifest.json"), "utf8"));
+      assert.equal(manifest.action.default_popup, "popup.html");
+      for (const name of ["popup.html", "popup.js"]) {
+        assert.equal(
+          await readFile(join(outDir, name), "utf8"),
+          await readFile(new URL(`../extension/${name}`, import.meta.url), "utf8"),
+        );
+      }
+    });
+  });
+}

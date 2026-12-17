@@ -1,6 +1,7 @@
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { createServer as createHttpServer } from "node:http";
 import { WebSocketServer } from "ws";
+import { createOrganizationJobs } from "./organization-jobs.mjs";
 
 import {
   ERROR_CODES,
@@ -13,6 +14,8 @@ import {
   RATE_LIMIT_WINDOW_MS,
   TAB_GROUP_ID_NONE,
   WS_MESSAGE_TYPES,
+  isValidHandle,
+  isValidSessionId,
   normalizeCreateTabGroupRequest,
   normalizeCreateTabRequest,
   normalizeSetTabPinnedRequest,
@@ -245,6 +248,7 @@ export function createService({
   // "stop" works by asking the service itself to shut down rather than by
   // signaling a PID that might have been reused by an unrelated process.
   onControlStop = async () => {},
+  planOrganization,
   log = () => {},
 }) {
   const startedAt = Date.now();
@@ -549,6 +553,75 @@ export function createService({
     res.end(payload);
   }
 
+  const organizationJobs = planOrganization ? createOrganizationJobs({ planner: planOrganization, call: callOrganizationMethod }) : null;
+
+  async function callOrganizationMethod(method, params) {
+    if (shuttingDown) throw new Error("Service is shutting down");
+    const mutation = method === "browser.create_tab_group" || method === "browser.move_tabs";
+    if (!mutation && method !== "browser.list_tabs" && method !== "browser.list_tab_groups") throw new Error("Organization operation is not allowed");
+    let request = params;
+    if (mutation) {
+      const checked = MUTATION_ROUTES.get(method)(params);
+      if (!checked.valid) throw new Error(checked.reason);
+      request = { ...checked.request, browserSessionId: params.browserSessionId };
+    }
+    let result;
+    try {
+      result = await sendExtensionRequest(method, request);
+    } catch (error) {
+      error.changed = mutation && error.requestSent !== false ? null : false;
+      throw error;
+    }
+    const checked = validateMethodResult(method, result);
+    if (!checked.valid || Buffer.byteLength(JSON.stringify(result)) > maxResponseBytes ||
+        (mutation && !mutationResultMatchesRequest(method, request, result))) {
+      const error = new Error("Invalid organization browser response; inspect state before retrying");
+      error.changed = mutation ? null : false;
+      throw error;
+    }
+    return result;
+  }
+
+  async function handleAgentStatus(req, res, url) {
+    const requestId = requestIdFor(req);
+    const auth = authenticate(req);
+    if (!auth.ok) return respondJson(res, auth.status, { protocolVersion: PROTOCOL_VERSION, requestId, error: auth.error });
+    if (!checkRateLimit()) return respondJson(res, 429, { protocolVersion: PROTOCOL_VERSION, requestId, error: { code: ERROR_CODES.RATE_LIMITED } });
+    const result = organizationJobs?.get(url.searchParams.get("jobId"));
+    respondJson(res, result ? 200 : 404, { protocolVersion: PROTOCOL_VERSION, requestId,
+      ...(result ? { result } : { error: { code: "unknown_job", detail: "Job unavailable (service restarted or status expired). It will not be replayed; inspect browser state before resubmitting." } }),
+    });
+  }
+
+  async function handleAgentSubmit(req, res) {
+    const requestId = requestIdFor(req);
+    const fail = (status, code, detail) => respondJson(res, status, {
+      protocolVersion: PROTOCOL_VERSION, requestId, error: { code, detail },
+    });
+    const auth = authenticate(req);
+    if (!auth.ok) return fail(auth.status, auth.error.code);
+    if (!checkRateLimit()) return fail(429, ERROR_CODES.RATE_LIMITED);
+    let body;
+    try {
+      body = parseJsonBody(await readRequestBody(req, MAX_MUTATION_BODY_BYTES));
+    } catch (error) {
+      return fail(error.code === ERROR_CODES.PAYLOAD_TOO_LARGE ? 413 : 400, error.code ?? ERROR_CODES.INVALID_REQUEST, error.message);
+    }
+    if (Object.keys(body).some((key) => !["browserSessionId", "windowId", "prompt", "requestId"].includes(key)) ||
+        !isValidSessionId(body.browserSessionId) || !isValidHandle(body.windowId) ||
+        typeof body.prompt !== "string" || !body.prompt.trim() || body.prompt.length > 8000 ||
+        typeof body.requestId !== "string" || !body.requestId || body.requestId.length > 200) {
+      return fail(400, ERROR_CODES.INVALID_PARAMS, "Expected browserSessionId, windowId, prompt (1–8,000 characters), and requestId (1–200 characters).");
+    }
+    if (!organizationJobs) return fail(503, "agent_not_configured", "Organization planner is not configured.");
+    try {
+      const submission = await organizationJobs.start({ ...body, prompt: body.prompt.trim() });
+      respondJson(res, 202, { protocolVersion: PROTOCOL_VERSION, requestId: body.requestId, result: submission });
+    } catch (error) {
+      fail(ERROR_STATUS[error.code] ?? 502, error.code ?? "agent_dispatch_failed", error.message);
+    }
+  }
+
   function handleHealth(_req, res) {
     respondJson(res, 200, {
       protocolVersion: PROTOCOL_VERSION,
@@ -611,6 +684,14 @@ export function createService({
     }
     if (req.method === "POST" && url.pathname === "/control/stop") {
       handleControlStop(req, res);
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/agent/status") {
+      handleAgentStatus(req, res, url);
+      return;
+    }
+    if (req.method === "POST" && url.pathname === "/agent/submit") {
+      handleAgentSubmit(req, res);
       return;
     }
     if (url.pathname.startsWith("/api/")) {
@@ -810,6 +891,7 @@ export function createService({
   // never completes while the service tears down.
   function close() {
     shuttingDown = true;
+    organizationJobs?.close();
     return new Promise((resolve) => {
       if (extensionSocket) {
         for (const [id, entry] of extensionSocket.pendingRequests) {

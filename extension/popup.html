@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Tabs</title>
+  <style>
+    :root { color-scheme: light; color: #172c32; background: #f5f6f1; font: 14px/1.5 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { width: 360px; margin: 0; padding: 20px; }
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    p { margin: 12px 0; overflow-wrap: anywhere; }
+    label { display: block; font-weight: 600; }
+    textarea { width: 100%; min-height: 100px; margin: 8px 0; padding: 10px; border: 1px solid #51676c; border-radius: 6px; font: inherit; resize: vertical; }
+    button { background: #066750; color: white; border: 0; border-radius: 6px; padding: 9px 12px; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 3px solid #205d99; outline-offset: 3px; }
+    .note { color: #51676c; }
+    #warning { border-left: 3px solid #066750; padding-left: 10px; }
+  </style>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <h1>Browser Tabs</h1>
+  <form id="promptForm">
+    <label for="prompt">Organization preferences for this window</label>
+    <textarea id="prompt" required maxlength="8000" aria-describedby="submissionNote">Organize the tabs in this window</textarea>
+    <button id="submit" type="submit" disabled>Organize tabs</button>
+    <button id="refresh" type="button" disabled>Refresh status</button>
+    <button id="clearStatus" type="button" hidden disabled>Clear uncertain status…</button>
+  </form>
+  <p id="submissionNote" class="note">Only organizes tabs; these preferences are not arbitrary commands. Pinned tabs and existing groups are preserved. The model plans groups without tools; the service applies the plan. You can close this popup without cancelling the job.</p>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <p id="status">Checking this window…</p>
+    <p id="warning" hidden></p>
+  </div>
+</body>
+</html>

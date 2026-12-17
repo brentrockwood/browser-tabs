@@ -6,7 +6,7 @@
   "permissions": ["tabs", "scripting", "storage", "alarms", "history"],
   "host_permissions": ["<all_urls>"],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:8743"
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:8743 http://127.0.0.1:8743"
   },
   "background": {
     "scripts": ["background.bundle.js"]
@@ -18,7 +18,8 @@
     }
   },
   "action": {
-    "default_title": "Browser Tabs"
+    "default_title": "Browser Tabs",
+    "default_popup": "popup.html"
   },
   "options_ui": {
     "page": "options.html",

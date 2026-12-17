@@ -6,7 +6,7 @@
 local programs <-> HTTP service <-> WebSocket <-> WebExtension <-> browser
 ```
 
-The WebExtension is the browser adapter. It owns every browser API call, session and handle checks, and the state rules for the five browser changes. The Node.js service (`service/`) owns the local boundary: authentication, protocol checks, request bounds, and validation of everything the extension sends back. Nothing is persisted except the pairing token. Browser Tabs does not call a model.
+The WebExtension is the browser adapter. It owns every browser API call, session and handle checks, and the state rules for the five browser changes. The Node.js service (`service/`) owns the local boundary: authentication, protocol checks, request bounds, and validation of everything the extension sends back. The service persists only the pairing token. The popup keeps the last submission status per window in browser-session storage. The optional [toolbar organization path](toolbar-agent.md) calls a tool-free model through the Pi SDK, then applies only a validated grouping plan. Job records are bounded and memory-only.
 
 The request and result contract lives in `extension/protocol.js` and is shared by both sides: the service applies the same request validators before forwarding a change, and the extension applies them again before acting.
 
@@ -16,7 +16,7 @@ The service binds to `127.0.0.1` and accepts only the exact `Host: 127.0.0.1:<li
 
 There is one credential and one permission level. The token is 32 random bytes stored in `~/.browser-tabs/credential` with user-only permissions, created race-safely on first start and reused afterwards. It is never embedded in extension or release artifacts.
 
-The extension's own `runtime.onMessage` listener serves only the five reads. The five changes are dispatched only for requests arriving over the authenticated service connection, so other extension pages and message senders cannot change the browser.
+The extension's `runtime.onMessage` listener serves the five reads, plus `agent.submit` and `agent.status` restricted to its own toolbar popup. Direct browser changes still arrive only over the authenticated service connection. The pairing token also authorizes organization jobs. The model receives no browser credential or tools. Window scope and allowed grouping operations are enforced by the planner validator and deterministic executor, not merely by model instructions.
 
 ## Untrusted content
 
@@ -39,6 +39,18 @@ The five changes share one contract:
 5. It reads the result back and reports what the browser shows.
 
 Every outcome says whether the browser changed: `false` (refused before the call), `true` (the call resolved; `incomplete` if a follow-up step or the read-back did not complete), or `null` (attempted, effect unknown). Nothing is retried, because a lost answer may hide a change that already happened.
+
+## Toolbar organization pipeline
+
+`service/organization-jobs.mjs` captures complete tab/group state and owns asynchronous jobs. `organization-planner.mjs` compacts the input and requests JSON; `organization-plan.mjs` requires exactly-once coverage of unpinned, ungrouped tabs. Plans can create groups, add eligible tabs to existing groups, or leave them alone. Existing memberships and pinned tabs are protected. Full validation, with at most one correction, finishes before execution.
+
+`service/pi-model.mjs` uses Pi SDK `ModelRuntime.completeSimple`, not an agent session. It loads existing global Pi config/auth from the normal agent directory, without agent resources, extensions, shell, tools, or Pi Web. The preferred model is `BROWSER_TABS_AGENT_MODEL` (default `openai/gpt-6-luna`). Only missing/unavailable preference before inference permits the current global default, with a visible warning. Thinking off is required for either selection; there is no inference retry or fallback after inference begins. Trusted Pi credential/configuration commands and credential refresh remain normal authentication behavior.
+
+The compact input strips URL credentials, queries, and fragments, but still sends preferences, titles, host/path metadata, and group context to the provider. Browser Tabs writes no snapshots, transcripts, or temporary files. In-flight model context and job records stay in memory; retained operation results may contain browser metadata. Provider retention is outside this local guarantee.
+
+`organization-executor.mjs` validates the plan again and compares relevant browser state before every mutation and after the last. Mismatch or uncertain/partial failure stops execution, with readback after a failed mutation and no replay or rollback. A sequence is not atomic; the check-to-write race remains.
+
+Authenticated `POST /agent/submit` accepts the unchanged `{browserSessionId, windowId, prompt, requestId}` body and returns HTTP 202 with `{jobId, status, requestId}`. Authenticated `GET /agent/status?jobId=...` returns progress and optional model, warning, attempts, summary, counts, operations, and error. Statuses are `capturing`, `planning`, `executing`, `completed`, `stopped`, and `failed`. At most four jobs run globally, one per window, with 100 records retained. Restart or eviction returns `unknown_job`; no work resumes. The popup shows service-owned status only, without a Pi link.
 
 ## Known limits
 

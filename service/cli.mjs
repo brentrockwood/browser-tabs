@@ -17,6 +17,8 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { createService } from "./server.mjs";
+import { createPiModel } from "./pi-model.mjs";
+import { createOrganizationPlanner } from "./organization-planner.mjs";
 import { getDataDir, loadOrCreateCredential } from "./credential.mjs";
 import { DEFAULT_SERVICE_PORT, PROTOCOL_VERSION } from "../extension/protocol.js";
 
@@ -161,6 +163,10 @@ async function runService() {
     port,
     host: "127.0.0.1",
     onControlStop: shutdown,
+    // Whole-job model deadline (setup plus both attempts); defaults to 90 s.
+    planOrganization: createOrganizationPlanner({ openModel: createPiModel({
+      timeoutMs: Number(process.env.BROWSER_TABS_MODEL_TIMEOUT_MS) || undefined,
+    }) }),
   });
   const address = await service.listen();
 
