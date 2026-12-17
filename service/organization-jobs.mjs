@@ -61,12 +61,15 @@ export function createOrganizationJobs({ planner, call }) {
           onSelection: ({ model, warning }) => Object.assign(result, { model, ...(warning ? { warning } : {}) }),
         });
         controller.signal.throwIfAborted();
-        Object.assign(result, { model: planned.model, attempts: planned.attempts, ...(planned.warning ? { warning: planned.warning } : {}) });
+        Object.assign(result, { model: planned.model, attempts: planned.attempts, ...(planned.warning ? { warning: planned.warning } : {}),
+          ...(planned.classification ? { classification: planned.classification } : {}) });
         result.status = "executing";
         const execution = await timeOrganizationStage(timings, "executionMs", () =>
           executeOrganization(snapshot, planned.plan, { readSnapshot, call: guardedCall }));
         const { status, summary, groupsCreated, tabsAssigned, tabsLeftUngrouped, operations, error } = execution;
-        Object.assign(result, { status, summary, groupsCreated, tabsAssigned, tabsLeftUngrouped, operations, ...(error ? { error } : {}) });
+        const counts = planned.classification;
+        const labelled = counts ? ` Labels: ${counts.rules} by host rule, ${counts.cache} from cache, ${counts.model} by model, ${counts.unclassified} unclassified.` : "";
+        Object.assign(result, { status, summary: `${summary}${labelled}`, groupsCreated, tabsAssigned, tabsLeftUngrouped, operations, ...(error ? { error } : {}) });
       } catch (error) {
         Object.assign(result, { status: "failed", error: { code: "organization_failed", detail: error.message },
           summary: "Organization stopped. No automatic retry was made. Refresh browser state before submitting again." });

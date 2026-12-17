@@ -13,7 +13,7 @@ Use titles and URL paths semantically; substring matches such as 'ai' inside an 
 Valid group colors: grey, blue, red, yellow, green, pink, purple, cyan, orange. Titles must be concise (at most 100 characters). Reasons must be at most 200 characters.
 Schema: ${JSON.stringify(ORGANIZATION_PLAN_SCHEMA)}`;
 
-function compactUrl(value) {
+export function compactUrl(value) {
   try {
     const url = new URL(value);
     // Queries, fragments and embedded credentials add noise and can contain secrets.

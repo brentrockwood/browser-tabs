@@ -106,3 +106,13 @@ test("failed capture retains elapsed time and leaves unreached stages at zero", 
   assert.deepEqual(result.timings, { captureMs: 1, modelSetupMs: 0, inferenceMs: 0, validationMs: 0, executionMs: 0, totalMs: 3 });
   jobs.close();
 });
+
+test("category planner label counts are reported in the job summary", async () => {
+  const classification = { rules: 3, cache: 2, model: 1, unclassified: 0 };
+  const jobs = createOrganizationJobs({ call, planner: async () => ({ ...planned, classification }) });
+  const result = await settle(jobs, (await jobs.start(target)).jobId);
+  assert.equal(result.status, "completed");
+  assert.deepEqual(result.classification, classification);
+  assert.match(result.summary, /Labels: 3 by host rule, 2 from cache, 1 by model, 0 unclassified\.$/);
+  jobs.close();
+});

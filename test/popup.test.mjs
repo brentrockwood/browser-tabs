@@ -37,7 +37,7 @@ test("popup describes organization only, preserves tabs, and has no session link
   assert.match(html, /<label for="prompt">Organization preferences/);
   assert.match(html, /<textarea[^>]*required[^>]*>Organize the tabs in this window<\/textarea>/);
   assert.match(html, /Pinned tabs and existing groups are preserved/);
-  assert.match(html, /model plans groups without tools/);
+  assert.match(html, /model labels tabs without tools/);
   assert.match(html, /role="status" aria-live="polite"/);
   assert.match(html, /src="popup.js" defer/);
   assert.doesNotMatch(html, /id="session"|Open agent session/);
