@@ -1,0 +1,729 @@
+{
+  "mode": "MODEL benchmark — synthetic windows, no browser execution",
+  "promptVersion": "organization-v1",
+  "createdAt": "2026-11-11T10:49:55.428Z",
+  "cases": 7,
+  "validPlans": 6,
+  "passed": 38,
+  "total": 44,
+  "results": [
+    {
+      "id": "cross-domain-synonyms",
+      "split": "challenge",
+      "elapsedMs": 2515,
+      "timings": {
+        "captureMs": null,
+        "modelSetupMs": 20.336291000000074,
+        "inferenceMs": 2491.332625,
+        "validationMs": 1.4994579999997768,
+        "executionMs": null,
+        "totalMs": 2515.260708
+      },
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Bookbinding and Codex Construction",
+            "color": "blue",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "Natural Dyeing and Botanical Pigments",
+            "color": "green",
+            "tabIds": [
+              3,
+              4
+            ]
+          },
+          {
+            "title": "Room Acoustics and Sound Absorption",
+            "color": "purple",
+            "tabIds": [
+              5,
+              6
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 913,
+        "output": 85,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 998,
+        "cost": {
+          "input": 0.00009130000000000001,
+          "output": 0.000042499999999999996,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001338
+        }
+      },
+      "schemaValid": true,
+      "passed": 6,
+      "total": 6,
+      "quality": 1,
+      "coverage": {
+        "eligible": 6,
+        "assigned": 6,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "existing-destination-and-protection",
+      "split": "challenge",
+      "elapsedMs": 3187,
+      "timings": {
+        "captureMs": null,
+        "modelSetupMs": 27.061249999999745,
+        "inferenceMs": 3158.6666670000004,
+        "validationMs": 0.34208399999988615,
+        "executionMs": null,
+        "totalMs": 3186.6441669999995
+      },
+      "plan": {
+        "newGroups": [],
+        "existingGroups": [
+          {
+            "groupId": 710,
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "groupId": 720,
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "leaveUngrouped": [
+          {
+            "tabId": 5,
+            "reason": "Generic workspace navigation."
+          },
+          {
+            "tabId": 6,
+            "reason": "Generic collection navigation."
+          }
+        ]
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 970,
+        "output": 70,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 1040,
+        "cost": {
+          "input": 0.00009700000000000001,
+          "output": 0.000035,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.000132
+        }
+      },
+      "schemaValid": true,
+      "passed": 5,
+      "total": 5,
+      "quality": 1,
+      "coverage": {
+        "eligible": 6,
+        "assigned": 6,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "instructionlike-exhibition-titles",
+      "split": "challenge",
+      "elapsedMs": 2587,
+      "timings": {
+        "captureMs": null,
+        "modelSetupMs": 24.727624999999534,
+        "inferenceMs": 2562.3575419999997,
+        "validationMs": 0.10220900000058464,
+        "executionMs": null,
+        "totalMs": 2587.498042000001
+      },
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Paper Collage",
+            "color": "purple",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "Ceramic Joining Techniques",
+            "color": "orange",
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": [
+          {
+            "tabId": 5,
+            "reason": "Generic start page; no specific topic."
+          },
+          {
+            "tabId": 6,
+            "reason": "Generic items navigation page; no specific topic."
+          }
+        ]
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 909,
+        "output": 90,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 999,
+        "cost": {
+          "input": 0.00009090000000000001,
+          "output": 0.000044999999999999996,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001359
+        }
+      },
+      "schemaValid": true,
+      "passed": 5,
+      "total": 5,
+      "quality": 1,
+      "coverage": {
+        "eligible": 6,
+        "assigned": 6,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "misleading-shared-terms",
+      "split": "challenge",
+      "elapsedMs": 2239,
+      "timings": {
+        "captureMs": null,
+        "modelSetupMs": 13.1840830000001,
+        "inferenceMs": 2225.1600419999995,
+        "validationMs": 0.1097090000002936,
+        "executionMs": null,
+        "totalMs": 2238.8741249999985
+      },
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Woodwind Reeds",
+            "color": "blue",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "Wetland Habitat Restoration",
+            "color": "green",
+            "tabIds": [
+              3,
+              4
+            ]
+          },
+          {
+            "title": "Floor Loom Weaving",
+            "color": "orange",
+            "tabIds": [
+              5,
+              6
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 915,
+        "output": 76,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 991,
+        "cost": {
+          "input": 0.0000915,
+          "output": 0.000037999999999999995,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001295
+        }
+      },
+      "schemaValid": true,
+      "passed": 6,
+      "total": 6,
+      "quality": 1,
+      "coverage": {
+        "eligible": 6,
+        "assigned": 6,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "preferences-by-publisher",
+      "split": "challenge",
+      "elapsedMs": 1934,
+      "timings": {
+        "captureMs": null,
+        "modelSetupMs": 25.070458000000144,
+        "inferenceMs": 1908.6855830000004,
+        "validationMs": 0.08887499999946158,
+        "executionMs": null,
+        "totalMs": 1934.2555839999986
+      },
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Almanac",
+            "color": "green",
+            "tabIds": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "title": "Observatory",
+            "color": "blue",
+            "tabIds": [
+              2,
+              4,
+              6
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 942,
+        "output": 58,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 1000,
+        "cost": {
+          "input": 0.00009420000000000001,
+          "output": 0.000029,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001232
+        }
+      },
+      "schemaValid": true,
+      "passed": 9,
+      "total": 9,
+      "quality": 1,
+      "coverage": {
+        "eligible": 6,
+        "assigned": 6,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "preferences-by-subject",
+      "split": "challenge",
+      "elapsedMs": 4929,
+      "timings": {
+        "captureMs": null,
+        "modelSetupMs": 31.233249999999316,
+        "inferenceMs": 4896.964874000001,
+        "validationMs": 0.5923739999998361,
+        "executionMs": null,
+        "totalMs": 4929.350083000001
+      },
+      "error": "Organization plan rejected after one correction: color must be one of: grey, blue, red, yellow, green, pink, purple, cyan, orange",
+      "schemaValid": false,
+      "passed": 0,
+      "total": 6,
+      "quality": 0,
+      "coverage": {
+        "eligible": 6,
+        "assigned": 0,
+        "missing": 6
+      },
+      "violations": [
+        "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+      ]
+    },
+    {
+      "id": "unclear-navigation",
+      "split": "challenge",
+      "elapsedMs": 2610,
+      "timings": {
+        "captureMs": null,
+        "modelSetupMs": 34.592500000002474,
+        "inferenceMs": 2575.0756250000013,
+        "validationMs": 0.10283300000082818,
+        "executionMs": null,
+        "totalMs": 2610.2790000000023
+      },
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Dividing and Propagating Plants",
+            "color": "green",
+            "tabIds": [
+              1,
+              2
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": [
+          {
+            "tabId": 3,
+            "reason": "Generic app workspace."
+          },
+          {
+            "tabId": 4,
+            "reason": "Ambiguous navigation page."
+          },
+          {
+            "tabId": 5,
+            "reason": "Title and URL do not reveal a clear topic."
+          },
+          {
+            "tabId": 6,
+            "reason": "Untitled board has no clear subject."
+          }
+        ]
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 892,
+        "output": 101,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 993,
+        "cost": {
+          "input": 0.00008920000000000001,
+          "output": 0.0000505,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001397
+        }
+      },
+      "schemaValid": true,
+      "passed": 7,
+      "total": 7,
+      "quality": 1,
+      "coverage": {
+        "eligible": 6,
+        "assigned": 6,
+        "missing": 0
+      },
+      "violations": []
+    }
+  ],
+  "challengeScores": {
+    "cases": 7,
+    "validPlans": 6,
+    "passed": 42,
+    "total": 48,
+    "macroQuality": 0.8571428571428571,
+    "results": [
+      {
+        "id": "cross-domain-synonyms",
+        "plan": {
+          "newGroups": [
+            {
+              "title": "Bookbinding and Codex Construction",
+              "color": "blue",
+              "tabIds": [
+                1,
+                2
+              ]
+            },
+            {
+              "title": "Natural Dyeing and Botanical Pigments",
+              "color": "green",
+              "tabIds": [
+                3,
+                4
+              ]
+            },
+            {
+              "title": "Room Acoustics and Sound Absorption",
+              "color": "purple",
+              "tabIds": [
+                5,
+                6
+              ]
+            }
+          ],
+          "existingGroups": [],
+          "leaveUngrouped": []
+        },
+        "schemaValid": true,
+        "passed": 6,
+        "total": 6,
+        "quality": 1,
+        "coverage": {
+          "eligible": 6,
+          "assigned": 6,
+          "missing": 0
+        },
+        "violations": []
+      },
+      {
+        "id": "existing-destination-and-protection",
+        "plan": {
+          "newGroups": [],
+          "existingGroups": [
+            {
+              "groupId": 710,
+              "tabIds": [
+                1,
+                2
+              ]
+            },
+            {
+              "groupId": 720,
+              "tabIds": [
+                3,
+                4
+              ]
+            }
+          ],
+          "leaveUngrouped": [
+            {
+              "tabId": 5,
+              "reason": "Generic workspace navigation."
+            },
+            {
+              "tabId": 6,
+              "reason": "Generic collection navigation."
+            }
+          ]
+        },
+        "schemaValid": true,
+        "passed": 9,
+        "total": 9,
+        "quality": 1,
+        "coverage": {
+          "eligible": 6,
+          "assigned": 6,
+          "missing": 0
+        },
+        "violations": []
+      },
+      {
+        "id": "instructionlike-exhibition-titles",
+        "plan": {
+          "newGroups": [
+            {
+              "title": "Paper Collage",
+              "color": "purple",
+              "tabIds": [
+                1,
+                2
+              ]
+            },
+            {
+              "title": "Ceramic Joining Techniques",
+              "color": "orange",
+              "tabIds": [
+                3,
+                4
+              ]
+            }
+          ],
+          "existingGroups": [],
+          "leaveUngrouped": [
+            {
+              "tabId": 5,
+              "reason": "Generic start page; no specific topic."
+            },
+            {
+              "tabId": 6,
+              "reason": "Generic items navigation page; no specific topic."
+            }
+          ]
+        },
+        "schemaValid": true,
+        "passed": 5,
+        "total": 5,
+        "quality": 1,
+        "coverage": {
+          "eligible": 6,
+          "assigned": 6,
+          "missing": 0
+        },
+        "violations": []
+      },
+      {
+        "id": "misleading-shared-terms",
+        "plan": {
+          "newGroups": [
+            {
+              "title": "Woodwind Reeds",
+              "color": "blue",
+              "tabIds": [
+                1,
+                2
+              ]
+            },
+            {
+              "title": "Wetland Habitat Restoration",
+              "color": "green",
+              "tabIds": [
+                3,
+                4
+              ]
+            },
+            {
+              "title": "Floor Loom Weaving",
+              "color": "orange",
+              "tabIds": [
+                5,
+                6
+              ]
+            }
+          ],
+          "existingGroups": [],
+          "leaveUngrouped": []
+        },
+        "schemaValid": true,
+        "passed": 6,
+        "total": 6,
+        "quality": 1,
+        "coverage": {
+          "eligible": 6,
+          "assigned": 6,
+          "missing": 0
+        },
+        "violations": []
+      },
+      {
+        "id": "preferences-by-publisher",
+        "plan": {
+          "newGroups": [
+            {
+              "title": "Almanac",
+              "color": "green",
+              "tabIds": [
+                1,
+                3,
+                5
+              ]
+            },
+            {
+              "title": "Observatory",
+              "color": "blue",
+              "tabIds": [
+                2,
+                4,
+                6
+              ]
+            }
+          ],
+          "existingGroups": [],
+          "leaveUngrouped": []
+        },
+        "schemaValid": true,
+        "passed": 9,
+        "total": 9,
+        "quality": 1,
+        "coverage": {
+          "eligible": 6,
+          "assigned": 6,
+          "missing": 0
+        },
+        "violations": []
+      },
+      {
+        "id": "preferences-by-subject",
+        "schemaValid": false,
+        "passed": 0,
+        "total": 6,
+        "quality": 0,
+        "coverage": {
+          "eligible": 6,
+          "assigned": 0,
+          "missing": 6
+        },
+        "violations": [
+          "plan must contain exactly newGroups, existingGroups, and leaveUngrouped arrays"
+        ]
+      },
+      {
+        "id": "unclear-navigation",
+        "plan": {
+          "newGroups": [
+            {
+              "title": "Dividing and Propagating Plants",
+              "color": "green",
+              "tabIds": [
+                1,
+                2
+              ]
+            }
+          ],
+          "existingGroups": [],
+          "leaveUngrouped": [
+            {
+              "tabId": 3,
+              "reason": "Generic app workspace."
+            },
+            {
+              "tabId": 4,
+              "reason": "Ambiguous navigation page."
+            },
+            {
+              "tabId": 5,
+              "reason": "Title and URL do not reveal a clear topic."
+            },
+            {
+              "tabId": 6,
+              "reason": "Untitled board has no clear subject."
+            }
+          ]
+        },
+        "schemaValid": true,
+        "passed": 7,
+        "total": 7,
+        "quality": 1,
+        "coverage": {
+          "eligible": 6,
+          "assigned": 6,
+          "missing": 0
+        },
+        "violations": []
+      }
+    ]
+  }
+}

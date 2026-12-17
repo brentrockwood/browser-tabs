@@ -8,7 +8,10 @@
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "test:organization": "node scripts/evaluate-organization.mjs",
+    "benchmark:organization": "node scripts/benchmark-organization.mjs",
     "test:smoke": "node test/smoke/chromium-smoke.mjs",
+    "test:smoke:popup": "node test/smoke/popup-smoke.mjs",
     "test:smoke:bridge": "node test/smoke/stage1-bridge-smoke.mjs",
     "test:smoke:firefox": "node test/smoke/firefox-smoke.mjs",
     "build:extension": "node build/build-extension.mjs",
@@ -18,6 +21,8 @@
     "service": "node service/cli.mjs"
   },
   "dependencies": {
+    "@earendil-works/pi-ai": "1.5.2",
+    "@earendil-works/pi-coding-agent": "1.5.2",
     "ws": "^8.18.0"
   }
 }

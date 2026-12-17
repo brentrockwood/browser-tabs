@@ -1,0 +1,513 @@
+{
+  "mode": "MODEL benchmark — synthetic windows, no browser execution",
+  "promptVersion": "organization-v1",
+  "createdAt": "2026-11-11T10:21:30.020Z",
+  "cases": 6,
+  "validPlans": 6,
+  "passed": 178,
+  "total": 178,
+  "results": [
+    {
+      "id": "developer-vs-ai",
+      "split": "development",
+      "elapsedMs": 2229,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "JavaScript Documentation",
+            "color": "blue",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "AI Research",
+            "color": "purple",
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 835,
+        "output": 54,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 889,
+        "cost": {
+          "input": 0.00008350000000000001,
+          "output": 0.000027,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001105
+        }
+      },
+      "schemaValid": true,
+      "passed": 4,
+      "total": 4,
+      "quality": 1,
+      "coverage": {
+        "eligible": 4,
+        "assigned": 4,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "lab-vs-shopping",
+      "split": "development",
+      "elapsedMs": 2860,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Home Lab Operations",
+            "color": "blue",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "Hardware Purchases",
+            "color": "orange",
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 836,
+        "output": 55,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 891,
+        "cost": {
+          "input": 0.00008360000000000001,
+          "output": 0.000027499999999999998,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.00011110000000000002
+        }
+      },
+      "schemaValid": true,
+      "passed": 4,
+      "total": 4,
+      "quality": 1,
+      "coverage": {
+        "eligible": 4,
+        "assigned": 4,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "many-tabs",
+      "split": "development",
+      "elapsedMs": 8820,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "CSS Layout",
+            "color": "blue",
+            "tabIds": [
+              1,
+              7,
+              13,
+              19,
+              25,
+              31,
+              37,
+              43,
+              49,
+              55,
+              61,
+              67,
+              73,
+              79,
+              85,
+              91,
+              97,
+              103,
+              109,
+              115,
+              121,
+              127,
+              133,
+              139
+            ]
+          },
+          {
+            "title": "Language Model Evaluation",
+            "color": "purple",
+            "tabIds": [
+              2,
+              8,
+              14,
+              20,
+              26,
+              32,
+              38,
+              44,
+              50,
+              56,
+              62,
+              68,
+              74,
+              80,
+              86,
+              92,
+              98,
+              104,
+              110,
+              116,
+              122,
+              128,
+              134,
+              140
+            ]
+          },
+          {
+            "title": "Home Automation",
+            "color": "green",
+            "tabIds": [
+              3,
+              9,
+              15,
+              21,
+              27,
+              33,
+              39,
+              45,
+              51,
+              57,
+              63,
+              69,
+              75,
+              81,
+              87,
+              93,
+              99,
+              105,
+              111,
+              117,
+              123,
+              129,
+              135,
+              141
+            ]
+          },
+          {
+            "title": "Hardware Shopping",
+            "color": "orange",
+            "tabIds": [
+              4,
+              10,
+              16,
+              22,
+              28,
+              34,
+              40,
+              46,
+              52,
+              58,
+              64,
+              70,
+              76,
+              82,
+              88,
+              94,
+              100,
+              106,
+              112,
+              118,
+              124,
+              130,
+              136,
+              142
+            ]
+          },
+          {
+            "title": "Sourdough Baking",
+            "color": "yellow",
+            "tabIds": [
+              5,
+              11,
+              17,
+              23,
+              29,
+              35,
+              41,
+              47,
+              53,
+              59,
+              65,
+              71,
+              77,
+              83,
+              89,
+              95,
+              101,
+              107,
+              113,
+              119,
+              125,
+              131,
+              137,
+              143
+            ]
+          },
+          {
+            "title": "Vegetable Gardening",
+            "color": "cyan",
+            "tabIds": [
+              6,
+              12,
+              18,
+              24,
+              30,
+              36,
+              42,
+              48,
+              54,
+              60,
+              66,
+              72,
+              78,
+              84,
+              90,
+              96,
+              102,
+              108,
+              114,
+              120,
+              126,
+              132,
+              138,
+              144
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": [
+          {
+            "tabId": 145,
+            "reason": "Untitled page has no clear topic."
+          },
+          {
+            "tabId": 146,
+            "reason": "Loading page has no discernible topic."
+          }
+        ]
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 5088,
+        "output": 422,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 5510,
+        "cost": {
+          "input": 0.0005088,
+          "output": 0.00021099999999999998,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0007198
+        }
+      },
+      "schemaValid": true,
+      "passed": 155,
+      "total": 155,
+      "quality": 1,
+      "coverage": {
+        "eligible": 146,
+        "assigned": 146,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "navigation-and-apps",
+      "split": "development",
+      "elapsedMs": 2544,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "CSS Layout Guides",
+            "color": "blue",
+            "tabIds": [
+              4,
+              5
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": [
+          {
+            "tabId": 1,
+            "reason": "Daily mail application."
+          },
+          {
+            "tabId": 2,
+            "reason": "Daily calendar application."
+          },
+          {
+            "tabId": 3,
+            "reason": "New tab navigation page."
+          }
+        ]
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 845,
+        "output": 75,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 920,
+        "cost": {
+          "input": 0.00008450000000000001,
+          "output": 0.0000375,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.00012200000000000001
+        }
+      },
+      "schemaValid": true,
+      "passed": 7,
+      "total": 7,
+      "quality": 1,
+      "coverage": {
+        "eligible": 5,
+        "assigned": 5,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "protected-tabs",
+      "split": "development",
+      "elapsedMs": 2060,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Bread Making",
+            "color": "orange",
+            "tabIds": [
+              5,
+              6
+            ]
+          }
+        ],
+        "existingGroups": [
+          {
+            "groupId": 700,
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 860,
+        "output": 49,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 909,
+        "cost": {
+          "input": 0.000086,
+          "output": 0.0000245,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001105
+        }
+      },
+      "schemaValid": true,
+      "passed": 4,
+      "total": 4,
+      "quality": 1,
+      "coverage": {
+        "eligible": 4,
+        "assigned": 4,
+        "missing": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "same-topic-different-hosts",
+      "split": "development",
+      "elapsedMs": 1937,
+      "plan": {
+        "newGroups": [
+          {
+            "title": "Rust Ownership and Borrowing",
+            "color": "blue",
+            "tabIds": [
+              1,
+              2
+            ]
+          },
+          {
+            "title": "Sourdough Starter Care",
+            "color": "orange",
+            "tabIds": [
+              3,
+              4
+            ]
+          }
+        ],
+        "existingGroups": [],
+        "leaveUngrouped": []
+      },
+      "model": "openai-codex/gpt-6-luna",
+      "attempts": 1,
+      "usage": {
+        "input": 838,
+        "output": 59,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 897,
+        "cost": {
+          "input": 0.0000838,
+          "output": 0.0000295,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001133
+        }
+      },
+      "schemaValid": true,
+      "passed": 4,
+      "total": 4,
+      "quality": 1,
+      "coverage": {
+        "eligible": 4,
+        "assigned": 4,
+        "missing": 0
+      },
+      "violations": []
+    }
+  ]
+}

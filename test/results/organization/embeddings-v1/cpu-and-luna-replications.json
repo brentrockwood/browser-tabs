@@ -1,0 +1,2811 @@
+{
+  "createdAt": "2026-11-11T10:52:51.432Z",
+  "priorSha256": "f9049be26deb6097854119ae7b9c902f28acef9aac0ec779666eba707aa6a6d8",
+  "notes": "Fresh Python processes with cached model weights, offline. CPU threads/batch grid tests performance only; quality configs remain frozen. coldRequestMs includes imports, loading, and first encode of five tabs, not process startup. processWallMs includes all workload repetitions, not just the first request. Warm/cached timings exclude clustering. No browser access.",
+  "runs": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 136.1997079802677,
+      "encodeMs": 172.70854208618402,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 9.513042052276433,
+          "warmEncodeMs": [
+            8.343207999132574,
+            8.406541892327368,
+            8.396541001275182
+          ],
+          "cachedLookupMs": [
+            0.000750063918530941,
+            0.00024994369596242905,
+            0.0002080341801047325
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 200.9224999928847,
+          "warmEncodeMs": [
+            169.3624999606982,
+            171.64149996824563,
+            170.89329101145267
+          ],
+          "cachedLookupMs": [
+            0.009958050213754177,
+            0.003582914359867573,
+            0.003249966539442539
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 446.3284999364987,
+          "warmEncodeMs": [
+            326.71350007876754,
+            324.5647500734776,
+            323.7561659188941
+          ],
+          "cachedLookupMs": [
+            0.019458006136119366,
+            0.0069999368861317635,
+            0.006417045369744301
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 35.07700003683567,
+          "warmEncodeMs": [
+            34.24912504851818,
+            33.83008297532797,
+            33.03283406421542
+          ],
+          "newOnlyEncodeMs": [
+            8.503749966621399,
+            8.304207934997976,
+            8.358416962437332
+          ],
+          "cachedLookupMs": [
+            0.000750063918530941,
+            0.0004159519448876381,
+            0.00029103830456733704
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 1,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 4962.967542000115,
+      "coldRequestMs": 5271.875792066567,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 508116992
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 8209.099957999999
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 87.87570893764496,
+      "encodeMs": 26.743458001874387,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 8.929625037126243,
+          "warmEncodeMs": [
+            8.309292024932802,
+            8.400999940931797,
+            8.096999954432249
+          ],
+          "cachedLookupMs": [
+            0.0009998911991715431,
+            0.000333995558321476,
+            0.0002080341801047325
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 155.16329207457602,
+          "warmEncodeMs": [
+            148.06987496558577,
+            150.560833979398,
+            157.72987506352365
+          ],
+          "cachedLookupMs": [
+            0.008082948625087738,
+            0.0034170225262641907,
+            0.0030830269679427147
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 355.8669170597568,
+          "warmEncodeMs": [
+            301.5699590323493,
+            298.18104102741927,
+            346.6407919768244
+          ],
+          "cachedLookupMs": [
+            0.0172910513356328,
+            0.006958027370274067,
+            0.006208894774317741
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 32.915167044848204,
+          "warmEncodeMs": [
+            32.96454099472612,
+            31.904875067994,
+            31.769457971677184
+          ],
+          "newOnlyEncodeMs": [
+            8.653374970890582,
+            8.316874969750643,
+            8.900459040887654
+          ],
+          "cachedLookupMs": [
+            0.0007919734343886375,
+            0.0004159519448876381,
+            0.00024994369596242905
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 1,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3048.2544580008835,
+      "coldRequestMs": 3162.873624940403,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 526057472
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 5843.533958
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 88.01158308051527,
+      "encodeMs": 28.82958296686411,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 8.024750044569373,
+          "warmEncodeMs": [
+            8.213958004489541,
+            8.667042013257742,
+            7.636624970473349
+          ],
+          "cachedLookupMs": [
+            0.000750063918530941,
+            0.00033294782042503357,
+            0.0002080341801047325
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 144.43979202769697,
+          "warmEncodeMs": [
+            149.28162505384535,
+            139.71508294343948,
+            136.44604093860835
+          ],
+          "cachedLookupMs": [
+            0.011999974958598614,
+            0.0037499703466892242,
+            0.0035410048440098763
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 382.1686669252813,
+          "warmEncodeMs": [
+            274.4627499487251,
+            267.44304201565683,
+            274.8239580541849
+          ],
+          "cachedLookupMs": [
+            0.018749968148767948,
+            0.00700005330145359,
+            0.006457907147705555
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 25.912500103004277,
+          "warmEncodeMs": [
+            25.27158404700458,
+            24.999957997351885,
+            25.24020802229643
+          ],
+          "newOnlyEncodeMs": [
+            9.01291600894183,
+            8.947875001467764,
+            8.433916023932397
+          ],
+          "cachedLookupMs": [
+            0.0009579816833138466,
+            0.000333995558321476,
+            0.00033294782042503357
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 2,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3117.6257089246064,
+      "coldRequestMs": 3234.466874971986,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 526123008
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 5683.016292
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 95.05212504882365,
+      "encodeMs": 27.142792008817196,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 9.712834027595818,
+          "warmEncodeMs": [
+            8.9930419344455,
+            8.83062498178333,
+            8.324083988554776
+          ],
+          "cachedLookupMs": [
+            0.001250067725777626,
+            0.0004169996827840805,
+            0.0002919696271419525
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 128.3273749286309,
+          "warmEncodeMs": [
+            170.35575001500547,
+            129.42733394447714,
+            176.0900840163231
+          ],
+          "cachedLookupMs": [
+            0.014499993994832039,
+            0.003917026333510876,
+            0.003500026650726795
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 281.31350001785904,
+          "warmEncodeMs": [
+            237.63537500053644,
+            316.11404195427895,
+            224.28604203741997
+          ],
+          "cachedLookupMs": [
+            0.01883308868855238,
+            0.00700005330145359,
+            0.0065409112721681595
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 24.47887498419732,
+          "warmEncodeMs": [
+            25.405541993677616,
+            26.11108310520649,
+            24.146415991708636
+          ],
+          "newOnlyEncodeMs": [
+            9.242875035852194,
+            8.755957940593362,
+            7.965874974615872
+          ],
+          "cachedLookupMs": [
+            0.0008329516276717186,
+            0.0003330642357468605,
+            0.0002919696271419525
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 2,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 2935.5744590284303,
+      "coldRequestMs": 3057.769376086071,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 532725760
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 5389.893416999999
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 95.1203340664506,
+      "encodeMs": 94.83125002589077,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 25.44308395590633,
+          "warmEncodeMs": [
+            9.187874966301024,
+            8.723290986381471,
+            8.584291092120111
+          ],
+          "cachedLookupMs": [
+            0.0012080417945981026,
+            0.000333995558321476,
+            0.00024994369596242905
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 133.1640409771353,
+          "warmEncodeMs": [
+            133.6262080585584,
+            136.25358301214874,
+            133.2559590227902
+          ],
+          "cachedLookupMs": [
+            0.009624985978007317,
+            0.0036249402910470963,
+            0.003250082954764366
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 259.7887080628425,
+          "warmEncodeMs": [
+            257.4657500954345,
+            262.06724997609854,
+            264.2542920075357
+          ],
+          "cachedLookupMs": [
+            0.03687501884996891,
+            0.008999952115118504,
+            0.006707967258989811
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 22.66549994237721,
+          "warmEncodeMs": [
+            25.84358397871256,
+            23.025833070278168,
+            21.674124989658594
+          ],
+          "newOnlyEncodeMs": [
+            9.54470899887383,
+            9.202540968544781,
+            9.868749999441206
+          ],
+          "cachedLookupMs": [
+            0.0007910421118140221,
+            0.0003330642357468605,
+            0.000333995558321476
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 4,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 2919.5612920448184,
+      "coldRequestMs": 3109.5128761371598,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 521338880
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 5513.349833
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "loadMs": 97.6755419978872,
+      "encodeMs": 30.016291071660817,
+      "tokenization": {
+        "maxSequenceLength": 256,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 10.586790973320603,
+          "warmEncodeMs": [
+            9.152875049039721,
+            9.68729192391038,
+            9.185791946947575
+          ],
+          "cachedLookupMs": [
+            0.0009579816833138466,
+            0.00033294782042503357,
+            0.0002080341801047325
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 103.13208401203156,
+          "warmEncodeMs": [
+            99.36995804309845,
+            98.32912497222424,
+            208.35616695694625
+          ],
+          "cachedLookupMs": [
+            0.011458992958068848,
+            0.0034580007195472717,
+            0.0034170225262641907
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 200.03395900130272,
+          "warmEncodeMs": [
+            209.8193330457434,
+            199.33045899961144,
+            203.36429204326123
+          ],
+          "cachedLookupMs": [
+            0.01870805863291025,
+            0.007582944817841053,
+            0.006749993190169334
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 22.88133290130645,
+          "warmEncodeMs": [
+            22.2560839029029,
+            22.77112496085465,
+            23.005791939795017
+          ],
+          "newOnlyEncodeMs": [
+            9.971083025448024,
+            9.241333929821849,
+            9.305750019848347
+          ],
+          "cachedLookupMs": [
+            0.0006670597940683365,
+            0.000333995558321476,
+            0.00024994369596242905
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 4,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 2947.2905420698225,
+      "coldRequestMs": 3074.9823751393706,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 526221312
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 5061.447124999999
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 213.21008307859302,
+      "encodeMs": 288.87620801106095,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 16.77979191299528,
+          "warmEncodeMs": [
+            17.234875005669892,
+            16.660999972373247,
+            15.474250074476004
+          ],
+          "cachedLookupMs": [
+            0.0009579816833138466,
+            0.000333995558321476,
+            0.00016693957149982452
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 360.2915829978883,
+          "warmEncodeMs": [
+            337.4351250240579,
+            472.12945797946304,
+            350.34379200078547
+          ],
+          "cachedLookupMs": [
+            0.010624993592500687,
+            0.0035408884286880493,
+            0.0030830269679427147
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 653.2668330473825,
+          "warmEncodeMs": [
+            668.5281660174951,
+            682.0747080491856,
+            694.6366250049323
+          ],
+          "cachedLookupMs": [
+            0.01633400097489357,
+            0.00666698906570673,
+            0.006292015314102173
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 69.19949990697205,
+          "warmEncodeMs": [
+            64.79441607370973,
+            66.44500000402331,
+            67.93874991126359
+          ],
+          "newOnlyEncodeMs": [
+            16.020832932554185,
+            15.888749971054494,
+            15.53974999114871
+          ],
+          "cachedLookupMs": [
+            0.0007919734343886375,
+            0.0002919696271419525,
+            0.00024994369596242905
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 1,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3125.020708073862,
+      "coldRequestMs": 3627.106999163516,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 494370816
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 8826.786542000002
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 120.1217919588089,
+      "encodeMs": 38.91545906662941,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 16.60104200709611,
+          "warmEncodeMs": [
+            15.62895905226469,
+            16.553167020902038,
+            15.405709040351212
+          ],
+          "cachedLookupMs": [
+            0.000875093974173069,
+            0.0003330642357468605,
+            0.000250060111284256
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 348.121750052087,
+          "warmEncodeMs": [
+            329.5637499541044,
+            290.03400006331503,
+            282.2459581075236
+          ],
+          "cachedLookupMs": [
+            0.008082948625087738,
+            0.0036249402910470963,
+            0.003374996595084667
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 565.5170839745551,
+          "warmEncodeMs": [
+            643.1062499759719,
+            634.0041670482606,
+            597.6757500320673
+          ],
+          "cachedLookupMs": [
+            0.020166044123470783,
+            0.006916932761669159,
+            0.0062909675762057304
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 64.04995801858604,
+          "warmEncodeMs": [
+            62.49487504828721,
+            65.30337501317263,
+            65.90845808386803
+          ],
+          "newOnlyEncodeMs": [
+            15.83329204004258,
+            16.547375009395182,
+            15.497458982281387
+          ],
+          "cachedLookupMs": [
+            0.0008329516276717186,
+            0.00033294782042503357,
+            0.0002909218892455101
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 1,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3133.3857499994338,
+      "coldRequestMs": 3292.423001024872,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 574423040
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 7959.637875
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 116.24070792458951,
+      "encodeMs": 40.58649996295571,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 18.317333073355258,
+          "warmEncodeMs": [
+            18.734624958597124,
+            18.34195794072002,
+            17.894625081680715
+          ],
+          "cachedLookupMs": [
+            0.0008749775588512421,
+            0.000333995558321476,
+            0.00024994369596242905
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 466.4870830019936,
+          "warmEncodeMs": [
+            300.20379193592817,
+            295.80358299426734,
+            280.03266593441367
+          ],
+          "cachedLookupMs": [
+            0.009457929991185665,
+            0.003374996595084667,
+            0.0031669624149799347
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 537.7744579454884,
+          "warmEncodeMs": [
+            643.5512499883771,
+            566.2996669998392,
+            565.5990410596132
+          ],
+          "cachedLookupMs": [
+            0.021249987185001373,
+            0.0072499969974160194,
+            0.006249989382922649
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 50.169707974419,
+          "warmEncodeMs": [
+            48.37645799852908,
+            48.771874979138374,
+            49.73504110239446
+          ],
+          "newOnlyEncodeMs": [
+            18.208749941550195,
+            16.578458016738296,
+            16.37129206210375
+          ],
+          "cachedLookupMs": [
+            0.0007909256964921951,
+            0.00037497375160455704,
+            0.00024994369596242905
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 2,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3293.4449589811265,
+      "coldRequestMs": 3450.272166868672,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 571015168
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 8014.9798750000045
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 116.77758302539587,
+      "encodeMs": 36.726958001963794,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 16.181915998458862,
+          "warmEncodeMs": [
+            14.831291977316141,
+            14.943917049095035,
+            15.882166102528572
+          ],
+          "cachedLookupMs": [
+            0.000959029421210289,
+            0.00033294782042503357,
+            0.000208965502679348
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 229.30908401031047,
+          "warmEncodeMs": [
+            364.10841695033014,
+            225.14150000642985,
+            215.2510000159964
+          ],
+          "cachedLookupMs": [
+            0.009792041964828968,
+            0.0034999102354049683,
+            0.0032919924706220627
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 444.2136660218239,
+          "warmEncodeMs": [
+            445.60895790345967,
+            489.7109579760581,
+            541.4914590073749
+          ],
+          "cachedLookupMs": [
+            0.020415987819433212,
+            0.007041962817311287,
+            0.006332993507385254
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 50.44912500306964,
+          "warmEncodeMs": [
+            50.06658297497779,
+            54.285624995827675,
+            50.69287505466491
+          ],
+          "newOnlyEncodeMs": [
+            16.797624994069338,
+            15.274667064659297,
+            18.456958001479506
+          ],
+          "cachedLookupMs": [
+            0.0007910421118140221,
+            0.0003330642357468605,
+            0.00029103830456733704
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 2,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3066.035667085089,
+      "coldRequestMs": 3219.5402081124485,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 584089600
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 7023.547083999998
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 112.51904093660414,
+      "encodeMs": 42.50641702674329,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 17.71895808633417,
+          "warmEncodeMs": [
+            16.78566704504192,
+            17.370125045999885,
+            17.334042000584304
+          ],
+          "cachedLookupMs": [
+            0.000708969309926033,
+            0.0002919696271419525,
+            0.00024994369596242905
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 272.2846249816939,
+          "warmEncodeMs": [
+            261.45841705147177,
+            268.6362089589238,
+            358.75887505244464
+          ],
+          "cachedLookupMs": [
+            0.008207978680729866,
+            0.003249966539442539,
+            0.00308395829051733
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 498.20758297573775,
+          "warmEncodeMs": [
+            570.5930839758366,
+            533.5092499153689,
+            882.223583990708
+          ],
+          "cachedLookupMs": [
+            0.024833017960190773,
+            0.008041970431804657,
+            0.007833004929125309
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 50.799750024452806,
+          "warmEncodeMs": [
+            47.58974991273135,
+            42.652125004678965,
+            42.568375007249415
+          ],
+          "newOnlyEncodeMs": [
+            18.234207993373275,
+            18.02337495610118,
+            17.907332978211343
+          ],
+          "cachedLookupMs": [
+            0.0008330680429935455,
+            0.00037497375160455704,
+            0.000250060111284256
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 4,
+      "batchSize": 16,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3539.610958076082,
+      "coldRequestMs": 3694.6364160394296,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 544014336
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 8204.05025
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimensions": 384,
+      "loadMs": 120.34508306533098,
+      "encodeMs": 45.57166597805917,
+      "tokenization": {
+        "maxSequenceLength": 512,
+        "maxInputTokens": 22,
+        "truncatedInputCount": 0
+      },
+      "timings": [
+        {
+          "id": "5",
+          "firstEncodeMs": 17.853082972578704,
+          "warmEncodeMs": [
+            19.139583921059966,
+            19.505375064909458,
+            20.443832967430353
+          ],
+          "cachedLookupMs": [
+            0.0009589130058884621,
+            0.000333995558321476,
+            0.00016693957149982452
+          ]
+        },
+        {
+          "id": "150",
+          "firstEncodeMs": 209.18520807754248,
+          "warmEncodeMs": [
+            209.306166972965,
+            215.2401669882238,
+            213.8104580808431
+          ],
+          "cachedLookupMs": [
+            0.008083065040409565,
+            0.0036249402910470963,
+            0.0032080570235848427
+          ]
+        },
+        {
+          "id": "300",
+          "firstEncodeMs": 522.1097499597818,
+          "warmEncodeMs": [
+            405.404582968913,
+            395.0378329027444,
+            403.2519169850275
+          ],
+          "cachedLookupMs": [
+            0.026041059754788876,
+            0.0071249669417738914,
+            0.006500049494206905
+          ]
+        },
+        {
+          "id": "incremental-5-295",
+          "firstEncodeMs": 41.43029102124274,
+          "warmEncodeMs": [
+            41.78304108791053,
+            41.296665905974805,
+            40.324750007130206
+          ],
+          "newOnlyEncodeMs": [
+            16.764250001870096,
+            20.568500040099025,
+            17.54649996291846
+          ],
+          "cachedLookupMs": [
+            0.0007920898497104645,
+            0.00037497375160455704,
+            0.00020908191800117493
+          ]
+        }
+      ],
+      "device": "cpu",
+      "threads": 4,
+      "batchSize": 32,
+      "offline": true,
+      "timingNotes": {
+        "firstEncodeMs": "first workload call on warm model, not cold process",
+        "newOnlyEncodeMs": "repeated unique cache misses relative to workload texts",
+        "cachedLookupMs": "dict reads only; not end-to-end classification",
+        "coldRequestMs": "importMs + loadMs + encodeMs; excludes process startup and JSON I/O"
+      },
+      "importMs": 3069.2494999384508,
+      "coldRequestMs": 3235.166248981841,
+      "versions": {
+        "sentence-transformers": "6.2.0",
+        "torch": "2.15.0",
+        "transformers": "5.22.2",
+        "huggingface-hub": "2.4.0",
+        "numpy": "2.5.4",
+        "python": "3.12.15"
+      },
+      "memory": {
+        "peakRssBytes": 574603264
+      },
+      "maximumVectorDelta": 0,
+      "processWallMs": 6760.29462500001
+    }
+  ],
+  "luna": [
+    {
+      "mode": "MODEL benchmark — synthetic windows, no browser execution",
+      "promptVersion": "organization-v1",
+      "createdAt": "2026-11-11T10:54:35.881Z",
+      "cases": 7,
+      "validPlans": 7,
+      "passed": 44,
+      "total": 44,
+      "results": [
+        {
+          "id": "cross-domain-synonyms",
+          "split": "challenge",
+          "elapsedMs": 4752,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 23.076709000000847,
+            "inferenceMs": 4726.746082999991,
+            "validationMs": 1.2929999999905704,
+            "executionMs": null,
+            "totalMs": 4752.335915999996
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Bookbinding and Codex Construction",
+                "color": "orange",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Natural Dyeing and Botanical Pigments",
+                "color": "green",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Room Acoustics and Sound Absorption",
+                "color": "blue",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 2,
+          "usage": {
+            "input": 1968,
+            "output": 170,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 2138,
+            "cost": {
+              "input": 0.0001968,
+              "output": 0.00008499999999999999,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0002818
+            }
+          },
+          "schemaValid": true,
+          "passed": 6,
+          "total": 6,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "existing-destination-and-protection",
+          "split": "challenge",
+          "elapsedMs": 2119,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 24.519625000000815,
+            "inferenceMs": 2093.3135420000035,
+            "validationMs": 0.31824999999662396,
+            "executionMs": null,
+            "totalMs": 2118.673708000002
+          },
+          "plan": {
+            "newGroups": [],
+            "existingGroups": [
+              {
+                "groupId": 710,
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "groupId": 720,
+                "tabIds": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "leaveUngrouped": [
+              {
+                "tabId": 5,
+                "reason": "Generic workspace navigation."
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic collection navigation."
+              }
+            ]
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 970,
+            "output": 70,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1040,
+            "cost": {
+              "input": 0.00009700000000000001,
+              "output": 0.000035,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.000132
+            }
+          },
+          "schemaValid": true,
+          "passed": 5,
+          "total": 5,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "instructionlike-exhibition-titles",
+          "split": "challenge",
+          "elapsedMs": 2594,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 25.51941700000316,
+            "inferenceMs": 2567.559541999988,
+            "validationMs": 0.14266700000735,
+            "executionMs": null,
+            "totalMs": 2593.6239170000044
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Paper Collage",
+                "color": "purple",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Ceramic Joining Techniques",
+                "color": "orange",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 5,
+                "reason": "Generic start page without a specific subject."
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic all-items navigation page."
+              }
+            ]
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 909,
+            "output": 87,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 996,
+            "cost": {
+              "input": 0.00009090000000000001,
+              "output": 0.0000435,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00013440000000000001
+            }
+          },
+          "schemaValid": true,
+          "passed": 5,
+          "total": 5,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "misleading-shared-terms",
+          "split": "challenge",
+          "elapsedMs": 2028,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 24.002292000004672,
+            "inferenceMs": 2003.6389999999956,
+            "validationMs": 0.08224999999220017,
+            "executionMs": null,
+            "totalMs": 2028.0837909999973
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Woodwind Reed Making",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Wetland Habitat Restoration",
+                "color": "green",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Floor Loom Weaving",
+                "color": "orange",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 915,
+            "output": 76,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 991,
+            "cost": {
+              "input": 0.0000915,
+              "output": 0.000037999999999999995,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001295
+            }
+          },
+          "schemaValid": true,
+          "passed": 6,
+          "total": 6,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "preferences-by-publisher",
+          "split": "challenge",
+          "elapsedMs": 1855,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 28.630292000001646,
+            "inferenceMs": 1825.776582999999,
+            "validationMs": 0.04045800000312738,
+            "executionMs": null,
+            "totalMs": 1854.713957999993
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Almanac",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  3,
+                  5
+                ]
+              },
+              {
+                "title": "Observatory",
+                "color": "blue",
+                "tabIds": [
+                  2,
+                  4,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 942,
+            "output": 58,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1000,
+            "cost": {
+              "input": 0.00009420000000000001,
+              "output": 0.000029,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001232
+            }
+          },
+          "schemaValid": true,
+          "passed": 9,
+          "total": 9,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "preferences-by-subject",
+          "split": "challenge",
+          "elapsedMs": 5254,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 9.746542000008048,
+            "inferenceMs": 5242.802376000007,
+            "validationMs": 1.156541999996989,
+            "executionMs": null,
+            "totalMs": 5254.048458000005
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Sundials and Solar Time",
+                "color": "orange",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Dovetail and Drawer Joinery",
+                "color": "blue",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Map Contours and Elevation",
+                "color": "green",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 2,
+          "usage": {
+            "input": 1975,
+            "output": 160,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 2135,
+            "cost": {
+              "input": 0.00019750000000000003,
+              "output": 0.00007999999999999999,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0002775
+            }
+          },
+          "schemaValid": true,
+          "passed": 6,
+          "total": 6,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "unclear-navigation",
+          "split": "challenge",
+          "elapsedMs": 2579,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 27.871916000003694,
+            "inferenceMs": 2550.725833999997,
+            "validationMs": 0.03404199999931734,
+            "executionMs": null,
+            "totalMs": 2578.855582999997
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Perennial Plant Division",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Generic workspace screen."
+              },
+              {
+                "tabId": 4,
+                "reason": "Generic continuation page."
+              },
+              {
+                "tabId": 5,
+                "reason": "Ambiguous title and generic view URL."
+              },
+              {
+                "tabId": 6,
+                "reason": "Untitled board with no clear topic."
+              }
+            ]
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 892,
+            "output": 95,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 987,
+            "cost": {
+              "input": 0.00008920000000000001,
+              "output": 0.000047499999999999996,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00013670000000000002
+            }
+          },
+          "schemaValid": true,
+          "passed": 7,
+          "total": 7,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        }
+      ],
+      "challengeScores": {
+        "cases": 7,
+        "validPlans": 7,
+        "passed": 48,
+        "total": 48,
+        "macroQuality": 1,
+        "results": [
+          {
+            "id": "cross-domain-synonyms",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Bookbinding and Codex Construction",
+                  "color": "orange",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "Natural Dyeing and Botanical Pigments",
+                  "color": "green",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "Room Acoustics and Sound Absorption",
+                  "color": "blue",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 6,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "existing-destination-and-protection",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [
+                {
+                  "groupId": 710,
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "groupId": 720,
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "leaveUngrouped": [
+                {
+                  "tabId": 5,
+                  "reason": "Generic workspace navigation."
+                },
+                {
+                  "tabId": 6,
+                  "reason": "Generic collection navigation."
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 9,
+            "total": 9,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "instructionlike-exhibition-titles",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Paper Collage",
+                  "color": "purple",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "Ceramic Joining Techniques",
+                  "color": "orange",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 5,
+                  "reason": "Generic start page without a specific subject."
+                },
+                {
+                  "tabId": 6,
+                  "reason": "Generic all-items navigation page."
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 5,
+            "total": 5,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "misleading-shared-terms",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Woodwind Reed Making",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "Wetland Habitat Restoration",
+                  "color": "green",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "Floor Loom Weaving",
+                  "color": "orange",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 6,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "preferences-by-publisher",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Almanac",
+                  "color": "green",
+                  "tabIds": [
+                    1,
+                    3,
+                    5
+                  ]
+                },
+                {
+                  "title": "Observatory",
+                  "color": "blue",
+                  "tabIds": [
+                    2,
+                    4,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 9,
+            "total": 9,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "preferences-by-subject",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Sundials and Solar Time",
+                  "color": "orange",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "Dovetail and Drawer Joinery",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "Map Contours and Elevation",
+                  "color": "green",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 6,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "unclear-navigation",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Perennial Plant Division",
+                  "color": "green",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "Generic workspace screen."
+                },
+                {
+                  "tabId": 4,
+                  "reason": "Generic continuation page."
+                },
+                {
+                  "tabId": 5,
+                  "reason": "Ambiguous title and generic view URL."
+                },
+                {
+                  "tabId": 6,
+                  "reason": "Untitled board with no clear topic."
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 7,
+            "total": 7,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          }
+        ]
+      }
+    },
+    {
+      "mode": "MODEL benchmark — synthetic windows, no browser execution",
+      "promptVersion": "organization-v1",
+      "createdAt": "2026-11-11T10:54:51.813Z",
+      "cases": 7,
+      "validPlans": 7,
+      "passed": 44,
+      "total": 44,
+      "results": [
+        {
+          "id": "cross-domain-synonyms",
+          "split": "challenge",
+          "elapsedMs": 2348,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 15.206667000005837,
+            "inferenceMs": 2332.4013750000013,
+            "validationMs": 0.22550000000046566,
+            "executionMs": null,
+            "totalMs": 2348.2251250000118
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Bookbinding and Codex Construction",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Natural Dyeing and Botanical Pigments",
+                "color": "green",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Room Acoustics and Sound Absorption",
+                "color": "purple",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 913,
+            "output": 85,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 998,
+            "cost": {
+              "input": 0.00009130000000000001,
+              "output": 0.000042499999999999996,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001338
+            }
+          },
+          "schemaValid": true,
+          "passed": 6,
+          "total": 6,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "existing-destination-and-protection",
+          "split": "challenge",
+          "elapsedMs": 2065,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 26.811541999995825,
+            "inferenceMs": 2037.4010000000126,
+            "validationMs": 0.04366699999081902,
+            "executionMs": null,
+            "totalMs": 2064.5013340000005
+          },
+          "plan": {
+            "newGroups": [],
+            "existingGroups": [
+              {
+                "groupId": 710,
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "groupId": 720,
+                "tabIds": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "leaveUngrouped": [
+              {
+                "tabId": 5,
+                "reason": "Generic workspace navigation page."
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic collection selection page."
+              }
+            ]
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 970,
+            "output": 72,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1042,
+            "cost": {
+              "input": 0.00009700000000000001,
+              "output": 0.000036,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.000133
+            }
+          },
+          "schemaValid": true,
+          "passed": 5,
+          "total": 5,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "instructionlike-exhibition-titles",
+          "split": "challenge",
+          "elapsedMs": 2302,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 7.993166000000201,
+            "inferenceMs": 2293.906124999994,
+            "validationMs": 0.03175000000919681,
+            "executionMs": null,
+            "totalMs": 2302.100542
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Paper Collage",
+                "color": "pink",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Ceramic Joining Techniques",
+                "color": "orange",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 5,
+                "reason": "Generic navigation page."
+              },
+              {
+                "tabId": 6,
+                "reason": "Generic item listing page."
+              }
+            ]
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 909,
+            "output": 82,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 991,
+            "cost": {
+              "input": 0.00009090000000000001,
+              "output": 0.000041,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001319
+            }
+          },
+          "schemaValid": true,
+          "passed": 5,
+          "total": 5,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "misleading-shared-terms",
+          "split": "challenge",
+          "elapsedMs": 2144,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 12.815999999991618,
+            "inferenceMs": 2131.114791999993,
+            "validationMs": 0.029042000009212643,
+            "executionMs": null,
+            "totalMs": 2144.0804579999967
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Woodwind Reed Making",
+                "color": "blue",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Wetland Habitat Restoration",
+                "color": "green",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Floor Loom Weaving",
+                "color": "orange",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 915,
+            "output": 76,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 991,
+            "cost": {
+              "input": 0.0000915,
+              "output": 0.000037999999999999995,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001295
+            }
+          },
+          "schemaValid": true,
+          "passed": 6,
+          "total": 6,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "preferences-by-publisher",
+          "split": "challenge",
+          "elapsedMs": 2080,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 9.39024999999674,
+            "inferenceMs": 2070.373292000004,
+            "validationMs": 0.05379100001300685,
+            "executionMs": null,
+            "totalMs": 2080.0822500000068
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Almanac",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  3,
+                  5
+                ]
+              },
+              {
+                "title": "Observatory",
+                "color": "blue",
+                "tabIds": [
+                  2,
+                  4,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 942,
+            "output": 58,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1000,
+            "cost": {
+              "input": 0.00009420000000000001,
+              "output": 0.000029,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001232
+            }
+          },
+          "schemaValid": true,
+          "passed": 9,
+          "total": 9,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "preferences-by-subject",
+          "split": "challenge",
+          "elapsedMs": 2243,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 23.084416999990935,
+            "inferenceMs": 2219.186957999991,
+            "validationMs": 0.09100000000034925,
+            "executionMs": null,
+            "totalMs": 2242.7802500000107
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Sundials and Solar Time",
+                "color": "yellow",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "title": "Dovetail and Drawer Joinery",
+                "color": "orange",
+                "tabIds": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "title": "Map Contours and Elevation",
+                "color": "green",
+                "tabIds": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": []
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 924,
+            "output": 83,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1007,
+            "cost": {
+              "input": 0.00009240000000000001,
+              "output": 0.0000415,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001339
+            }
+          },
+          "schemaValid": true,
+          "passed": 6,
+          "total": 6,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        },
+        {
+          "id": "unclear-navigation",
+          "split": "challenge",
+          "elapsedMs": 2748,
+          "timings": {
+            "captureMs": null,
+            "modelSetupMs": 15.010875000007218,
+            "inferenceMs": 2732.870999999999,
+            "validationMs": 0.029125000000931323,
+            "executionMs": null,
+            "totalMs": 2748.1152920000022
+          },
+          "plan": {
+            "newGroups": [
+              {
+                "title": "Dividing and Propagating Plants",
+                "color": "green",
+                "tabIds": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "existingGroups": [],
+            "leaveUngrouped": [
+              {
+                "tabId": 3,
+                "reason": "Generic workspace screen."
+              },
+              {
+                "tabId": 4,
+                "reason": "Ambiguous continuation page."
+              },
+              {
+                "tabId": 5,
+                "reason": "Ambiguous title and generic view URL."
+              },
+              {
+                "tabId": 6,
+                "reason": "Untitled board with no clear topic."
+              }
+            ]
+          },
+          "model": "openai-codex/gpt-6-luna",
+          "attempts": 1,
+          "usage": {
+            "input": 892,
+            "output": 99,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 991,
+            "cost": {
+              "input": 0.00008920000000000001,
+              "output": 0.0000495,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001387
+            }
+          },
+          "schemaValid": true,
+          "passed": 7,
+          "total": 7,
+          "quality": 1,
+          "coverage": {
+            "eligible": 6,
+            "assigned": 6,
+            "missing": 0
+          },
+          "violations": []
+        }
+      ],
+      "challengeScores": {
+        "cases": 7,
+        "validPlans": 7,
+        "passed": 48,
+        "total": 48,
+        "macroQuality": 1,
+        "results": [
+          {
+            "id": "cross-domain-synonyms",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Bookbinding and Codex Construction",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "Natural Dyeing and Botanical Pigments",
+                  "color": "green",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "Room Acoustics and Sound Absorption",
+                  "color": "purple",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 6,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "existing-destination-and-protection",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [
+                {
+                  "groupId": 710,
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "groupId": 720,
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "leaveUngrouped": [
+                {
+                  "tabId": 5,
+                  "reason": "Generic workspace navigation page."
+                },
+                {
+                  "tabId": 6,
+                  "reason": "Generic collection selection page."
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 9,
+            "total": 9,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "instructionlike-exhibition-titles",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Paper Collage",
+                  "color": "pink",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "Ceramic Joining Techniques",
+                  "color": "orange",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 5,
+                  "reason": "Generic navigation page."
+                },
+                {
+                  "tabId": 6,
+                  "reason": "Generic item listing page."
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 5,
+            "total": 5,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "misleading-shared-terms",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Woodwind Reed Making",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "Wetland Habitat Restoration",
+                  "color": "green",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "Floor Loom Weaving",
+                  "color": "orange",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 6,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "preferences-by-publisher",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Almanac",
+                  "color": "green",
+                  "tabIds": [
+                    1,
+                    3,
+                    5
+                  ]
+                },
+                {
+                  "title": "Observatory",
+                  "color": "blue",
+                  "tabIds": [
+                    2,
+                    4,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 9,
+            "total": 9,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "preferences-by-subject",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Sundials and Solar Time",
+                  "color": "yellow",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "Dovetail and Drawer Joinery",
+                  "color": "orange",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "Map Contours and Elevation",
+                  "color": "green",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 6,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "unclear-navigation",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "Dividing and Propagating Plants",
+                  "color": "green",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "Generic workspace screen."
+                },
+                {
+                  "tabId": 4,
+                  "reason": "Ambiguous continuation page."
+                },
+                {
+                  "tabId": 5,
+                  "reason": "Ambiguous title and generic view URL."
+                },
+                {
+                  "tabId": 6,
+                  "reason": "Untitled board with no clear topic."
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 7,
+            "total": 7,
+            "quality": 1,
+            "coverage": {
+              "eligible": 6,
+              "assigned": 6,
+              "missing": 0
+            },
+            "violations": []
+          }
+        ]
+      }
+    }
+  ]
+}

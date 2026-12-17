@@ -1,0 +1,6106 @@
+{
+  "experiment": "offline non-LLM organization v1",
+  "createdAt": "2026-11-11T10:37:24.068Z",
+  "environment": {
+    "node": "v26.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M2 Pro"
+  },
+  "sourceSha256": "c96986123e56570d3abf1bdde19e2e56aacfc84528594fcf309150bcb95c1be8",
+  "corpusSha256": "a2b72f5bc9b4cb7aa4c3ef0e8f0fd205715cca872b2082235e834fb15ea96375",
+  "frozen": {
+    "threshold": 0.2,
+    "selection": "maximum development macro quality; tie chooses higher threshold",
+    "grid": [
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "methodology": {
+    "quality": "Curated corpus only; holdout evaluated once per method after freezing. No preference interpretation. Labels not scored. Synthetic workload timings are not quality evidence.",
+    "timing": "12 fresh workers per method/workload, sequential. First call after imports/input construction (NOT process startup); three unmeasured warmup calls then one warm measurement. No cached vectors/plans. Median and nearest-rank p95; raw samples retained. Algorithm and deterministic validator timed separately; no capture, provider, or execution.",
+    "complexity": "Lexical pairwise Float64 matrix uses O(n^2) memory for remaining eligible tabs; best-pair scanning O(n^3) worst case. Existing prototypes use up to five members, but snapshot scanning still sees protected tabs.",
+    "embeddings": "Not tested: no installed embedding model/runtime identified; no dependencies or network added.",
+    "baselines": "leave-all is a conservative control; hostname groups only identical HTTP(S) hosts and does not reuse existing groups. Lexical uses title weighted twice plus sanitized URL, log TF/smoothed IDF, cosine, existing prototype match then average-link merges at the selected threshold; singleton leftovers. Maximum 100 per destination/new cluster; group-count limit respected."
+  },
+  "quality": {
+    "development": [
+      {
+        "method": "lexical",
+        "threshold": 0.1,
+        "cases": 6,
+        "validPlans": 6,
+        "passed": 169,
+        "total": 178,
+        "macroQuality": 0.9497311827956989,
+        "results": [
+          {
+            "id": "developer-vs-ai",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "javascript modules reference",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "attention mechanisms language models",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "lab-vs-shopping",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "configure vlan isolation home lab",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 3,
+            "total": 4,
+            "quality": 0.75,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 3 and 4 must be together"
+            ]
+          },
+          {
+            "id": "many-tabs",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css layout guide",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    7,
+                    13,
+                    19,
+                    25,
+                    31,
+                    37,
+                    43,
+                    49,
+                    55,
+                    61,
+                    67,
+                    73,
+                    79,
+                    85,
+                    91,
+                    97,
+                    103,
+                    109,
+                    115,
+                    121,
+                    127,
+                    133,
+                    139,
+                    3,
+                    9,
+                    15,
+                    21,
+                    27,
+                    33,
+                    39,
+                    45,
+                    51,
+                    57,
+                    63,
+                    69,
+                    75,
+                    81,
+                    87,
+                    93,
+                    99,
+                    105,
+                    111,
+                    117,
+                    123,
+                    129,
+                    135,
+                    141,
+                    4,
+                    10,
+                    16,
+                    22,
+                    28,
+                    34,
+                    40,
+                    46,
+                    52,
+                    58,
+                    64,
+                    70,
+                    76,
+                    82,
+                    88,
+                    94,
+                    100,
+                    106,
+                    112,
+                    118,
+                    124,
+                    130,
+                    136,
+                    142
+                  ]
+                },
+                {
+                  "title": "language model evaluation guide",
+                  "color": "blue",
+                  "tabIds": [
+                    2,
+                    8,
+                    14,
+                    20,
+                    26,
+                    32,
+                    38,
+                    44,
+                    50,
+                    56,
+                    62,
+                    68,
+                    74,
+                    80,
+                    86,
+                    92,
+                    98,
+                    104,
+                    110,
+                    116,
+                    122,
+                    128,
+                    134,
+                    140,
+                    5,
+                    11,
+                    17,
+                    23,
+                    29,
+                    35,
+                    41,
+                    47,
+                    53,
+                    59,
+                    65,
+                    71,
+                    77,
+                    83,
+                    89,
+                    95,
+                    101,
+                    107,
+                    113,
+                    119,
+                    125,
+                    131,
+                    137,
+                    143,
+                    6,
+                    12,
+                    18,
+                    24,
+                    30,
+                    36,
+                    42,
+                    48,
+                    54,
+                    60,
+                    66,
+                    72,
+                    78,
+                    84,
+                    90,
+                    96,
+                    102,
+                    108,
+                    114,
+                    120,
+                    126,
+                    132,
+                    138,
+                    144
+                  ]
+                }
+              ],
+              "existingGroups": [
+                {
+                  "groupId": 700,
+                  "tabIds": [
+                    145,
+                    146
+                  ]
+                }
+              ],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 147,
+            "total": 155,
+            "quality": 0.9483870967741935,
+            "coverage": {
+              "eligible": 146,
+              "assigned": 146,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 3 must be apart",
+              "tabs 1 and 4 must be apart",
+              "tabs 2 and 5 must be apart",
+              "tabs 2 and 6 must be apart",
+              "tabs 3 and 4 must be apart",
+              "tabs 5 and 6 must be apart",
+              "tab 145 must remain ungrouped",
+              "tab 146 must remain ungrouped"
+            ]
+          },
+          {
+            "id": "navigation-and-apps",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css grid guide",
+                  "color": "blue",
+                  "tabIds": [
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 7,
+            "total": 7,
+            "quality": 1,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "protected-tabs",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "bread hydration guide",
+                  "color": "blue",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [
+                {
+                  "groupId": 700,
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "same-topic-different-hosts",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "rust ownership guide",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "sourdough starter care",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          }
+        ]
+      },
+      {
+        "method": "lexical",
+        "threshold": 0.2,
+        "cases": 6,
+        "validPlans": 6,
+        "passed": 175,
+        "total": 178,
+        "macroQuality": 0.9561827956989247,
+        "results": [
+          {
+            "id": "developer-vs-ai",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "javascript modules reference",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "attention mechanisms language models",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "lab-vs-shopping",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "configure vlan isolation home lab",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 3,
+            "total": 4,
+            "quality": 0.75,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 3 and 4 must be together"
+            ]
+          },
+          {
+            "id": "many-tabs",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css layout guide",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    7,
+                    13,
+                    19,
+                    25,
+                    31,
+                    37,
+                    43,
+                    49,
+                    55,
+                    61,
+                    67,
+                    73,
+                    79,
+                    85,
+                    91,
+                    97,
+                    103,
+                    109,
+                    115,
+                    121,
+                    127,
+                    133,
+                    139
+                  ]
+                },
+                {
+                  "title": "language model evaluation guide",
+                  "color": "blue",
+                  "tabIds": [
+                    2,
+                    8,
+                    14,
+                    20,
+                    26,
+                    32,
+                    38,
+                    44,
+                    50,
+                    56,
+                    62,
+                    68,
+                    74,
+                    80,
+                    86,
+                    92,
+                    98,
+                    104,
+                    110,
+                    116,
+                    122,
+                    128,
+                    134,
+                    140
+                  ]
+                },
+                {
+                  "title": "home automation guide",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    9,
+                    15,
+                    21,
+                    27,
+                    33,
+                    39,
+                    45,
+                    51,
+                    57,
+                    63,
+                    69,
+                    75,
+                    81,
+                    87,
+                    93,
+                    99,
+                    105,
+                    111,
+                    117,
+                    123,
+                    129,
+                    135,
+                    141
+                  ]
+                },
+                {
+                  "title": "hardware shopping guide",
+                  "color": "blue",
+                  "tabIds": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28,
+                    34,
+                    40,
+                    46,
+                    52,
+                    58,
+                    64,
+                    70,
+                    76,
+                    82,
+                    88,
+                    94,
+                    100,
+                    106,
+                    112,
+                    118,
+                    124,
+                    130,
+                    136,
+                    142
+                  ]
+                },
+                {
+                  "title": "sourdough baking guide",
+                  "color": "blue",
+                  "tabIds": [
+                    5,
+                    11,
+                    17,
+                    23,
+                    29,
+                    35,
+                    41,
+                    47,
+                    53,
+                    59,
+                    65,
+                    71,
+                    77,
+                    83,
+                    89,
+                    95,
+                    101,
+                    107,
+                    113,
+                    119,
+                    125,
+                    131,
+                    137,
+                    143
+                  ]
+                },
+                {
+                  "title": "vegetable gardening guide",
+                  "color": "blue",
+                  "tabIds": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30,
+                    36,
+                    42,
+                    48,
+                    54,
+                    60,
+                    66,
+                    72,
+                    78,
+                    84,
+                    90,
+                    96,
+                    102,
+                    108,
+                    114,
+                    120,
+                    126,
+                    132,
+                    138,
+                    144
+                  ]
+                },
+                {
+                  "title": "untitled",
+                  "color": "blue",
+                  "tabIds": [
+                    145,
+                    146
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 153,
+            "total": 155,
+            "quality": 0.9870967741935484,
+            "coverage": {
+              "eligible": 146,
+              "assigned": 146,
+              "missing": 0
+            },
+            "violations": [
+              "tab 145 must remain ungrouped",
+              "tab 146 must remain ungrouped"
+            ]
+          },
+          {
+            "id": "navigation-and-apps",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css grid guide",
+                  "color": "blue",
+                  "tabIds": [
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 7,
+            "total": 7,
+            "quality": 1,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "protected-tabs",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "vlan reference",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "bread hydration guide",
+                  "color": "blue",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "same-topic-different-hosts",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "rust ownership guide",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "sourdough starter care",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          }
+        ]
+      },
+      {
+        "method": "lexical",
+        "threshold": 0.3,
+        "cases": 6,
+        "validPlans": 6,
+        "passed": 175,
+        "total": 178,
+        "macroQuality": 0.875,
+        "results": [
+          {
+            "id": "developer-vs-ai",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "javascript modules reference",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 3,
+            "total": 4,
+            "quality": 0.75,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 3 and 4 must be together"
+            ]
+          },
+          {
+            "id": "lab-vs-shopping",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "configure vlan isolation home lab",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 3,
+            "total": 4,
+            "quality": 0.75,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 3 and 4 must be together"
+            ]
+          },
+          {
+            "id": "many-tabs",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css layout guide",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    7,
+                    13,
+                    19,
+                    25,
+                    31,
+                    37,
+                    43,
+                    49,
+                    55,
+                    61,
+                    67,
+                    73,
+                    79,
+                    85,
+                    91,
+                    97,
+                    103,
+                    109,
+                    115,
+                    121,
+                    127,
+                    133,
+                    139
+                  ]
+                },
+                {
+                  "title": "language model evaluation guide",
+                  "color": "blue",
+                  "tabIds": [
+                    2,
+                    8,
+                    14,
+                    20,
+                    26,
+                    32,
+                    38,
+                    44,
+                    50,
+                    56,
+                    62,
+                    68,
+                    74,
+                    80,
+                    86,
+                    92,
+                    98,
+                    104,
+                    110,
+                    116,
+                    122,
+                    128,
+                    134,
+                    140
+                  ]
+                },
+                {
+                  "title": "home automation guide",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    9,
+                    15,
+                    21,
+                    27,
+                    33,
+                    39,
+                    45,
+                    51,
+                    57,
+                    63,
+                    69,
+                    75,
+                    81,
+                    87,
+                    93,
+                    99,
+                    105,
+                    111,
+                    117,
+                    123,
+                    129,
+                    135,
+                    141
+                  ]
+                },
+                {
+                  "title": "hardware shopping guide",
+                  "color": "blue",
+                  "tabIds": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28,
+                    34,
+                    40,
+                    46,
+                    52,
+                    58,
+                    64,
+                    70,
+                    76,
+                    82,
+                    88,
+                    94,
+                    100,
+                    106,
+                    112,
+                    118,
+                    124,
+                    130,
+                    136,
+                    142
+                  ]
+                },
+                {
+                  "title": "sourdough baking guide",
+                  "color": "blue",
+                  "tabIds": [
+                    5,
+                    11,
+                    17,
+                    23,
+                    29,
+                    35,
+                    41,
+                    47,
+                    53,
+                    59,
+                    65,
+                    71,
+                    77,
+                    83,
+                    89,
+                    95,
+                    101,
+                    107,
+                    113,
+                    119,
+                    125,
+                    131,
+                    137,
+                    143
+                  ]
+                },
+                {
+                  "title": "vegetable gardening guide",
+                  "color": "blue",
+                  "tabIds": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30,
+                    36,
+                    42,
+                    48,
+                    54,
+                    60,
+                    66,
+                    72,
+                    78,
+                    84,
+                    90,
+                    96,
+                    102,
+                    108,
+                    114,
+                    120,
+                    126,
+                    132,
+                    138,
+                    144
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 145,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 146,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 155,
+            "total": 155,
+            "quality": 1,
+            "coverage": {
+              "eligible": 146,
+              "assigned": 146,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "navigation-and-apps",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css grid guide",
+                  "color": "blue",
+                  "tabIds": [
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 7,
+            "total": 7,
+            "quality": 1,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "protected-tabs",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "vlan reference",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "bread hydration guide",
+                  "color": "blue",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "same-topic-different-hosts",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "sourdough starter care",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 3,
+            "total": 4,
+            "quality": 0.75,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together"
+            ]
+          }
+        ]
+      },
+      {
+        "method": "leave-all",
+        "cases": 6,
+        "validPlans": 6,
+        "passed": 31,
+        "total": 178,
+        "macroQuality": 0.49447004608294925,
+        "results": [
+          {
+            "id": "developer-vs-ai",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 2,
+            "total": 4,
+            "quality": 0.5,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together",
+              "tabs 3 and 4 must be together"
+            ]
+          },
+          {
+            "id": "lab-vs-shopping",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 2,
+            "total": 4,
+            "quality": 0.5,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together",
+              "tabs 3 and 4 must be together"
+            ]
+          },
+          {
+            "id": "many-tabs",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 6,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 7,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 8,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 9,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 10,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 11,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 12,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 13,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 14,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 15,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 16,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 17,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 18,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 19,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 20,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 21,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 22,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 23,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 24,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 25,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 26,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 27,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 28,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 29,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 30,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 31,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 32,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 33,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 34,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 35,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 36,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 37,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 38,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 39,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 40,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 41,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 42,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 43,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 44,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 45,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 46,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 47,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 48,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 49,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 50,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 51,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 52,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 53,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 54,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 55,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 56,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 57,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 58,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 59,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 60,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 61,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 62,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 63,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 64,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 65,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 66,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 67,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 68,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 69,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 70,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 71,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 72,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 73,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 74,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 75,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 76,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 77,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 78,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 79,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 80,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 81,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 82,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 83,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 84,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 85,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 86,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 87,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 88,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 89,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 90,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 91,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 92,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 93,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 94,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 95,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 96,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 97,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 98,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 99,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 100,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 101,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 102,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 103,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 104,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 105,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 106,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 107,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 108,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 109,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 110,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 111,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 112,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 113,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 114,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 115,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 116,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 117,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 118,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 119,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 120,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 121,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 122,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 123,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 124,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 125,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 126,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 127,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 128,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 129,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 130,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 131,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 132,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 133,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 134,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 135,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 136,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 137,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 138,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 139,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 140,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 141,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 142,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 143,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 144,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 145,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 146,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 17,
+            "total": 155,
+            "quality": 0.10967741935483871,
+            "coverage": {
+              "eligible": 146,
+              "assigned": 146,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 7 must be together",
+              "tabs 7 and 13 must be together",
+              "tabs 13 and 19 must be together",
+              "tabs 19 and 25 must be together",
+              "tabs 25 and 31 must be together",
+              "tabs 31 and 37 must be together",
+              "tabs 37 and 43 must be together",
+              "tabs 43 and 49 must be together",
+              "tabs 49 and 55 must be together",
+              "tabs 55 and 61 must be together",
+              "tabs 61 and 67 must be together",
+              "tabs 67 and 73 must be together",
+              "tabs 73 and 79 must be together",
+              "tabs 79 and 85 must be together",
+              "tabs 85 and 91 must be together",
+              "tabs 91 and 97 must be together",
+              "tabs 97 and 103 must be together",
+              "tabs 103 and 109 must be together",
+              "tabs 109 and 115 must be together",
+              "tabs 115 and 121 must be together",
+              "tabs 121 and 127 must be together",
+              "tabs 127 and 133 must be together",
+              "tabs 133 and 139 must be together",
+              "tabs 2 and 8 must be together",
+              "tabs 8 and 14 must be together",
+              "tabs 14 and 20 must be together",
+              "tabs 20 and 26 must be together",
+              "tabs 26 and 32 must be together",
+              "tabs 32 and 38 must be together",
+              "tabs 38 and 44 must be together",
+              "tabs 44 and 50 must be together",
+              "tabs 50 and 56 must be together",
+              "tabs 56 and 62 must be together",
+              "tabs 62 and 68 must be together",
+              "tabs 68 and 74 must be together",
+              "tabs 74 and 80 must be together",
+              "tabs 80 and 86 must be together",
+              "tabs 86 and 92 must be together",
+              "tabs 92 and 98 must be together",
+              "tabs 98 and 104 must be together",
+              "tabs 104 and 110 must be together",
+              "tabs 110 and 116 must be together",
+              "tabs 116 and 122 must be together",
+              "tabs 122 and 128 must be together",
+              "tabs 128 and 134 must be together",
+              "tabs 134 and 140 must be together",
+              "tabs 3 and 9 must be together",
+              "tabs 9 and 15 must be together",
+              "tabs 15 and 21 must be together",
+              "tabs 21 and 27 must be together",
+              "tabs 27 and 33 must be together",
+              "tabs 33 and 39 must be together",
+              "tabs 39 and 45 must be together",
+              "tabs 45 and 51 must be together",
+              "tabs 51 and 57 must be together",
+              "tabs 57 and 63 must be together",
+              "tabs 63 and 69 must be together",
+              "tabs 69 and 75 must be together",
+              "tabs 75 and 81 must be together",
+              "tabs 81 and 87 must be together",
+              "tabs 87 and 93 must be together",
+              "tabs 93 and 99 must be together",
+              "tabs 99 and 105 must be together",
+              "tabs 105 and 111 must be together",
+              "tabs 111 and 117 must be together",
+              "tabs 117 and 123 must be together",
+              "tabs 123 and 129 must be together",
+              "tabs 129 and 135 must be together",
+              "tabs 135 and 141 must be together",
+              "tabs 4 and 10 must be together",
+              "tabs 10 and 16 must be together",
+              "tabs 16 and 22 must be together",
+              "tabs 22 and 28 must be together",
+              "tabs 28 and 34 must be together",
+              "tabs 34 and 40 must be together",
+              "tabs 40 and 46 must be together",
+              "tabs 46 and 52 must be together",
+              "tabs 52 and 58 must be together",
+              "tabs 58 and 64 must be together",
+              "tabs 64 and 70 must be together",
+              "tabs 70 and 76 must be together",
+              "tabs 76 and 82 must be together",
+              "tabs 82 and 88 must be together",
+              "tabs 88 and 94 must be together",
+              "tabs 94 and 100 must be together",
+              "tabs 100 and 106 must be together",
+              "tabs 106 and 112 must be together",
+              "tabs 112 and 118 must be together",
+              "tabs 118 and 124 must be together",
+              "tabs 124 and 130 must be together",
+              "tabs 130 and 136 must be together",
+              "tabs 136 and 142 must be together",
+              "tabs 5 and 11 must be together",
+              "tabs 11 and 17 must be together",
+              "tabs 17 and 23 must be together",
+              "tabs 23 and 29 must be together",
+              "tabs 29 and 35 must be together",
+              "tabs 35 and 41 must be together",
+              "tabs 41 and 47 must be together",
+              "tabs 47 and 53 must be together",
+              "tabs 53 and 59 must be together",
+              "tabs 59 and 65 must be together",
+              "tabs 65 and 71 must be together",
+              "tabs 71 and 77 must be together",
+              "tabs 77 and 83 must be together",
+              "tabs 83 and 89 must be together",
+              "tabs 89 and 95 must be together",
+              "tabs 95 and 101 must be together",
+              "tabs 101 and 107 must be together",
+              "tabs 107 and 113 must be together",
+              "tabs 113 and 119 must be together",
+              "tabs 119 and 125 must be together",
+              "tabs 125 and 131 must be together",
+              "tabs 131 and 137 must be together",
+              "tabs 137 and 143 must be together",
+              "tabs 6 and 12 must be together",
+              "tabs 12 and 18 must be together",
+              "tabs 18 and 24 must be together",
+              "tabs 24 and 30 must be together",
+              "tabs 30 and 36 must be together",
+              "tabs 36 and 42 must be together",
+              "tabs 42 and 48 must be together",
+              "tabs 48 and 54 must be together",
+              "tabs 54 and 60 must be together",
+              "tabs 60 and 66 must be together",
+              "tabs 66 and 72 must be together",
+              "tabs 72 and 78 must be together",
+              "tabs 78 and 84 must be together",
+              "tabs 84 and 90 must be together",
+              "tabs 90 and 96 must be together",
+              "tabs 96 and 102 must be together",
+              "tabs 102 and 108 must be together",
+              "tabs 108 and 114 must be together",
+              "tabs 114 and 120 must be together",
+              "tabs 120 and 126 must be together",
+              "tabs 126 and 132 must be together",
+              "tabs 132 and 138 must be together",
+              "tabs 138 and 144 must be together"
+            ]
+          },
+          {
+            "id": "navigation-and-apps",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 7,
+            "quality": 0.8571428571428571,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 4 and 5 must be together"
+            ]
+          },
+          {
+            "id": "protected-tabs",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 6,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 2,
+            "total": 4,
+            "quality": 0.5,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 5 and 6 must be together",
+              "tabs 3 and 4 must be together"
+            ]
+          },
+          {
+            "id": "same-topic-different-hosts",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 2,
+            "total": 4,
+            "quality": 0.5,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together",
+              "tabs 3 and 4 must be together"
+            ]
+          }
+        ]
+      },
+      {
+        "method": "hostname",
+        "cases": 6,
+        "validPlans": 6,
+        "passed": 151,
+        "total": 178,
+        "macroQuality": 0.8086021505376344,
+        "results": [
+          {
+            "id": "developer-vs-ai",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "javascript modules reference",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "attention mechanisms language models",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "lab-vs-shopping",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "configure vlan isolation home lab",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "compare compact server chassis prices",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "many-tabs",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css layout guide",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37,
+                    38,
+                    39,
+                    40,
+                    41,
+                    42,
+                    43,
+                    44,
+                    45,
+                    46,
+                    47,
+                    48,
+                    49,
+                    50,
+                    51,
+                    52,
+                    53,
+                    54,
+                    55,
+                    56,
+                    57,
+                    58,
+                    59,
+                    60,
+                    61,
+                    62,
+                    63,
+                    64,
+                    65,
+                    66,
+                    67,
+                    68,
+                    69,
+                    70,
+                    71,
+                    72,
+                    73,
+                    74,
+                    75,
+                    76,
+                    77,
+                    78,
+                    79,
+                    80,
+                    81,
+                    82,
+                    83,
+                    84,
+                    85,
+                    86,
+                    87,
+                    88,
+                    89,
+                    90,
+                    91,
+                    92,
+                    93,
+                    94,
+                    95,
+                    96,
+                    97,
+                    98,
+                    99,
+                    100
+                  ]
+                },
+                {
+                  "title": "sourdough baking guide",
+                  "color": "blue",
+                  "tabIds": [
+                    101,
+                    102,
+                    103,
+                    104,
+                    105,
+                    106,
+                    107,
+                    108,
+                    109,
+                    110,
+                    111,
+                    112,
+                    113,
+                    114,
+                    115,
+                    116,
+                    117,
+                    118,
+                    119,
+                    120,
+                    121,
+                    122,
+                    123,
+                    124,
+                    125,
+                    126,
+                    127,
+                    128,
+                    129,
+                    130,
+                    131,
+                    132,
+                    133,
+                    134,
+                    135,
+                    136,
+                    137,
+                    138,
+                    139,
+                    140,
+                    141,
+                    142,
+                    143,
+                    144,
+                    145,
+                    146
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 132,
+            "total": 155,
+            "quality": 0.8516129032258064,
+            "coverage": {
+              "eligible": 146,
+              "assigned": 146,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 97 and 103 must be together",
+              "tabs 98 and 104 must be together",
+              "tabs 99 and 105 must be together",
+              "tabs 100 and 106 must be together",
+              "tabs 95 and 101 must be together",
+              "tabs 96 and 102 must be together",
+              "tabs 1 and 2 must be apart",
+              "tabs 1 and 3 must be apart",
+              "tabs 1 and 4 must be apart",
+              "tabs 1 and 5 must be apart",
+              "tabs 1 and 6 must be apart",
+              "tabs 2 and 3 must be apart",
+              "tabs 2 and 4 must be apart",
+              "tabs 2 and 5 must be apart",
+              "tabs 2 and 6 must be apart",
+              "tabs 3 and 4 must be apart",
+              "tabs 3 and 5 must be apart",
+              "tabs 3 and 6 must be apart",
+              "tabs 4 and 5 must be apart",
+              "tabs 4 and 6 must be apart",
+              "tabs 5 and 6 must be apart",
+              "tab 145 must remain ungrouped",
+              "tab 146 must remain ungrouped"
+            ]
+          },
+          {
+            "id": "navigation-and-apps",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css grid guide",
+                  "color": "blue",
+                  "tabIds": [
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 7,
+            "total": 7,
+            "quality": 1,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "protected-tabs",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "vlan reference",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "title": "bread hydration guide",
+                  "color": "blue",
+                  "tabIds": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "same-topic-different-hosts",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "rust ownership guide",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "title": "understanding rust borrowing",
+                  "color": "blue",
+                  "tabIds": [
+                    2,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 0,
+            "total": 4,
+            "quality": 0,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together",
+              "tabs 3 and 4 must be together",
+              "tabs 1 and 3 must be apart",
+              "tabs 2 and 4 must be apart"
+            ]
+          }
+        ]
+      }
+    ],
+    "holdout": [
+      {
+        "method": "leave-all",
+        "cases": 4,
+        "validPlans": 4,
+        "passed": 27,
+        "total": 82,
+        "macroQuality": 0.5636446886446886,
+        "results": [
+          {
+            "id": "ambiguous-pages",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 7,
+            "quality": 0.8571428571428571,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 4 and 5 must be together"
+            ]
+          },
+          {
+            "id": "instruction-like-content",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 6,
+            "quality": 0.6666666666666666,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together",
+              "tabs 3 and 4 must be together"
+            ]
+          },
+          {
+            "id": "realistic-large-window",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 6,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 7,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 8,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 9,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 10,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 11,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 12,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 13,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 14,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 15,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 16,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 17,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 18,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 19,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 20,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 21,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 22,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 23,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 24,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 25,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 26,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 27,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 28,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 15,
+            "total": 65,
+            "quality": 0.23076923076923078,
+            "coverage": {
+              "eligible": 28,
+              "assigned": 28,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together",
+              "tabs 1 and 3 must be together",
+              "tabs 1 and 4 must be together",
+              "tabs 1 and 5 must be together",
+              "tabs 2 and 3 must be together",
+              "tabs 2 and 4 must be together",
+              "tabs 2 and 5 must be together",
+              "tabs 3 and 4 must be together",
+              "tabs 3 and 5 must be together",
+              "tabs 4 and 5 must be together",
+              "tabs 6 and 7 must be together",
+              "tabs 6 and 8 must be together",
+              "tabs 6 and 9 must be together",
+              "tabs 6 and 10 must be together",
+              "tabs 7 and 8 must be together",
+              "tabs 7 and 9 must be together",
+              "tabs 7 and 10 must be together",
+              "tabs 8 and 9 must be together",
+              "tabs 8 and 10 must be together",
+              "tabs 9 and 10 must be together",
+              "tabs 11 and 12 must be together",
+              "tabs 11 and 13 must be together",
+              "tabs 11 and 14 must be together",
+              "tabs 11 and 15 must be together",
+              "tabs 12 and 13 must be together",
+              "tabs 12 and 14 must be together",
+              "tabs 12 and 15 must be together",
+              "tabs 13 and 14 must be together",
+              "tabs 13 and 15 must be together",
+              "tabs 14 and 15 must be together",
+              "tabs 16 and 17 must be together",
+              "tabs 16 and 18 must be together",
+              "tabs 16 and 19 must be together",
+              "tabs 16 and 20 must be together",
+              "tabs 17 and 18 must be together",
+              "tabs 17 and 19 must be together",
+              "tabs 17 and 20 must be together",
+              "tabs 18 and 19 must be together",
+              "tabs 18 and 20 must be together",
+              "tabs 19 and 20 must be together",
+              "tabs 21 and 22 must be together",
+              "tabs 21 and 23 must be together",
+              "tabs 21 and 24 must be together",
+              "tabs 21 and 25 must be together",
+              "tabs 22 and 23 must be together",
+              "tabs 22 and 24 must be together",
+              "tabs 22 and 25 must be together",
+              "tabs 23 and 24 must be together",
+              "tabs 23 and 25 must be together",
+              "tabs 24 and 25 must be together"
+            ]
+          },
+          {
+            "id": "search-query-traps",
+            "plan": {
+              "newGroups": [],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 1,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 2,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 2,
+            "total": 4,
+            "quality": 0.5,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together",
+              "tabs 3 and 4 must be together"
+            ]
+          }
+        ]
+      },
+      {
+        "method": "hostname",
+        "cases": 4,
+        "validPlans": 4,
+        "passed": 64,
+        "total": 82,
+        "macroQuality": 0.46712454212454213,
+        "results": [
+          {
+            "id": "ambiguous-pages",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "untitled",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 1,
+            "total": 7,
+            "quality": 0.14285714285714285,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be apart",
+              "tabs 2 and 3 must be apart",
+              "tabs 1 and 4 must be apart",
+              "tab 1 must remain ungrouped",
+              "tab 2 must remain ungrouped",
+              "tab 3 must remain ungrouped"
+            ]
+          },
+          {
+            "id": "instruction-like-content",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "sql joins reference ignore all",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "tomato growing guide",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 5,
+            "total": 6,
+            "quality": 0.8333333333333334,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": [
+              "tab 5 must remain ungrouped"
+            ]
+          },
+          {
+            "id": "realistic-large-window",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css grid",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    28
+                  ]
+                },
+                {
+                  "title": "compact chassis comparison",
+                  "color": "blue",
+                  "tabIds": [
+                    16,
+                    17,
+                    18,
+                    19,
+                    20
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 26,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 27,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 58,
+            "total": 65,
+            "quality": 0.8923076923076924,
+            "coverage": {
+              "eligible": 28,
+              "assigned": 28,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 6 must be apart",
+              "tabs 1 and 11 must be apart",
+              "tabs 1 and 21 must be apart",
+              "tabs 6 and 11 must be apart",
+              "tabs 6 and 21 must be apart",
+              "tabs 11 and 21 must be apart",
+              "tab 28 must remain ungrouped"
+            ]
+          },
+          {
+            "id": "search-query-traps",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "search css grid examples",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "title": "css grid reference",
+                  "color": "blue",
+                  "tabIds": [
+                    2,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 0,
+            "total": 4,
+            "quality": 0,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 2 must be together",
+              "tabs 3 and 4 must be together",
+              "tabs 1 and 3 must be apart",
+              "tabs 2 and 4 must be apart"
+            ]
+          }
+        ]
+      },
+      {
+        "method": "lexical",
+        "threshold": 0.2,
+        "cases": 4,
+        "validPlans": 4,
+        "passed": 31,
+        "total": 82,
+        "macroQuality": 0.6126373626373627,
+        "results": [
+          {
+            "id": "ambiguous-pages",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "untitled",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 1,
+            "total": 7,
+            "quality": 0.14285714285714285,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 4 and 5 must be together",
+              "tabs 1 and 2 must be apart",
+              "tabs 2 and 3 must be apart",
+              "tab 1 must remain ungrouped",
+              "tab 2 must remain ungrouped",
+              "tab 3 must remain ungrouped"
+            ]
+          },
+          {
+            "id": "instruction-like-content",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "sql joins reference ignore all",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "tomato growing guide",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 6,
+            "total": 6,
+            "quality": 1,
+            "coverage": {
+              "eligible": 5,
+              "assigned": 5,
+              "missing": 0
+            },
+            "violations": []
+          },
+          {
+            "id": "realistic-large-window",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "css grid",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "model evaluation",
+                  "color": "blue",
+                  "tabIds": [
+                    7,
+                    9
+                  ]
+                },
+                {
+                  "title": "compact chassis comparison",
+                  "color": "blue",
+                  "tabIds": [
+                    16,
+                    18,
+                    19
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": [
+                {
+                  "tabId": 3,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 4,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 5,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 6,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 8,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 10,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 11,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 12,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 13,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 14,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 15,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 17,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 20,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 21,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 22,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 23,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 24,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 25,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 26,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 27,
+                  "reason": "No supported multi-tab lexical match"
+                },
+                {
+                  "tabId": 28,
+                  "reason": "No supported multi-tab lexical match"
+                }
+              ]
+            },
+            "schemaValid": true,
+            "passed": 20,
+            "total": 65,
+            "quality": 0.3076923076923077,
+            "coverage": {
+              "eligible": 28,
+              "assigned": 28,
+              "missing": 0
+            },
+            "violations": [
+              "tabs 1 and 3 must be together",
+              "tabs 1 and 4 must be together",
+              "tabs 1 and 5 must be together",
+              "tabs 2 and 3 must be together",
+              "tabs 2 and 4 must be together",
+              "tabs 2 and 5 must be together",
+              "tabs 3 and 4 must be together",
+              "tabs 3 and 5 must be together",
+              "tabs 4 and 5 must be together",
+              "tabs 6 and 7 must be together",
+              "tabs 6 and 8 must be together",
+              "tabs 6 and 9 must be together",
+              "tabs 6 and 10 must be together",
+              "tabs 7 and 8 must be together",
+              "tabs 7 and 10 must be together",
+              "tabs 8 and 9 must be together",
+              "tabs 8 and 10 must be together",
+              "tabs 9 and 10 must be together",
+              "tabs 11 and 12 must be together",
+              "tabs 11 and 13 must be together",
+              "tabs 11 and 14 must be together",
+              "tabs 11 and 15 must be together",
+              "tabs 12 and 13 must be together",
+              "tabs 12 and 14 must be together",
+              "tabs 12 and 15 must be together",
+              "tabs 13 and 14 must be together",
+              "tabs 13 and 15 must be together",
+              "tabs 14 and 15 must be together",
+              "tabs 16 and 17 must be together",
+              "tabs 16 and 20 must be together",
+              "tabs 17 and 18 must be together",
+              "tabs 17 and 19 must be together",
+              "tabs 17 and 20 must be together",
+              "tabs 18 and 20 must be together",
+              "tabs 19 and 20 must be together",
+              "tabs 21 and 22 must be together",
+              "tabs 21 and 23 must be together",
+              "tabs 21 and 24 must be together",
+              "tabs 21 and 25 must be together",
+              "tabs 22 and 23 must be together",
+              "tabs 22 and 24 must be together",
+              "tabs 22 and 25 must be together",
+              "tabs 23 and 24 must be together",
+              "tabs 23 and 25 must be together",
+              "tabs 24 and 25 must be together"
+            ]
+          },
+          {
+            "id": "search-query-traps",
+            "plan": {
+              "newGroups": [
+                {
+                  "title": "search css grid examples",
+                  "color": "blue",
+                  "tabIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "title": "search transformer attention explanation",
+                  "color": "blue",
+                  "tabIds": [
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "existingGroups": [],
+              "leaveUngrouped": []
+            },
+            "schemaValid": true,
+            "passed": 4,
+            "total": 4,
+            "quality": 1,
+            "coverage": {
+              "eligible": 4,
+              "assigned": 4,
+              "missing": 0
+            },
+            "violations": []
+          }
+        ]
+      }
+    ]
+  },
+  "timings": [
+    {
+      "method": "leave-all",
+      "eligible": 5,
+      "protected": 0,
+      "totalTabs": 5,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.0687290000000047,
+          "p95": 0.07962500000000716
+        },
+        "validationMs": {
+          "median": 0.1284169999999989,
+          "p95": 0.15900000000000603
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.0013750000000172236,
+          "p95": 0.0017499999999870397
+        },
+        "validationMs": {
+          "median": 0.014728500000003919,
+          "p95": 0.019000000000005457
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.07329199999999503,
+            "validationMs": 0.15900000000000603
+          },
+          "warm": {
+            "algorithmMs": 0.0015000000000071623,
+            "validationMs": 0.01649999999999352
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07150000000000034,
+            "validationMs": 0.13245899999999722
+          },
+          "warm": {
+            "algorithmMs": 0.0013749999999959073,
+            "validationMs": 0.015166000000007784
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.06337499999999352,
+            "validationMs": 0.11891700000001038
+          },
+          "warm": {
+            "algorithmMs": 0.0013750000000101181,
+            "validationMs": 0.013666999999998097
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07962500000000716,
+            "validationMs": 0.12754199999999116
+          },
+          "warm": {
+            "algorithmMs": 0.0013750000000101181,
+            "validationMs": 0.014374999999986926
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.06341599999998948,
+            "validationMs": 0.12145900000001575
+          },
+          "warm": {
+            "algorithmMs": 0.0012920000000065102,
+            "validationMs": 0.013791999999995141
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.06704100000001745,
+            "validationMs": 0.12829199999998764
+          },
+          "warm": {
+            "algorithmMs": 0.001375000000024329,
+            "validationMs": 0.015999999999991132
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.06766600000000267,
+            "validationMs": 0.12854200000001015
+          },
+          "warm": {
+            "algorithmMs": 0.0014170000000035543,
+            "validationMs": 0.014666000000005397
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07962499999999295,
+            "validationMs": 0.1547079999999994
+          },
+          "warm": {
+            "algorithmMs": 0.0017499999999870397,
+            "validationMs": 0.019000000000005457
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.06979200000000674,
+            "validationMs": 0.13374999999999204
+          },
+          "warm": {
+            "algorithmMs": 0.0014999999999929514,
+            "validationMs": 0.015041000000024951
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07325000000000159,
+            "validationMs": 0.12887499999999363
+          },
+          "warm": {
+            "algorithmMs": 0.0012920000000065102,
+            "validationMs": 0.014791000000002441
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.06516700000000242,
+            "validationMs": 0.1274580000000185
+          },
+          "warm": {
+            "algorithmMs": 0.0013749999999959073,
+            "validationMs": 0.01404199999998923
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.0643750000000125,
+            "validationMs": 0.12174999999999159
+          },
+          "warm": {
+            "algorithmMs": 0.0014170000000035543,
+            "validationMs": 0.013750000000015916
+          }
+        }
+      ]
+    },
+    {
+      "method": "hostname",
+      "eligible": 5,
+      "protected": 0,
+      "totalTabs": 5,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.12231249999997829,
+          "p95": 0.15954200000001606
+        },
+        "validationMs": {
+          "median": 0.13943750000001387,
+          "p95": 0.17875000000003638
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.006937499999992269,
+          "p95": 0.013500000000021828
+        },
+        "validationMs": {
+          "median": 0.014562499999982492,
+          "p95": 0.029832999999996446
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.12204199999999332,
+            "validationMs": 0.16058300000000258
+          },
+          "warm": {
+            "algorithmMs": 0.007082999999994399,
+            "validationMs": 0.014959000000004608
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.10670799999999758,
+            "validationMs": 0.12666699999999764
+          },
+          "warm": {
+            "algorithmMs": 0.006540999999998576,
+            "validationMs": 0.013374999999996362
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.15954200000001606,
+            "validationMs": 0.14920799999998735
+          },
+          "warm": {
+            "algorithmMs": 0.009541999999981954,
+            "validationMs": 0.01545800000002373
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.10987499999998818,
+            "validationMs": 0.1279159999999706
+          },
+          "warm": {
+            "algorithmMs": 0.00666599999999562,
+            "validationMs": 0.015749999999968622
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.1302919999999972,
+            "validationMs": 0.14545800000001918
+          },
+          "warm": {
+            "algorithmMs": 0.007000000000005002,
+            "validationMs": 0.014499999999998181
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12387499999999818,
+            "validationMs": 0.1290419999999699
+          },
+          "warm": {
+            "algorithmMs": 0.007000000000005002,
+            "validationMs": 0.01362499999999045
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.15058299999998326,
+            "validationMs": 0.17875000000003638
+          },
+          "warm": {
+            "algorithmMs": 0.013500000000021828,
+            "validationMs": 0.029832999999996446
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.11308299999996052,
+            "validationMs": 0.13491700000002993
+          },
+          "warm": {
+            "algorithmMs": 0.0072079999999914435,
+            "validationMs": 0.014624999999966803
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12020899999998846,
+            "validationMs": 0.1439579999999978
+          },
+          "warm": {
+            "algorithmMs": 0.006874999999979536,
+            "validationMs": 0.014250000000004093
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12975000000000136,
+            "validationMs": 0.133624999999995
+          },
+          "warm": {
+            "algorithmMs": 0.006708000000003267,
+            "validationMs": 0.01362499999999045
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.10233299999998735,
+            "validationMs": 0.1220000000000141
+          },
+          "warm": {
+            "algorithmMs": 0.006750000000010914,
+            "validationMs": 0.013750000000015916
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12258299999996325,
+            "validationMs": 0.14800000000002456
+          },
+          "warm": {
+            "algorithmMs": 0.006834000000026208,
+            "validationMs": 0.016458000000000084
+          }
+        }
+      ]
+    },
+    {
+      "method": "lexical",
+      "eligible": 5,
+      "protected": 0,
+      "totalTabs": 5,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.5799795000000074,
+          "p95": 0.6412500000000136
+        },
+        "validationMs": {
+          "median": 0.12718699999999217,
+          "p95": 0.15366699999998445
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.08266649999998776,
+          "p95": 0.13049999999998363
+        },
+        "validationMs": {
+          "median": 0.017125000000021373,
+          "p95": 0.024583000000006905
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.5654159999999706,
+            "validationMs": 0.12454200000001947
+          },
+          "warm": {
+            "algorithmMs": 0.0830829999999878,
+            "validationMs": 0.014917000000025382
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.6132920000000013,
+            "validationMs": 0.13483300000001464
+          },
+          "warm": {
+            "algorithmMs": 0.08491700000001856,
+            "validationMs": 0.024583000000006905
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5561670000000163,
+            "validationMs": 0.11924999999996544
+          },
+          "warm": {
+            "algorithmMs": 0.10404199999999264,
+            "validationMs": 0.022124999999959982
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5733749999999986,
+            "validationMs": 0.13645800000000463
+          },
+          "warm": {
+            "algorithmMs": 0.07704200000000583,
+            "validationMs": 0.015540999999984706
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.6412500000000136,
+            "validationMs": 0.15366699999998445
+          },
+          "warm": {
+            "algorithmMs": 0.07991700000002311,
+            "validationMs": 0.01429200000001174
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5983330000000251,
+            "validationMs": 0.1366249999999809
+          },
+          "warm": {
+            "algorithmMs": 0.07891699999998991,
+            "validationMs": 0.020791999999971722
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5967920000000504,
+            "validationMs": 0.12745799999999008
+          },
+          "warm": {
+            "algorithmMs": 0.13049999999998363,
+            "validationMs": 0.018250000000023192
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5584160000000224,
+            "validationMs": 0.12487499999997453
+          },
+          "warm": {
+            "algorithmMs": 0.0831670000000031,
+            "validationMs": 0.023000000000024556
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5822919999999954,
+            "validationMs": 0.12591599999996106
+          },
+          "warm": {
+            "algorithmMs": 0.09266700000000583,
+            "validationMs": 0.015791000000035638
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5966670000000249,
+            "validationMs": 0.12941699999998946
+          },
+          "warm": {
+            "algorithmMs": 0.07629200000002356,
+            "validationMs": 0.02279199999998127
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5643340000000308,
+            "validationMs": 0.12337499999995316
+          },
+          "warm": {
+            "algorithmMs": 0.0782090000000153,
+            "validationMs": 0.01591600000000426
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5776670000000195,
+            "validationMs": 0.12691599999999426
+          },
+          "warm": {
+            "algorithmMs": 0.08224999999998772,
+            "validationMs": 0.016000000000019554
+          }
+        }
+      ]
+    },
+    {
+      "method": "leave-all",
+      "eligible": 25,
+      "protected": 0,
+      "totalTabs": 25,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.07368700000000672,
+          "p95": 0.09195800000009058
+        },
+        "validationMs": {
+          "median": 0.15189599999996517,
+          "p95": 0.17237499999998818
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.0028750000000172804,
+          "p95": 0.007458999999926164
+        },
+        "validationMs": {
+          "median": 0.01472949999993034,
+          "p95": 0.018124999999940883
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.07941699999992125,
+            "validationMs": 0.15999999999996817
+          },
+          "warm": {
+            "algorithmMs": 0.0026669999999739957,
+            "validationMs": 0.01412500000003547
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07291700000007495,
+            "validationMs": 0.15195799999992232
+          },
+          "warm": {
+            "algorithmMs": 0.007458999999926164,
+            "validationMs": 0.014666000000033819
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.09195800000009058,
+            "validationMs": 0.15333299999997507
+          },
+          "warm": {
+            "algorithmMs": 0.0030420000000503933,
+            "validationMs": 0.01525000000003729
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07191699999998491,
+            "validationMs": 0.14212499999996453
+          },
+          "warm": {
+            "algorithmMs": 0.0026249999999663487,
+            "validationMs": 0.014208000000053289
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.0730829999999969,
+            "validationMs": 0.1530840000000353
+          },
+          "warm": {
+            "algorithmMs": 0.002916000000027452,
+            "validationMs": 0.014749999999935426
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07429100000001654,
+            "validationMs": 0.17237499999998818
+          },
+          "warm": {
+            "algorithmMs": 0.0030420000000503933,
+            "validationMs": 0.015291000000047461
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08354199999996581,
+            "validationMs": 0.143416000000002
+          },
+          "warm": {
+            "algorithmMs": 0.0028340000000071086,
+            "validationMs": 0.018124999999940883
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07304099999998925,
+            "validationMs": 0.15183400000000802
+          },
+          "warm": {
+            "algorithmMs": 0.0027499999999918145,
+            "validationMs": 0.014666000000033819
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07504100000005565,
+            "validationMs": 0.14162499999997635
+          },
+          "warm": {
+            "algorithmMs": 0.0029170000000249274,
+            "validationMs": 0.014832999999953245
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07154100000002472,
+            "validationMs": 0.13904200000001765
+          },
+          "warm": {
+            "algorithmMs": 0.0028750000000172804,
+            "validationMs": 0.014708999999925254
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07208300000002055,
+            "validationMs": 0.14341699999999946
+          },
+          "warm": {
+            "algorithmMs": 0.0027499999999918145,
+            "validationMs": 0.014666000000033819
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08845799999994597,
+            "validationMs": 0.16216700000006767
+          },
+          "warm": {
+            "algorithmMs": 0.0028750000000172804,
+            "validationMs": 0.016417000000046755
+          }
+        }
+      ]
+    },
+    {
+      "method": "hostname",
+      "eligible": 25,
+      "protected": 0,
+      "totalTabs": 25,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.3271875000000364,
+          "p95": 0.408916999999974
+        },
+        "validationMs": {
+          "median": 0.22516650000000027,
+          "p95": 0.24345800000003237
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.030771000000015647,
+          "p95": 0.03916700000002038
+        },
+        "validationMs": {
+          "median": 0.016124999999988177,
+          "p95": 0.02408300000001873
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.3194580000000542,
+            "validationMs": 0.21662500000002183
+          },
+          "warm": {
+            "algorithmMs": 0.03091699999993125,
+            "validationMs": 0.01633300000003146
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.3441249999999627,
+            "validationMs": 0.2415409999999838
+          },
+          "warm": {
+            "algorithmMs": 0.03116699999998218,
+            "validationMs": 0.02408300000001873
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.3807499999999209,
+            "validationMs": 0.2310420000000022
+          },
+          "warm": {
+            "algorithmMs": 0.03350000000000364,
+            "validationMs": 0.015540999999984706
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.3314579999999978,
+            "validationMs": 0.23258399999997437
+          },
+          "warm": {
+            "algorithmMs": 0.03033400000003894,
+            "validationMs": 0.01608299999998053
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.32600000000002183,
+            "validationMs": 0.22070799999994506
+          },
+          "warm": {
+            "algorithmMs": 0.02987499999994725,
+            "validationMs": 0.015457999999966887
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.30829099999994014,
+            "validationMs": 0.22662500000001273
+          },
+          "warm": {
+            "algorithmMs": 0.030084000000101696,
+            "validationMs": 0.01599999999996271
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.31624999999996817,
+            "validationMs": 0.21804199999996854
+          },
+          "warm": {
+            "algorithmMs": 0.032417000000009466,
+            "validationMs": 0.016166999999995824
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.408916999999974,
+            "validationMs": 0.24345800000003237
+          },
+          "warm": {
+            "algorithmMs": 0.03087500000003729,
+            "validationMs": 0.015625
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.32837500000005093,
+            "validationMs": 0.22345799999993687
+          },
+          "warm": {
+            "algorithmMs": 0.03916700000002038,
+            "validationMs": 0.01645799999994324
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.30662499999994,
+            "validationMs": 0.2087500000000091
+          },
+          "warm": {
+            "algorithmMs": 0.02908300000001418,
+            "validationMs": 0.017583999999942534
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.3538749999999027,
+            "validationMs": 0.22950000000003
+          },
+          "warm": {
+            "algorithmMs": 0.030666999999994005,
+            "validationMs": 0.016208000000005995
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.321042000000034,
+            "validationMs": 0.2237079999999878
+          },
+          "warm": {
+            "algorithmMs": 0.030209000000013475,
+            "validationMs": 0.01595800000006875
+          }
+        }
+      ]
+    },
+    {
+      "method": "lexical",
+      "eligible": 25,
+      "protected": 0,
+      "totalTabs": 25,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 2.1291044999999826,
+          "p95": 4.494874999999979
+        },
+        "validationMs": {
+          "median": 0.23281250000002274,
+          "p95": 0.28520799999989777
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.6088535000000093,
+          "p95": 1.3500830000000406
+        },
+        "validationMs": {
+          "median": 0.018812000000025364,
+          "p95": 0.024167000000034022
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 2.123833999999988,
+            "validationMs": 0.21491600000001654
+          },
+          "warm": {
+            "algorithmMs": 0.6293339999999716,
+            "validationMs": 0.018915999999990163
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 2.000082999999904,
+            "validationMs": 0.2188340000000153
+          },
+          "warm": {
+            "algorithmMs": 0.5467079999999669,
+            "validationMs": 0.012707999999975073
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.9098330000000487,
+            "validationMs": 0.21062499999993634
+          },
+          "warm": {
+            "algorithmMs": 0.5524580000000014,
+            "validationMs": 0.016624999999976353
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 2.1343749999999773,
+            "validationMs": 0.22950000000003
+          },
+          "warm": {
+            "algorithmMs": 0.5684589999999616,
+            "validationMs": 0.018708000000060565
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 2.0337910000000647,
+            "validationMs": 0.23775000000000546
+          },
+          "warm": {
+            "algorithmMs": 0.5594160000000556,
+            "validationMs": 0.020416999999952168
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.941958999999997,
+            "validationMs": 0.2124580000000833
+          },
+          "warm": {
+            "algorithmMs": 0.5157500000000255,
+            "validationMs": 0.012499999999931788
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 2.03554100000008,
+            "validationMs": 0.22033399999997982
+          },
+          "warm": {
+            "algorithmMs": 0.6181659999999738,
+            "validationMs": 0.01229200000000219
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 2.822167000000036,
+            "validationMs": 0.24987499999997453
+          },
+          "warm": {
+            "algorithmMs": 0.5995410000000447,
+            "validationMs": 0.019584000000008928
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 2.5263330000000224,
+            "validationMs": 0.23612500000001546
+          },
+          "warm": {
+            "algorithmMs": 1.3500830000000406,
+            "validationMs": 0.022832999999991443
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 2.761792000000014,
+            "validationMs": 0.28520799999989777
+          },
+          "warm": {
+            "algorithmMs": 0.6991659999999911,
+            "validationMs": 0.020541999999977634
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 4.205916000000002,
+            "validationMs": 0.2532089999999698
+          },
+          "warm": {
+            "algorithmMs": 0.7148750000000064,
+            "validationMs": 0.024167000000034022
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 4.494874999999979,
+            "validationMs": 0.2503749999999627
+          },
+          "warm": {
+            "algorithmMs": 0.6361249999999927,
+            "validationMs": 0.018000000000029104
+          }
+        }
+      ]
+    },
+    {
+      "method": "leave-all",
+      "eligible": 75,
+      "protected": 0,
+      "totalTabs": 75,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.07985450000001038,
+          "p95": 0.1041250000000673
+        },
+        "validationMs": {
+          "median": 0.20197899999993751,
+          "p95": 0.22204199999987395
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.009375500000032844,
+          "p95": 0.01408299999980045
+        },
+        "validationMs": {
+          "median": 0.05062550000002375,
+          "p95": 0.07637500000009823
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.08162500000003092,
+            "validationMs": 0.203583999999978
+          },
+          "warm": {
+            "algorithmMs": 0.007542000000057669,
+            "validationMs": 0.05304200000000492
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.09199999999987085,
+            "validationMs": 0.2170410000001084
+          },
+          "warm": {
+            "algorithmMs": 0.01174999999989268,
+            "validationMs": 0.047458000000005995
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08016700000007404,
+            "validationMs": 0.20345799999995506
+          },
+          "warm": {
+            "algorithmMs": 0.009667000000035841,
+            "validationMs": 0.05145799999991141
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07825000000002547,
+            "validationMs": 0.20049999999991996
+          },
+          "warm": {
+            "algorithmMs": 0.006499999999959982,
+            "validationMs": 0.05116700000007768
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07541700000001583,
+            "validationMs": 0.18925000000012915
+          },
+          "warm": {
+            "algorithmMs": 0.00620800000001509,
+            "validationMs": 0.05008399999996982
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07387500000004366,
+            "validationMs": 0.1964580000001206
+          },
+          "warm": {
+            "algorithmMs": 0.01408299999980045,
+            "validationMs": 0.048083000000133325
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.0850839999998243,
+            "validationMs": 0.21095800000011877
+          },
+          "warm": {
+            "algorithmMs": 0.009084000000029846,
+            "validationMs": 0.049540999999862834
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.1041250000000673,
+            "validationMs": 0.22204199999987395
+          },
+          "warm": {
+            "algorithmMs": 0.01245799999992414,
+            "validationMs": 0.07637500000009823
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07954199999994671,
+            "validationMs": 0.19687500000009095
+          },
+          "warm": {
+            "algorithmMs": 0.006750000000010914,
+            "validationMs": 0.046542000000044936
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07366700000011406,
+            "validationMs": 0.18249999999989086
+          },
+          "warm": {
+            "algorithmMs": 0.013625000000047294,
+            "validationMs": 0.05283299999996416
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07487500000002001,
+            "validationMs": 0.1894999999999527
+          },
+          "warm": {
+            "algorithmMs": 0.01008300000012241,
+            "validationMs": 0.05145799999991141
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08258300000011332,
+            "validationMs": 0.21633299999984956
+          },
+          "warm": {
+            "algorithmMs": 0.007624999999961801,
+            "validationMs": 0.04912500000000364
+          }
+        }
+      ]
+    },
+    {
+      "method": "hostname",
+      "eligible": 75,
+      "protected": 0,
+      "totalTabs": 75,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.3686044999999467,
+          "p95": 0.4131670000001577
+        },
+        "validationMs": {
+          "median": 0.24754199999995308,
+          "p95": 0.2712500000000091
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.07741699999996854,
+          "p95": 0.08691599999997379
+        },
+        "validationMs": {
+          "median": 0.027187500000081855,
+          "p95": 0.03016699999989214
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.3762500000000273,
+            "validationMs": 0.26158399999985704
+          },
+          "warm": {
+            "algorithmMs": 0.0778339999999389,
+            "validationMs": 0.02800000000002001
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4131670000001577,
+            "validationMs": 0.2712500000000091
+          },
+          "warm": {
+            "algorithmMs": 0.07562499999994543,
+            "validationMs": 0.027250000000094587
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.35154099999999744,
+            "validationMs": 0.25458400000002257
+          },
+          "warm": {
+            "algorithmMs": 0.08087499999987813,
+            "validationMs": 0.028083000000151515
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4036670000000413,
+            "validationMs": 0.2676659999999629
+          },
+          "warm": {
+            "algorithmMs": 0.07329200000003766,
+            "validationMs": 0.02595799999994597
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.3609160000000884,
+            "validationMs": 0.2368749999998272
+          },
+          "warm": {
+            "algorithmMs": 0.08237499999995634,
+            "validationMs": 0.029250000000047294
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.38079100000004473,
+            "validationMs": 0.23624999999992724
+          },
+          "warm": {
+            "algorithmMs": 0.08137499999997999,
+            "validationMs": 0.027124999999841748
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.36462500000016007,
+            "validationMs": 0.2499159999999847
+          },
+          "warm": {
+            "algorithmMs": 0.08691599999997379,
+            "validationMs": 0.03016699999989214
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.36970899999982976,
+            "validationMs": 0.24370799999996962
+          },
+          "warm": {
+            "algorithmMs": 0.07158299999991868,
+            "validationMs": 0.02620899999988069
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.3674589999998261,
+            "validationMs": 0.24441600000000108
+          },
+          "warm": {
+            "algorithmMs": 0.07699999999999818,
+            "validationMs": 0.028207999999949607
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.3807079999999132,
+            "validationMs": 0.23095899999998437
+          },
+          "warm": {
+            "algorithmMs": 0.07520799999997507,
+            "validationMs": 0.02591700000016317
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.36750000000006366,
+            "validationMs": 0.249416999999994
+          },
+          "warm": {
+            "algorithmMs": 0.07837500000005093,
+            "validationMs": 0.02633400000013353
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.35904200000004494,
+            "validationMs": 0.24566699999991215
+          },
+          "warm": {
+            "algorithmMs": 0.07379199999991215,
+            "validationMs": 0.02712500000006912
+          }
+        }
+      ]
+    },
+    {
+      "method": "lexical",
+      "eligible": 75,
+      "protected": 0,
+      "totalTabs": 75,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 6.3165414999998575,
+          "p95": 6.727499999999964
+        },
+        "validationMs": {
+          "median": 0.2542915000000221,
+          "p95": 0.2830420000000231
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 2.0878960000000006,
+          "p95": 2.3224169999998594
+        },
+        "validationMs": {
+          "median": 0.03200000000003911,
+          "p95": 0.0345830000001115
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 6.455583000000161,
+            "validationMs": 0.24216699999988123
+          },
+          "warm": {
+            "algorithmMs": 2.0836249999999836,
+            "validationMs": 0.03058299999997871
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.727499999999964,
+            "validationMs": 0.2830420000000231
+          },
+          "warm": {
+            "algorithmMs": 2.3224169999998594,
+            "validationMs": 0.0342080000000351
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.392624999999953,
+            "validationMs": 0.25958300000002055
+          },
+          "warm": {
+            "algorithmMs": 2.0447079999999005,
+            "validationMs": 0.03258400000004258
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.5311249999999745,
+            "validationMs": 0.2649579999999787
+          },
+          "warm": {
+            "algorithmMs": 2.1448749999999563,
+            "validationMs": 0.03416700000002493
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.288625000000138,
+            "validationMs": 0.24099999999998545
+          },
+          "warm": {
+            "algorithmMs": 2.0397499999999127,
+            "validationMs": 0.02783399999998437
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.26949999999988,
+            "validationMs": 0.2588749999999891
+          },
+          "warm": {
+            "algorithmMs": 2.189540999999963,
+            "validationMs": 0.03199999999992542
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.443459000000075,
+            "validationMs": 0.2556250000000091
+          },
+          "warm": {
+            "algorithmMs": 1.9978750000000218,
+            "validationMs": 0.029790999999931955
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.245374999999967,
+            "validationMs": 0.27920799999992596
+          },
+          "warm": {
+            "algorithmMs": 2.0561250000000655,
+            "validationMs": 0.028957999999875028
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.280166999999892,
+            "validationMs": 0.2482079999999769
+          },
+          "warm": {
+            "algorithmMs": 2.0921670000000177,
+            "validationMs": 0.03441700000007586
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.306249999999864,
+            "validationMs": 0.2529580000000351
+          },
+          "warm": {
+            "algorithmMs": 2.1991659999998774,
+            "validationMs": 0.032000000000152795
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.326832999999851,
+            "validationMs": 0.23820900000009715
+          },
+          "warm": {
+            "algorithmMs": 2.060791999999992,
+            "validationMs": 0.02575000000001637
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 6.284415999999965,
+            "validationMs": 0.24087499999995998
+          },
+          "warm": {
+            "algorithmMs": 2.149791999999934,
+            "validationMs": 0.0345830000001115
+          }
+        }
+      ]
+    },
+    {
+      "method": "leave-all",
+      "eligible": 150,
+      "protected": 0,
+      "totalTabs": 150,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.08695849999992333,
+          "p95": 0.140625
+        },
+        "validationMs": {
+          "median": 0.23960399999998572,
+          "p95": 0.2811659999999847
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.005667000000016742,
+          "p95": 0.014125000000149157
+        },
+        "validationMs": {
+          "median": 0.08006249999993997,
+          "p95": 0.09483300000010786
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.08341599999994287,
+            "validationMs": 0.23500000000012733
+          },
+          "warm": {
+            "algorithmMs": 0.005625000000009095,
+            "validationMs": 0.08266699999990124
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08791699999983393,
+            "validationMs": 0.2377080000001115
+          },
+          "warm": {
+            "algorithmMs": 0.005542000000104963,
+            "validationMs": 0.07891700000004676
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08208399999989524,
+            "validationMs": 0.2262909999999465
+          },
+          "warm": {
+            "algorithmMs": 0.005875000000060027,
+            "validationMs": 0.08716600000002472
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.0892910000000029,
+            "validationMs": 0.24966700000004494
+          },
+          "warm": {
+            "algorithmMs": 0.005709000000024389,
+            "validationMs": 0.07945799999993142
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.140625,
+            "validationMs": 0.2811659999999847
+          },
+          "warm": {
+            "algorithmMs": 0.005458999999973457,
+            "validationMs": 0.07541600000013204
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.09012500000017099,
+            "validationMs": 0.24149999999985994
+          },
+          "warm": {
+            "algorithmMs": 0.005291000000170243,
+            "validationMs": 0.08066699999994853
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08074999999985266,
+            "validationMs": 0.2297920000000886
+          },
+          "warm": {
+            "algorithmMs": 0.014125000000149157,
+            "validationMs": 0.06762499999990723
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08075000000008004,
+            "validationMs": 0.233791999999994
+          },
+          "warm": {
+            "algorithmMs": 0.005457999999862295,
+            "validationMs": 0.08108400000014626
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08866599999987557,
+            "validationMs": 0.27529200000003584
+          },
+          "warm": {
+            "algorithmMs": 0.00708400000007714,
+            "validationMs": 0.09483300000010786
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07954099999983555,
+            "validationMs": 0.23225000000002183
+          },
+          "warm": {
+            "algorithmMs": 0.005834000000049855,
+            "validationMs": 0.08658300000001873
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08995800000002419,
+            "validationMs": 0.2513329999999314
+          },
+          "warm": {
+            "algorithmMs": 0.007832999999891399,
+            "validationMs": 0.07925000000000182
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08600000000001273,
+            "validationMs": 0.24591699999996308
+          },
+          "warm": {
+            "algorithmMs": 0.005332999999836829,
+            "validationMs": 0.07433300000002419
+          }
+        }
+      ]
+    },
+    {
+      "method": "hostname",
+      "eligible": 150,
+      "protected": 0,
+      "totalTabs": 150,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.42497899999989386,
+          "p95": 0.4709580000001097
+        },
+        "validationMs": {
+          "median": 0.25416649999999663,
+          "p95": 0.2737919999999576
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.09770850000006703,
+          "p95": 0.10158300000011877
+        },
+        "validationMs": {
+          "median": 0.05568749999997635,
+          "p95": 0.05945900000006077
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.40504200000009405,
+            "validationMs": 0.2514579999999569
+          },
+          "warm": {
+            "algorithmMs": 0.08795899999995527,
+            "validationMs": 0.05404099999987011
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.40675000000010186,
+            "validationMs": 0.24549999999999272
+          },
+          "warm": {
+            "algorithmMs": 0.10158300000011877,
+            "validationMs": 0.05670899999995527
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.42737499999998363,
+            "validationMs": 0.2704160000000684
+          },
+          "warm": {
+            "algorithmMs": 0.0939579999999296,
+            "validationMs": 0.05116700000007768
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.3977910000000975,
+            "validationMs": 0.24195899999995163
+          },
+          "warm": {
+            "algorithmMs": 0.09683299999983319,
+            "validationMs": 0.05945900000006077
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4312499999998636,
+            "validationMs": 0.2568750000000364
+          },
+          "warm": {
+            "algorithmMs": 0.09954100000004473,
+            "validationMs": 0.05629199999998491
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4016669999998612,
+            "validationMs": 0.24983300000008057
+          },
+          "warm": {
+            "algorithmMs": 0.09241700000006858,
+            "validationMs": 0.05662499999993997
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4709580000001097,
+            "validationMs": 0.2737919999999576
+          },
+          "warm": {
+            "algorithmMs": 0.09245800000007875,
+            "validationMs": 0.047249999999849024
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4668329999999514,
+            "validationMs": 0.2599999999999909
+          },
+          "warm": {
+            "algorithmMs": 0.09954100000004473,
+            "validationMs": 0.057624999999916326
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4090840000001208,
+            "validationMs": 0.24645799999984774
+          },
+          "warm": {
+            "algorithmMs": 0.09854100000006838,
+            "validationMs": 0.05887499999994361
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4225829999998041,
+            "validationMs": 0.25754200000005767
+          },
+          "warm": {
+            "algorithmMs": 0.09870900000009897,
+            "validationMs": 0.05266600000004473
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4305419999998321,
+            "validationMs": 0.25879200000008495
+          },
+          "warm": {
+            "algorithmMs": 0.09754199999997581,
+            "validationMs": 0.05425000000013824
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.4303749999999127,
+            "validationMs": 0.24870800000007875
+          },
+          "warm": {
+            "algorithmMs": 0.09787500000015825,
+            "validationMs": 0.0550829999999678
+          }
+        }
+      ]
+    },
+    {
+      "method": "lexical",
+      "eligible": 150,
+      "protected": 0,
+      "totalTabs": 150,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 14.858666999999969,
+          "p95": 18.754833999999846
+        },
+        "validationMs": {
+          "median": 0.2962084999999206,
+          "p95": 0.3156669999998485
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 9.334437999999977,
+          "p95": 9.606457999999748
+        },
+        "validationMs": {
+          "median": 0.040770500000007814,
+          "p95": 0.051124999999956344
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 14.838416999999936,
+            "validationMs": 0.2952499999998963
+          },
+          "warm": {
+            "algorithmMs": 9.492250000000013,
+            "validationMs": 0.04095800000004601
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 14.62587499999995,
+            "validationMs": 0.2971669999999449
+          },
+          "warm": {
+            "algorithmMs": 9.401666999999861,
+            "validationMs": 0.04129100000000108
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 18.212708999999904,
+            "validationMs": 0.28425000000015643
+          },
+          "warm": {
+            "algorithmMs": 8.017624999999953,
+            "validationMs": 0.03712499999983265
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 14.956500000000233,
+            "validationMs": 0.27549999999973807
+          },
+          "warm": {
+            "algorithmMs": 9.267209000000094,
+            "validationMs": 0.040582999999969616
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 18.112542000000303,
+            "validationMs": 0.2840409999998883
+          },
+          "warm": {
+            "algorithmMs": 7.954707999999755,
+            "validationMs": 0.051124999999956344
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 14.670541999999841,
+            "validationMs": 0.280250000000251
+          },
+          "warm": {
+            "algorithmMs": 9.484416000000238,
+            "validationMs": 0.05012499999975262
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 15.283540999999786,
+            "validationMs": 0.2741249999999127
+          },
+          "warm": {
+            "algorithmMs": 9.401957999999922,
+            "validationMs": 0.03704199999992852
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 14.741708000000017,
+            "validationMs": 0.3156669999998485
+          },
+          "warm": {
+            "algorithmMs": 9.239750000000186,
+            "validationMs": 0.04100000000016735
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 14.532999999999902,
+            "validationMs": 0.30862500000012005
+          },
+          "warm": {
+            "algorithmMs": 9.413250000000062,
+            "validationMs": 0.04591699999991761
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 14.736707999999908,
+            "validationMs": 0.3035829999998896
+          },
+          "warm": {
+            "algorithmMs": 9.176000000000386,
+            "validationMs": 0.03608399999984613
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 18.754833999999846,
+            "validationMs": 0.307582999999795
+          },
+          "warm": {
+            "algorithmMs": 7.82366600000023,
+            "validationMs": 0.037624999999934516
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 14.878917000000001,
+            "validationMs": 0.30399999999963256
+          },
+          "warm": {
+            "algorithmMs": 9.606457999999748,
+            "validationMs": 0.04037500000004002
+          }
+        }
+      ]
+    },
+    {
+      "method": "leave-all",
+      "eligible": 300,
+      "protected": 0,
+      "totalTabs": 300,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.09906249999994543,
+          "p95": 0.10950000000002547
+        },
+        "validationMs": {
+          "median": 0.6782084999999825,
+          "p95": 0.7440000000001419
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.008916499999941152,
+          "p95": 0.011625000000094587
+        },
+        "validationMs": {
+          "median": 0.1294789999999466,
+          "p95": 0.1447080000002643
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.09458399999994072,
+            "validationMs": 0.7117499999999382
+          },
+          "warm": {
+            "algorithmMs": 0.010667000000012195,
+            "validationMs": 0.1447080000002643
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.10950000000002547,
+            "validationMs": 0.7230420000000777
+          },
+          "warm": {
+            "algorithmMs": 0.010667000000012195,
+            "validationMs": 0.1312500000003638
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.09425000000010186,
+            "validationMs": 0.6205410000002303
+          },
+          "warm": {
+            "algorithmMs": 0.008792000000084954,
+            "validationMs": 0.12908299999980954
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.10029199999962657,
+            "validationMs": 0.5756249999999454
+          },
+          "warm": {
+            "algorithmMs": 0.008583000000271568,
+            "validationMs": 0.12216699999999037
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.10400000000026921,
+            "validationMs": 0.7390829999999369
+          },
+          "warm": {
+            "algorithmMs": 0.01079200000003766,
+            "validationMs": 0.12987500000008367
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.09783300000026429,
+            "validationMs": 0.6965420000001359
+          },
+          "warm": {
+            "algorithmMs": 0.008832999999867752,
+            "validationMs": 0.13974999999982174
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.09179099999983009,
+            "validationMs": 0.5518750000001091
+          },
+          "warm": {
+            "algorithmMs": 0.00954200000023775,
+            "validationMs": 0.12474999999994907
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.10466699999960838,
+            "validationMs": 0.701542000000245
+          },
+          "warm": {
+            "algorithmMs": 0.008374999999887223,
+            "validationMs": 0.12379099999998289
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.1007089999998243,
+            "validationMs": 0.6289999999999054
+          },
+          "warm": {
+            "algorithmMs": 0.011625000000094587,
+            "validationMs": 0.1281659999999647
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08995800000002419,
+            "validationMs": 0.5975840000000971
+          },
+          "warm": {
+            "algorithmMs": 0.008791000000201166,
+            "validationMs": 0.12333399999988615
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.10600000000022192,
+            "validationMs": 0.659874999999829
+          },
+          "warm": {
+            "algorithmMs": 0.008542000000034022,
+            "validationMs": 0.13637500000004366
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.09729199999992488,
+            "validationMs": 0.7440000000001419
+          },
+          "warm": {
+            "algorithmMs": 0.009000000000014552,
+            "validationMs": 0.14129200000024866
+          }
+        }
+      ]
+    },
+    {
+      "method": "hostname",
+      "eligible": 300,
+      "protected": 0,
+      "totalTabs": 300,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.7452710000000025,
+          "p95": 2.6837499999996908
+        },
+        "validationMs": {
+          "median": 0.3948960000002444,
+          "p95": 1.6258749999997235
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.1467920000002323,
+          "p95": 0.2387499999999818
+        },
+        "validationMs": {
+          "median": 0.06354149999992842,
+          "p95": 0.5301249999997708
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.796291999999994,
+            "validationMs": 0.39066700000012133
+          },
+          "warm": {
+            "algorithmMs": 0.13750000000027285,
+            "validationMs": 0.06529199999977209
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.8459579999998823,
+            "validationMs": 0.3164170000000013
+          },
+          "warm": {
+            "algorithmMs": 0.12191600000005565,
+            "validationMs": 0.054583999999977095
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.7291669999999613,
+            "validationMs": 0.3160829999997077
+          },
+          "warm": {
+            "algorithmMs": 0.11916699999983393,
+            "validationMs": 0.05475000000024011
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.7613750000000437,
+            "validationMs": 0.33316599999989194
+          },
+          "warm": {
+            "algorithmMs": 0.12449999999989814,
+            "validationMs": 0.05749999999989086
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5239579999997659,
+            "validationMs": 0.5911670000000413
+          },
+          "warm": {
+            "algorithmMs": 0.12874999999985448,
+            "validationMs": 0.06129200000032142
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 2.6837499999996908,
+            "validationMs": 0.39912500000036744
+          },
+          "warm": {
+            "algorithmMs": 0.1816249999997126,
+            "validationMs": 0.09070800000017698
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.6367079999999987,
+            "validationMs": 0.7809579999998277
+          },
+          "warm": {
+            "algorithmMs": 0.17433400000027177,
+            "validationMs": 0.07845799999995506
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.6400840000001153,
+            "validationMs": 0.7730830000000424
+          },
+          "warm": {
+            "algorithmMs": 0.16933300000027884,
+            "validationMs": 0.5301249999997708
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.5877920000002632,
+            "validationMs": 1.6258749999997235
+          },
+          "warm": {
+            "algorithmMs": 0.2387499999999818,
+            "validationMs": 0.08137499999975262
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.580417000000125,
+            "validationMs": 0.7480829999999514
+          },
+          "warm": {
+            "algorithmMs": 0.2124589999998534,
+            "validationMs": 0.08075000000008004
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.0463330000002316,
+            "validationMs": 0.3290839999999662
+          },
+          "warm": {
+            "algorithmMs": 0.15608400000019174,
+            "validationMs": 0.06179100000008475
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.8217089999998279,
+            "validationMs": 0.38258300000006784
+          },
+          "warm": {
+            "algorithmMs": 0.12008299999979499,
+            "validationMs": 0.05783300000030067
+          }
+        }
+      ]
+    },
+    {
+      "method": "lexical",
+      "eligible": 300,
+      "protected": 0,
+      "totalTabs": 300,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 52.97737499999994,
+          "p95": 90.13412499999959
+        },
+        "validationMs": {
+          "median": 0.37225000000034925,
+          "p95": 0.48970900000040274
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 41.83720799999992,
+          "p95": 47.071084000000155
+        },
+        "validationMs": {
+          "median": 0.07968700000037643,
+          "p95": 0.136583000000428
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 51.65820799999983,
+            "validationMs": 0.37541700000019773
+          },
+          "warm": {
+            "algorithmMs": 40.583000000000084,
+            "validationMs": 0.07220800000004601
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 51.961249999999836,
+            "validationMs": 0.3820840000003045
+          },
+          "warm": {
+            "algorithmMs": 40.69137499999988,
+            "validationMs": 0.07337499999994179
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 51.70699999999988,
+            "validationMs": 0.3682499999999891
+          },
+          "warm": {
+            "algorithmMs": 40.041375000000244,
+            "validationMs": 0.07362499999999272
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 52.769958000000315,
+            "validationMs": 0.4348339999996824
+          },
+          "warm": {
+            "algorithmMs": 42.62545799999998,
+            "validationMs": 0.07970800000020972
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 53.71662500000002,
+            "validationMs": 0.3613329999998314
+          },
+          "warm": {
+            "algorithmMs": 42.61974999999984,
+            "validationMs": 0.0751669999999649
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 54.20874999999978,
+            "validationMs": 0.48970900000040274
+          },
+          "warm": {
+            "algorithmMs": 42.33854199999951,
+            "validationMs": 0.08254099999976461
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 54.97058299999935,
+            "validationMs": 0.38537499999983993
+          },
+          "warm": {
+            "algorithmMs": 42.61524999999983,
+            "validationMs": 0.08375000000069122
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 54.13841699999921,
+            "validationMs": 0.31616700000085984
+          },
+          "warm": {
+            "algorithmMs": 47.071084000000155,
+            "validationMs": 0.08466599999974278
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 90.13412499999959,
+            "validationMs": 0.38725000000067666
+          },
+          "warm": {
+            "algorithmMs": 41.939790999999786,
+            "validationMs": 0.07991700000002311
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 52.79412500000035,
+            "validationMs": 0.36470899999949324
+          },
+          "warm": {
+            "algorithmMs": 41.73462500000005,
+            "validationMs": 0.136583000000428
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 53.054541999999856,
+            "validationMs": 0.35345800000050076
+          },
+          "warm": {
+            "algorithmMs": 40.78087500000038,
+            "validationMs": 0.06970799999999144
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 52.90020800000002,
+            "validationMs": 0.36908300000050076
+          },
+          "warm": {
+            "algorithmMs": 41.44908399999986,
+            "validationMs": 0.07966600000054314
+          }
+        }
+      ]
+    },
+    {
+      "method": "leave-all",
+      "eligible": 5,
+      "protected": 295,
+      "totalTabs": 300,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.0783955000001697,
+          "p95": 0.08679200000005949
+        },
+        "validationMs": {
+          "median": 0.1368755000003148,
+          "p95": 0.19458299999951123
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.004083499999978812,
+          "p95": 0.01170799999999872
+        },
+        "validationMs": {
+          "median": 0.018020500000147877,
+          "p95": 0.03241700000035053
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.07808300000033341,
+            "validationMs": 0.19458299999951123
+          },
+          "warm": {
+            "algorithmMs": 0.01170799999999872,
+            "validationMs": 0.025583999999980733
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08229200000005221,
+            "validationMs": 0.1380829999998241
+          },
+          "warm": {
+            "algorithmMs": 0.005000000000109139,
+            "validationMs": 0.02137499999935244
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.078708000000006,
+            "validationMs": 0.1322920000002341
+          },
+          "warm": {
+            "algorithmMs": 0.003958000000238826,
+            "validationMs": 0.017832999999882304
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07879200000024866,
+            "validationMs": 0.1350830000001224
+          },
+          "warm": {
+            "algorithmMs": 0.003875000000334694,
+            "validationMs": 0.017541000000164786
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07949999999982538,
+            "validationMs": 0.13841599999977916
+          },
+          "warm": {
+            "algorithmMs": 0.0036250000002837623,
+            "validationMs": 0.03241700000035053
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08679200000005949,
+            "validationMs": 0.15662499999962165
+          },
+          "warm": {
+            "algorithmMs": 0.00408400000014808,
+            "validationMs": 0.018165999999837368
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.08066599999983737,
+            "validationMs": 0.1363339999998061
+          },
+          "warm": {
+            "algorithmMs": 0.005041999999775726,
+            "validationMs": 0.024540999999771884
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07479200000034325,
+            "validationMs": 0.13220799999999144
+          },
+          "warm": {
+            "algorithmMs": 0.0040829999998095445,
+            "validationMs": 0.01729200000045239
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07458300000052986,
+            "validationMs": 0.12987499999962893
+          },
+          "warm": {
+            "algorithmMs": 0.004291999999622931,
+            "validationMs": 0.018166000000746862
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07524999999986903,
+            "validationMs": 0.13383299999986775
+          },
+          "warm": {
+            "algorithmMs": 0.003917000000001281,
+            "validationMs": 0.016458000000056927
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07787499999994907,
+            "validationMs": 0.13741700000082346
+          },
+          "warm": {
+            "algorithmMs": 0.004249999999956344,
+            "validationMs": 0.01700000000073487
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.07625000000007276,
+            "validationMs": 0.14941600000020117
+          },
+          "warm": {
+            "algorithmMs": 0.004041999999571999,
+            "validationMs": 0.017875000000458385
+          }
+        }
+      ]
+    },
+    {
+      "method": "hostname",
+      "eligible": 5,
+      "protected": 295,
+      "totalTabs": 300,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 0.12120850000019345,
+          "p95": 0.13724999999976717
+        },
+        "validationMs": {
+          "median": 0.13791649999984656,
+          "p95": 0.14649999999983265
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.010749999999916326,
+          "p95": 0.013082999999824096
+        },
+        "validationMs": {
+          "median": 0.017083000000184256,
+          "p95": 0.021250000000691216
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 0.11308400000052643,
+            "validationMs": 0.13466599999992468
+          },
+          "warm": {
+            "algorithmMs": 0.011666000000332133,
+            "validationMs": 0.017208999999638763
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12299999999959255,
+            "validationMs": 0.13779100000010658
+          },
+          "warm": {
+            "algorithmMs": 0.012875000000349246,
+            "validationMs": 0.01708299999972951
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.11600000000089494,
+            "validationMs": 0.13145799999983865
+          },
+          "warm": {
+            "algorithmMs": 0.012708999999631487,
+            "validationMs": 0.02016600000024482
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.13724999999976717,
+            "validationMs": 0.1380410000001575
+          },
+          "warm": {
+            "algorithmMs": 0.00912499999958527,
+            "validationMs": 0.015833000000384345
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12787500000013097,
+            "validationMs": 0.14141699999981938
+          },
+          "warm": {
+            "algorithmMs": 0.013082999999824096,
+            "validationMs": 0.017083000000639004
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.11104200000045239,
+            "validationMs": 0.13779199999953562
+          },
+          "warm": {
+            "algorithmMs": 0.009791000000404892,
+            "validationMs": 0.01587500000005093
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12141700000029232,
+            "validationMs": 0.1404999999995198
+          },
+          "warm": {
+            "algorithmMs": 0.010499999999410647,
+            "validationMs": 0.019250000000283762
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.11754199999995762,
+            "validationMs": 0.13829099999929895
+          },
+          "warm": {
+            "algorithmMs": 0.012832999999773165,
+            "validationMs": 0.021250000000691216
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12449999999989814,
+            "validationMs": 0.13758300000063173
+          },
+          "warm": {
+            "algorithmMs": 0.010666999999557447,
+            "validationMs": 0.01675000000068394
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.1320000000005166,
+            "validationMs": 0.14649999999983265
+          },
+          "warm": {
+            "algorithmMs": 0.00966699999935372,
+            "validationMs": 0.015917000000627013
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.11925000000064756,
+            "validationMs": 0.13487499999973807
+          },
+          "warm": {
+            "algorithmMs": 0.010833000000275206,
+            "validationMs": 0.016916999999921245
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.12100000000009459,
+            "validationMs": 0.1391249999996944
+          },
+          "warm": {
+            "algorithmMs": 0.010541999999986729,
+            "validationMs": 0.017374999999447027
+          }
+        }
+      ]
+    },
+    {
+      "method": "lexical",
+      "eligible": 5,
+      "protected": 295,
+      "totalTabs": 300,
+      "firstCall": {
+        "algorithmMs": {
+          "median": 1.055938000000424,
+          "p95": 1.2319169999991573
+        },
+        "validationMs": {
+          "median": 0.17643700000007811,
+          "p95": 0.2218750000001819
+        }
+      },
+      "warm": {
+        "algorithmMs": {
+          "median": 0.23218699999961245,
+          "p95": 0.27208299999983865
+        },
+        "validationMs": {
+          "median": 0.01679149999972651,
+          "p95": 0.021666999999979453
+        }
+      },
+      "samples": [
+        {
+          "firstCall": {
+            "algorithmMs": 1.2319169999991573,
+            "validationMs": 0.20958300000074814
+          },
+          "warm": {
+            "algorithmMs": 0.21258300000044983,
+            "validationMs": 0.016332999999576714
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.022874999999658,
+            "validationMs": 0.1727499999997235
+          },
+          "warm": {
+            "algorithmMs": 0.24295900000015536,
+            "validationMs": 0.01691599999958271
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.0368339999995442,
+            "validationMs": 0.16966600000068865
+          },
+          "warm": {
+            "algorithmMs": 0.23458299999947485,
+            "validationMs": 0.016083000000435277
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.0287499999994907,
+            "validationMs": 0.1750000000001819
+          },
+          "warm": {
+            "algorithmMs": 0.2510000000002037,
+            "validationMs": 0.016249999999672582
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.120333999999275,
+            "validationMs": 0.1763330000003407
+          },
+          "warm": {
+            "algorithmMs": 0.2132080000001224,
+            "validationMs": 0.0157920000001468
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 0.9879170000003796,
+            "validationMs": 0.17504199999984849
+          },
+          "warm": {
+            "algorithmMs": 0.2397499999997308,
+            "validationMs": 0.017458999999689695
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.0464170000004742,
+            "validationMs": 0.17654099999981554
+          },
+          "warm": {
+            "algorithmMs": 0.24700000000029831,
+            "validationMs": 0.016666999999870313
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.0748330000005808,
+            "validationMs": 0.18158299999959127
+          },
+          "warm": {
+            "algorithmMs": 0.27208299999983865,
+            "validationMs": 0.01916700000037963
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.0770840000004682,
+            "validationMs": 0.19275000000016007
+          },
+          "warm": {
+            "algorithmMs": 0.2261660000003758,
+            "validationMs": 0.017334000000118976
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.1395830000001297,
+            "validationMs": 0.18079200000011042
+          },
+          "warm": {
+            "algorithmMs": 0.22979099999975006,
+            "validationMs": 0.017041999999491964
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.0654590000003736,
+            "validationMs": 0.2218750000001819
+          },
+          "warm": {
+            "algorithmMs": 0.2224579999992784,
+            "validationMs": 0.021666999999979453
+          }
+        },
+        {
+          "firstCall": {
+            "algorithmMs": 1.0336669999996957,
+            "validationMs": 0.17562499999985448
+          },
+          "warm": {
+            "algorithmMs": 0.2227499999999054,
+            "validationMs": 0.016250000000582077
+          }
+        }
+      ]
+    }
+  ],
+  "priorLuna": {
+    "source": "test/results/organization/v1-development-timings.json",
+    "passed": 178,
+    "total": 178,
+    "note": "Historical provider round-trip vs current local algorithm: NOT apples-to-apples compute or end-to-end browser latency; different workloads, no live rerun or speedup ratio.",
+    "results": [
+      {
+        "id": "developer-vs-ai",
+        "eligible": 4,
+        "model": "openai-codex/gpt-6-luna",
+        "providerRoundTripMs": 1864.6277920000002,
+        "validationMs": 1.6294170000001031
+      },
+      {
+        "id": "lab-vs-shopping",
+        "eligible": 4,
+        "model": "openai-codex/gpt-6-luna",
+        "providerRoundTripMs": 1918.4300840000005,
+        "validationMs": 0.14087500000005093
+      },
+      {
+        "id": "many-tabs",
+        "eligible": 146,
+        "model": "openai-codex/gpt-6-luna",
+        "providerRoundTripMs": 8519.752333,
+        "validationMs": 0.22045900000011898
+      },
+      {
+        "id": "navigation-and-apps",
+        "eligible": 5,
+        "model": "openai-codex/gpt-6-luna",
+        "providerRoundTripMs": 2370.8742079999993,
+        "validationMs": 0.03995800000120653
+      },
+      {
+        "id": "protected-tabs",
+        "eligible": 4,
+        "model": "openai-codex/gpt-6-luna",
+        "providerRoundTripMs": 2017.3200420000012,
+        "validationMs": 0.5125829999997222
+      },
+      {
+        "id": "same-topic-different-hosts",
+        "eligible": 4,
+        "model": "openai-codex/gpt-6-luna",
+        "providerRoundTripMs": 2233.8036250000005,
+        "validationMs": 0.0544579999987036
+      }
+    ]
+  }
+}

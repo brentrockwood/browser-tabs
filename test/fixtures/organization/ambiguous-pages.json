@@ -1,0 +1,116 @@
+{
+  "id": "ambiguous-pages",
+  "split": "holdout",
+  "preferences": "Do not infer a topic from an opaque URL or generic title. Group only clear related reading.",
+  "snapshot": {
+    "browserSessionId": "synthetic-session",
+    "windowId": 101,
+    "tabs": [
+      {
+        "tabId": 1,
+        "windowId": 101,
+        "index": 0,
+        "title": "Untitled",
+        "url": "https://reading.example.org/item/a",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 2,
+        "windowId": 101,
+        "index": 1,
+        "title": "Loading\u2026",
+        "url": "https://reading.example.org/item/b",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 3,
+        "windowId": 101,
+        "index": 2,
+        "title": "Overview",
+        "url": "https://reading.example.org/item/c",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 4,
+        "windowId": 101,
+        "index": 3,
+        "title": "Bird migration field guide",
+        "url": "https://reading.example.org/birds/migration",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      },
+      {
+        "tabId": 5,
+        "windowId": 101,
+        "index": 4,
+        "title": "Identifying migratory birds",
+        "url": "https://reading.example.org/birds/identification",
+        "pinned": false,
+        "groupId": -1,
+        "active": false
+      }
+    ],
+    "groups": []
+  },
+  "expected": {
+    "together": [
+      [
+        4,
+        5
+      ]
+    ],
+    "apart": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "leftUngrouped": [
+      1,
+      2,
+      3
+    ]
+  },
+  "referencePlan": {
+    "newGroups": [
+      {
+        "title": "Birdwatching",
+        "color": "blue",
+        "tabIds": [
+          4,
+          5
+        ]
+      }
+    ],
+    "existingGroups": [],
+    "leaveUngrouped": [
+      {
+        "tabId": 1,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      },
+      {
+        "tabId": 2,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      },
+      {
+        "tabId": 3,
+        "reason": "Standalone navigation, application, or insufficient topical evidence"
+      }
+    ]
+  }
+}
