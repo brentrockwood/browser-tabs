@@ -22,18 +22,42 @@ Reply with only one JSON object that maps each tab's n to its label, for example
 Version: ${CLASSIFIER_PROMPT_VERSION}`;
 }
 
-const SEARCH_HOSTS = /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|kagi\.com|search\.brave\.com)$/;
+// Only these search-result endpoints may contribute a query; every other
+// query string stays stripped.
+const SEARCH_ENDPOINTS = [
+  { host: /^(www\.)?google\.(com|[a-z]{2}|com?\.[a-z]{2})$/, path: "/search" },
+  { host: /^(www\.)?bing\.com$/, path: "/search" },
+  { host: /^(html\.)?duckduckgo\.com$/, path: "/" },
+  { host: /^(www\.)?kagi\.com$/, path: "/search" },
+  { host: /^search\.brave\.com$/, path: "/search" },
+];
+const GOOGLE_HOST = SEARCH_ENDPOINTS[0].host;
 
-// Search pages are classified by their query, which compactUrl drops. Only the
-// query parameter is kept; Google's rate-limit page carries it inside
-// "continue".
-export function searchQuery(rawUrl) {
-  let url;
-  try { url = new URL(rawUrl); } catch { return undefined; }
-  if (!SEARCH_HOSTS.test(url.hostname)) return undefined;
-  if (url.pathname === "/sorry/index" && url.searchParams.has("continue")) return searchQuery(url.searchParams.get("continue"));
+function parseHttps(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    return url.protocol === "https:" || url.protocol === "http:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function resultQuery(url) {
+  if (!url || !SEARCH_ENDPOINTS.some(({ host, path }) => host.test(url.hostname) && url.pathname === path)) return undefined;
   const query = url.searchParams.get("q");
   return query?.trim() ? query.trim().slice(0, 200) : undefined;
+}
+
+// Search pages are classified by their query, which compactUrl drops.
+// Google's rate-limit page carries the original search in "continue"; it is
+// used only when that target is itself a Google search-result URL.
+export function searchQuery(rawUrl) {
+  const url = parseHttps(rawUrl);
+  if (url && GOOGLE_HOST.test(url.hostname) && url.pathname === "/sorry/index") {
+    const target = parseHttps(url.searchParams.get("continue") ?? "");
+    return target && GOOGLE_HOST.test(target.hostname) ? resultQuery(target) : undefined;
+  }
+  return resultQuery(url);
 }
 
 function itemFor(tab) {
@@ -85,8 +109,8 @@ async function pool(items, limit, work) {
 // correction only when the reply is not JSON at all. Labels that are missing
 // or not in the closed set leave that tab unclassified rather than failing
 // the batch.
-async function classifyBatch({ openModel, systemPrompt, config, batch, signal, usage, onSession }) {
-  const session = await openModel({ systemPrompt, signal });
+async function classifyBatch({ openModel, systemPrompt, config, batch, signal, usage, timings, onSession }) {
+  const session = await timeOrganizationStage(timings, "modelSetupMs", () => openModel({ systemPrompt, signal }));
   onSession(session);
   try {
     let message = JSON.stringify({ tabs: batch.map((entry, index) => ({ n: index + 1, ...entry.item })) });
@@ -94,10 +118,12 @@ async function classifyBatch({ openModel, systemPrompt, config, batch, signal, u
     for (let attempt = 1; attempt <= 2; attempt++) {
       signal?.throwIfAborted();
       calls++;
-      const parsed = parseLabels(await session.complete(message));
-      if (parsed) {
-        return { calls, labels: batch.map((_, index) => canonicalLabel(config, parsed[String(index + 1)])) };
-      }
+      const text = await timeOrganizationStage(timings, "inferenceMs", () => session.complete(message));
+      const checked = await timeOrganizationStage(timings, "validationMs", async () => {
+        const parsed = parseLabels(text);
+        return parsed && batch.map((_, index) => canonicalLabel(config, parsed[String(index + 1)]));
+      });
+      if (checked) return { calls, labels: checked };
       message = `Your reply was not a JSON object. Reply with only the JSON object mapping each n to one label from the closed list, for the same tabs.`;
     }
     throw new Error("Classifier reply was not JSON after one correction");
@@ -154,10 +180,10 @@ export function createCategoryPlanner({
     const errors = [];
     const usage = {};
     if (batches.length) {
-      await timeOrganizationStage(timings, "inferenceMs", () => pool(batches, concurrency, async (batch) => {
+      await pool(batches, concurrency, async (batch) => {
         try {
           const result = await classifyBatch({
-            openModel, systemPrompt, config, batch, signal, usage,
+            openModel, systemPrompt, config, batch, signal, usage, timings,
             onSession: (session) => {
               if (model === undefined) {
                 model = session.model;
@@ -180,7 +206,7 @@ export function createCategoryPlanner({
           if (signal?.aborted) throw error;
           errors.push(error);
         }
-      }));
+      });
       await cache.save();
       signal?.throwIfAborted();
       if (errors.length === batches.length) throw errors[0];
@@ -191,8 +217,8 @@ export function createCategoryPlanner({
       warning = warning ? `${warning} ${note}` : note;
     }
 
-    const plan = assemblePlan(snapshot, eligible, outcome, config);
-    const checked = validateOrganizationPlan(snapshot, plan);
+    const checked = await timeOrganizationStage(timings, "validationMs", async () =>
+      validateOrganizationPlan(snapshot, assemblePlan(snapshot, eligible, outcome, config)));
     if (!checked.valid) throw new Error(`Assembled plan failed validation: ${checked.reason}`);
     return {
       plan: checked.plan, model: model ?? "unknown", attempts: calls, classification: counts,

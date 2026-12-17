@@ -16,18 +16,23 @@ export function classificationKey(fingerprint, item) {
 // written).
 export function createClassificationCache({ path = null, maxEntries = 20_000, now = () => Date.now() } = {}) {
   let entries = new Map();
-  let loaded = path === null;
+  let loading = path === null ? Promise.resolve() : null;
   let dirty = false;
   let saving = Promise.resolve();
 
-  async function load() {
-    if (loaded) return;
-    loaded = true;
+  // Concurrent callers share one read, so none sees a half-loaded cache.
+  function load() {
+    loading ??= read();
+    return loading;
+  }
+
+  async function read() {
     try {
       const parsed = JSON.parse(await readFile(path, "utf8"));
       if (parsed?.version === VERSION && parsed.entries && typeof parsed.entries === "object") {
         for (const [key, value] of Object.entries(parsed.entries)) {
-          if (typeof value?.label === "string" && Number.isFinite(value.at)) entries.set(key, { label: value.label, at: value.at });
+          // Entries written while the read was in flight are newer; keep them.
+          if (typeof value?.label === "string" && Number.isFinite(value.at) && !entries.has(key)) entries.set(key, { label: value.label, at: value.at });
         }
       }
     } catch {
@@ -57,8 +62,8 @@ export function createClassificationCache({ path = null, maxEntries = 20_000, no
       evict();
     },
     async clear() {
+      await load();
       entries = new Map();
-      loaded = true;
       dirty = true;
       await this.save();
     },

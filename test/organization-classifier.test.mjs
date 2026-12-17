@@ -177,6 +177,44 @@ test("search pages are classified by their query, including Google's rate-limit 
   const sorry = `https://www.google.com/sorry/index?continue=${encodeURIComponent("https://www.google.com/search?q=gridfinity+baseplate")}&q=EgQ`;
   assert.equal(searchQuery(sorry), "gridfinity baseplate");
   assert.equal(searchQuery("https://example.com/search?q=private"), undefined);
+  assert.equal(searchQuery("https://duckduckgo.com/?q=wled+segments"), "wled segments");
+  assert.equal(searchQuery("https://www.google.ca/search?q=klipper"), "klipper");
+});
+
+test("queries outside recognised search-result endpoints stay stripped", () => {
+  for (const url of [
+    "https://google.accounts.example/private?q=private-value",
+    "https://accounts.google.com/search?q=private-value",
+    "https://www.google.com/maps?q=home+address",
+    "https://www.bing.com/maps?q=home+address",
+    "https://www.google.com.evil.example/search?q=x",
+    `https://www.google.com/sorry/index?continue=${encodeURIComponent("https://evil.example/search?q=private")}`,
+    `https://www.google.com/sorry/index?continue=${encodeURIComponent("https://www.google.com/maps?q=private")}`,
+    `https://evil.example/sorry/index?continue=${encodeURIComponent("https://www.google.com/search?q=x")}`,
+  ]) assert.equal(searchQuery(url), undefined, url);
+});
+
+test("concurrent cold-cache reads wait for the persisted labels", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "cache-race-"));
+  const path = join(dir, "classification-cache.json");
+  const first = createClassificationCache({ path });
+  await first.set("a", "Dev");
+  await first.save();
+  const cold = createClassificationCache({ path });
+  assert.deepEqual(await Promise.all([cold.get("a"), cold.get("a")]), ["Dev", "Dev"]);
+});
+
+test("category mode records setup, inference and validation separately", async () => {
+  const slow = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const openModel = async () => {
+    await slow(15);
+    return { model: "test/luna", complete: async () => { await slow(15); return "{\"1\":\"Dev\"}"; }, close: async () => {} };
+  };
+  const timings = organizationTimings();
+  await createCategoryPlanner({ openModel })({ snapshot: snapshotOf([tab(1, "x", "https://x.example/")]), timings });
+  assert.ok(timings.modelSetupMs >= 10, `setup ${timings.modelSetupMs}`);
+  assert.ok(timings.inferenceMs >= 10, `inference ${timings.inferenceMs}`);
+  assert.ok(timings.validationMs > 0);
 });
 
 test("categories config validates and custom categories drop default rules that no longer apply", async () => {
