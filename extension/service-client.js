@@ -2,6 +2,7 @@ import {
   DEFAULT_SERVICE_PORT,
   ERROR_CODES,
   HEARTBEAT_INTERVAL_MS,
+  MAX_TAB_MOVES_PER_MESSAGE,
   PROTOCOL_VERSION,
   RECONNECT_ALARM_DELAY_MINUTES,
   RECONNECT_ALARM_NAME,
@@ -48,6 +49,9 @@ export function createServiceClient({
   // case. Defaults to a fixed placeholder so this module stays testable
   // without a browser or a real session id.
   getBrowserSessionId = () => "service-client-unknown-session",
+  // Manual tab moves waiting to be saved: { pending(), saved(ids) }, see
+  // tab-moves.js. Optional.
+  tabMoves,
   log = () => {},
 }) {
   let stopped = true;
@@ -153,7 +157,9 @@ export function createServiceClient({
             return;
           }
           ws.send(JSON.stringify({ type: WS_MESSAGE_TYPES.PING, protocolVersion: PROTOCOL_VERSION }));
+          sendTabMoves(); // retries unsaved moves, and sends those held for a group name
         }, heartbeatIntervalMs);
+        sendTabMoves();
         log("authenticated with the local service");
         return;
       }
@@ -166,6 +172,12 @@ export function createServiceClient({
 
       if (message?.type === WS_MESSAGE_TYPES.PONG) {
         return; // Heartbeat acknowledgment; no action needed.
+      }
+
+      if (message?.type === WS_MESSAGE_TYPES.TAB_MOVES_SAVED) {
+        if (!tabMoves || !Array.isArray(message.ids)) return;
+        tabMoves.saved(message.ids).then(sendTabMoves).catch(logTabMovesFailure);
+        return;
       }
 
       if (message?.type === WS_MESSAGE_TYPES.REQUEST) {
@@ -231,6 +243,24 @@ export function createServiceClient({
     // The close event always follows an error for the browser WebSocket
     // API, so reconnect scheduling lives there, not here.
     ws.addEventListener("error", () => {});
+  }
+
+  function logTabMovesFailure(error) {
+    log(`could not hand over tab moves: ${error instanceof Error ? error.message : String(error)}`);
+  }
+
+  // Sends the next batch of manual tab moves. Each stays with the extension
+  // until the service says it is saved, so a lost message or answer only means
+  // sending it again. Does nothing while disconnected.
+  async function sendTabMoves() {
+    if (!tabMoves || state !== "connected") return;
+    try {
+      const moves = (await tabMoves.pending()).slice(0, MAX_TAB_MOVES_PER_MESSAGE);
+      if (moves.length === 0 || state !== "connected") return;
+      socket.send(JSON.stringify({ type: WS_MESSAGE_TYPES.TAB_MOVES, protocolVersion: PROTOCOL_VERSION, moves }));
+    } catch (error) {
+      logTabMovesFailure(error);
+    }
   }
 
   // Fast path: a bounded setTimeout backoff, which only works while the
@@ -318,5 +348,5 @@ export function createServiceClient({
     return state;
   }
 
-  return { start, stop, onStorageChanged, onAlarm, getState };
+  return { start, stop, onStorageChanged, onAlarm, getState, sendTabMoves };
 }

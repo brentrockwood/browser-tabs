@@ -76,6 +76,7 @@ const SOURCE_FILES = [
   "extension/service-worker.js",
   "extension/service-client.js",
   "extension/agent-submission.js",
+  "extension/tab-moves.js",
   "extension/protocol.js",
   "extension/options.html",
   "extension/options.js",
@@ -91,6 +92,7 @@ const SOURCE_FILES = [
   "service/organization-categories.mjs",
   "service/organization-classifier.mjs",
   "service/classification-cache.mjs",
+  "service/tab-move-log.mjs",
   "service/cli.mjs",
   "service/credential.mjs",
 ];

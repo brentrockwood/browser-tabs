@@ -52,6 +52,7 @@ The service listens on `http://127.0.0.1:8743`. The extension can only reach tha
 - `service.port`, `service.pid` — written while the service runs, removed on stop
 - `categories.json` — optional category and host rule overrides for toolbar organization
 - `classification-cache.json` — category labels keyed by hashed page identity; delete it while the service is stopped to reset
+- `tab-moves.jsonl` — [manual tab moves](#manual-tab-moves), one per line
 
 `status` and `stop` find the service by probing the recorded port; `stop` asks the service to shut itself down through the authenticated `POST /control/stop`.
 
@@ -204,12 +205,36 @@ The Pi SDK uses global config/auth, with `BROWSER_TABS_AGENT_MODEL=openai/gpt-6-
 
 The Luna-backed service is active. The updated extension is built; its reload in the user browser remains unverified. See [toolbar organization](docs/toolbar-agent.md) for the contract and limits.
 
+## Manual tab moves
+
+The extension notices each tab you move to another group, out of a group, or to another window, and the service appends it to `~/.browser-tabs/tab-moves.jsonl`. Nothing uses the file yet: it does not affect labels, rules, or the model.
+
+```sh
+tail -n 5 ~/.browser-tabs/tab-moves.jsonl
+```
+
+Each line is one move, oldest first:
+
+```json
+{"id":"…","movedAt":"2026-01-05T09:30:00.000Z","browserSessionId":"…","tabId":12,"url":"https://example.com/","title":"Example","from":{"windowId":2,"groupId":7,"groupTitle":"Reading","groupColor":"green"},"to":{"windowId":2,"groupId":9,"groupTitle":"Dev","groupColor":"blue"}}
+```
+
+`groupId` is `-1`, with a null title and color, for no group. Window, tab, and group IDs only mean something within that `browserSessionId`.
+
+- A move is recorded once the tabs have been still for two seconds, so the stops along one drag count as one move. Pausing longer than that mid-drag can record an extra one.
+- Changes made by Organize or through this API are left out. The browser does not say who made a change, so moves by another extension or by the browser itself are included.
+- Moving a whole group to another window, or ungrouping it, records one move per tab. Reordering, opening, closing, and pinning tabs are not recorded, nor is moving a tab within about two seconds of opening it.
+- A move into a new group that has no name yet is written once you name the group, or after about a minute without a name.
+- While the service is stopped, the extension holds up to 2,000 moves and hands them over when it reconnects.
+- The file holds full URLs (up to 1,000 characters) and titles, is readable only by you, and has no size limit. Private windows are never recorded. To clear it, delete the file.
+
 ## Browser support
 
 | | Chrome / Chromium | Firefox |
 | --- | --- | --- |
 | Reads | Yes | Yes |
 | `browser.list_tab_groups` | Yes | `unsupported` |
+| Manual tab moves | Yes | Moves between windows only |
 | Tab creation (without a group), pin/unpin | Yes | Yes |
 | Tab-group changes, grouped tab creation | Yes | `unsupported`, `changed: false` |
 

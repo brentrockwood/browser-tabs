@@ -22,6 +22,7 @@ import { createOrganizationPlanner } from "./organization-planner.mjs";
 import { createCategoryPlanner } from "./organization-classifier.mjs";
 import { loadCategoryConfig } from "./organization-categories.mjs";
 import { createClassificationCache } from "./classification-cache.mjs";
+import { createTabMoveLog } from "./tab-move-log.mjs";
 import { getDataDir, loadOrCreateCredential } from "./credential.mjs";
 import { DEFAULT_SERVICE_PORT, PROTOCOL_VERSION } from "../extension/protocol.js";
 
@@ -178,12 +179,18 @@ async function runService() {
     process.exit(0);
   };
 
+  const saveTabMoves = createTabMoveLog({ path: join(dataDir, "tab-moves.jsonl") });
   const service = createService({
     credentialToken: token,
     port,
     host: "127.0.0.1",
     onControlStop: shutdown,
     planOrganization: await createPlanner(),
+    saveTabMoves: (moves) =>
+      saveTabMoves(moves).catch((error) => {
+        console.error(`Could not save tab moves; the extension will send them again: ${error.message}`);
+        throw error;
+      }),
   });
   const address = await service.listen();
 

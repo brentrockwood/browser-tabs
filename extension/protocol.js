@@ -25,6 +25,14 @@ export const DEFAULT_HISTORY_MAX_RESULTS = 100;
 // a full page can be determined.
 export const MAX_HISTORY_SCAN = 5_000;
 
+// Manual tab moves (extension/tab-moves.js): how many the extension holds
+// while the service is away, how many one message carries, and the longest URL
+// and title kept.
+export const MAX_TAB_MOVES_HELD = 2_000;
+export const MAX_TAB_MOVES_PER_MESSAGE = 100;
+export const MAX_TAB_MOVE_URL_LENGTH = 1_000;
+export const MAX_TAB_MOVE_TITLE_LENGTH = 200;
+
 // Conservative request-rate and response-size bounds enforced at the
 // service's HTTP boundary (service/server.mjs), independent of whatever an
 // individual browser operation itself bounds.
@@ -205,6 +213,10 @@ export const WS_MESSAGE_TYPES = Object.freeze({
   RESPONSE: "response",
   PING: "ping",
   PONG: "pong",
+  // Manual tab moves, sent by the extension and resent until the service
+  // answers with the IDs it no longer needs to hold.
+  TAB_MOVES: "tab_moves",
+  TAB_MOVES_SAVED: "tab_moves_saved",
 });
 
 export function isValidHandle(value) {
@@ -469,6 +481,35 @@ function isValidHistoryEntryRecord(value) {
     (value.lastVisitTime === null || isValidTimestamp(value.lastVisitTime)) &&
     isNonNegativeInteger(value.visitCount) &&
     isNonNegativeInteger(value.typedCount)
+  );
+}
+
+// Where a moved tab was, or went. The group title and color are null when the
+// tab was in no group.
+function isValidTabPlacement(value) {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    isValidHandle(value.windowId) &&
+    isValidMembership(value.groupId) &&
+    isNullableString(value.groupTitle) &&
+    isNullableString(value.groupColor)
+  );
+}
+
+export function isValidTabMove(value) {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    isNonEmptyString(value.id) &&
+    typeof value.movedAt === "string" &&
+    !Number.isNaN(Date.parse(value.movedAt)) &&
+    isNonEmptyString(value.browserSessionId) &&
+    isValidHandle(value.tabId) &&
+    isNullableString(value.url) &&
+    isNullableString(value.title) &&
+    isValidTabPlacement(value.from) &&
+    isValidTabPlacement(value.to)
   );
 }
 

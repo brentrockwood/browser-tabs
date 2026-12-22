@@ -6,7 +6,7 @@
 local programs <-> HTTP service <-> WebSocket <-> WebExtension <-> browser
 ```
 
-The WebExtension is the browser adapter. It owns every browser API call, session and handle checks, and the state rules for the five browser changes. The Node.js service (`service/`) owns the local boundary: authentication, protocol checks, request bounds, and validation of everything the extension sends back. The service persists only the pairing token. The popup keeps the last submission status per window in browser-session storage. The optional [toolbar organization path](toolbar-agent.md) calls a tool-free model through the Pi SDK, then applies only a validated grouping plan. Job records are bounded and memory-only.
+The WebExtension is the browser adapter. It owns every browser API call, session and handle checks, and the state rules for the five browser changes. The Node.js service (`service/`) owns the local boundary: authentication, protocol checks, request bounds, and validation of everything the extension sends back. The service persists the pairing token, the label cache, and the manual tab moves. The popup keeps the last submission status per window in browser-session storage. The optional [toolbar organization path](toolbar-agent.md) calls a tool-free model through the Pi SDK, then applies only a validated grouping plan. Job records are bounded and memory-only.
 
 The request and result contract lives in `extension/protocol.js` and is shared by both sides: the service applies the same request validators before forwarding a change, and the extension applies them again before acting.
 
@@ -39,6 +39,14 @@ The five changes share one contract:
 5. It reads the result back and reports what the browser shows.
 
 Every outcome says whether the browser changed: `false` (refused before the call), `true` (the call resolved; `incomplete` if a follow-up step or the read-back did not complete), or `null` (attempted, effect unknown). Nothing is retried, because a lost answer may hide a change that already happened.
+
+## Manual tab moves
+
+`extension/tab-moves.js` records tabs moved by hand. Browser events carry neither the old group nor who made the change, so they only schedule a comparison. After two quiet seconds the tracker compares every tab's window and group with the placements it last stored in `storage.session`, and adds the differences to a bounded list in `storage.local`.
+
+The extension sends that list over the authenticated WebSocket after each comparison, on connecting, and with each heartbeat. `service/tab-move-log.mjs` appends the moves to `tab-moves.jsonl` in the data directory, and the service then answers with their IDs. Only then does the extension forget them. A lost message or answer means they are sent again, and the service skips IDs already in the file.
+
+The dispatcher runs the extension's own grouping changes inside the tracker. It first records any manual move still waiting, then accepts the changed tabs' new placements without recording them. A manual move of the same tab during that one call is absorbed with it. Tracking failures are logged and never affect the change.
 
 ## Toolbar organization pipeline
 

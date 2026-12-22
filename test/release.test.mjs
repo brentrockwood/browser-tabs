@@ -108,7 +108,7 @@ test("the source archive includes only service and extension runtime source plus
     assert.ok(names.includes(`${prefix}extension/protocol.js`));
     assert.ok(names.includes(`${prefix}package.json`));
     assert.ok(names.includes(`${prefix}service/credential.mjs`));
-    for (const file of ["service/pi-model.mjs", "service/organization-plan.mjs", "service/organization-planner.mjs", "service/organization-executor.mjs", "service/organization-jobs.mjs", "service/organization-timing.mjs", "service/organization-categories.mjs", "service/organization-classifier.mjs", "service/classification-cache.mjs", "extension/agent-submission.js", "extension/popup.html", "extension/popup.js", "docs/toolbar-agent.md", "docs/api.html"]) {
+    for (const file of ["service/pi-model.mjs", "service/organization-plan.mjs", "service/organization-planner.mjs", "service/organization-executor.mjs", "service/organization-jobs.mjs", "service/organization-timing.mjs", "service/organization-categories.mjs", "service/organization-classifier.mjs", "service/classification-cache.mjs", "service/tab-move-log.mjs", "extension/agent-submission.js", "extension/tab-moves.js", "extension/popup.html", "extension/popup.js", "docs/toolbar-agent.md", "docs/api.html"]) {
       assert.ok(names.includes(`${prefix}${file}`), `${file} must ship`);
     }
     assert.ok(names.includes(`${prefix}docs/architecture.md`));

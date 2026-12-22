@@ -29,6 +29,7 @@ import {
 } from "./protocol.js";
 import { createServiceClient } from "./service-client.js";
 import { createAgentSubmission } from "./agent-submission.js";
+import { createTabMoveTracker } from "./tab-moves.js";
 
 const browserApi = globalThis.browser ?? globalThis.chrome;
 
@@ -86,6 +87,16 @@ let browserSessionId = null;
 const sessionReady = getOrCreateSessionId().then((id) => {
   browserSessionId = id;
 });
+
+// Absent where the browser gives no extension storage (the unit-test mocks).
+const tabMoveTracker =
+  browserApi.storage?.local && browserApi.storage.session
+    ? createTabMoveTracker({
+        browserApi,
+        getBrowserSessionId: async () => { await sessionReady; return browserSessionId; },
+        log: (message) => console.warn(message),
+      })
+    : null;
 
 function envelope(sourceOperation, status) {
   return captureEnvelope(browserSessionId, sourceOperation, status);
@@ -846,11 +857,15 @@ export async function routeMessage(message) {
 // alongside `method`, which is not a request field and is dropped here.
 export async function routeServiceMessage(message) {
   const { method, ...params } = message ?? {};
-  if (method === "browser.create_tab") return createTab(params);
+  // Changes that can alter a tab's group run inside the move tracker, which
+  // keeps them out of the manual moves it records.
+  const ownChange = (change) =>
+    tabMoveTracker ? tabMoveTracker.duringOwnChange(Array.isArray(params.tabIds) ? params.tabIds : [], change) : change();
+  if (method === "browser.create_tab") return ownChange(() => createTab(params));
   if (method === "browser.set_tab_pinned") return setTabPinned(params);
-  if (method === "browser.create_tab_group") return createTabGroup(params);
+  if (method === "browser.create_tab_group") return ownChange(() => createTabGroup(params));
   if (method === "browser.update_tab_group") return updateTabGroup(params);
-  if (method === "browser.move_tabs") return moveTabs(params);
+  if (method === "browser.move_tabs") return ownChange(() => moveTabs(params));
   return routeMessage(message);
 }
 
@@ -883,8 +898,10 @@ if (browserApi.storage?.local) {
     // envelope instead of a second, unrelated validation failure masking
     // the original error.
     getBrowserSessionId: () => browserSessionId,
+    tabMoves: tabMoveTracker,
   });
   serviceClient.start();
+  tabMoveTracker?.start(() => serviceClient.sendTabMoves());
   browserApi.storage.onChanged?.addListener((changes, areaName) =>
     serviceClient.onStorageChanged(changes, areaName),
   );
