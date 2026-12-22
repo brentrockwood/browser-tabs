@@ -11,8 +11,9 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 
-import { DEFAULT_SERVICE_PORT, PROTOCOL_VERSION } from "../../extension/protocol.js";
+import { DEFAULT_SERVICE_PORT } from "../../extension/protocol.js";
 import { createService } from "../../service/server.mjs";
+import { createTabMoveLog } from "../../service/tab-move-log.mjs";
 import {
   connectCdp, createAndWaitForTab, evaluate, findChromeExecutable,
   findExtensionServiceWorker, findPageTarget, launchChrome, stageExtension,
@@ -48,8 +49,9 @@ async function main() {
   let finishDispatch;
   let successfulFixture;
   const dispatchGate = new Promise((resolve) => { finishDispatch = resolve; });
+  const movesPath = join(workDir, "tab-moves.jsonl");
   const service = createService({
-    credentialToken: token, host: "127.0.0.1", port: 0,
+    credentialToken: token, host: "127.0.0.1", port: 0, saveTabMoves: createTabMoveLog({ path: movesPath }),
     planOrganization: async ({ snapshot, preferences, onSelection }) => {
       dispatches.push({ snapshot, preferences });
       onSelection(expected);
@@ -248,12 +250,8 @@ async function main() {
     // Manual tab moves. Calling the browser directly, not through the service,
     // is what a person's drag looks like to the extension.
     const listMoves = async () => {
-      const response = await fetch(`http://127.0.0.1:${port}/api/browser.list_tab_moves`, {
-        headers: { Authorization: `Bearer ${token}`, "X-Protocol-Version": String(PROTOCOL_VERSION) },
-      });
-      const { result } = await response.json();
-      assert.equal(result?.status, "ok");
-      return result.moves.reverse();
+      const text = await readFile(movesPath, "utf8").catch(() => "");
+      return text.split("\n").filter(Boolean).map((line) => JSON.parse(line));
     };
     const settled = () => delay(3000); // past the tracker's two-second quiet period
     const summary = (moves) => moves.map(({ tabId, from, to }) => [tabId, from.groupTitle, to.groupTitle, from.windowId === to.windowId]);

@@ -54,6 +54,7 @@ const COPIED_FILES = [
   "service/organization-categories.mjs",
   "service/organization-classifier.mjs",
   "service/classification-cache.mjs",
+  "service/tab-move-log.mjs",
   "service/cli.mjs",
   "service/credential.mjs",
   "docs/architecture.md",

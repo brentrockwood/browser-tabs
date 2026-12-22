@@ -725,25 +725,6 @@ test("GET /api/browser.query_history forwards startTime/endTime/maxResults/curso
   });
 });
 
-test("GET /api/browser.list_tab_moves forwards its paging parameters and returns the moves", async () => {
-  await withService({}, async (_service, port) => {
-    const ws = await openAuthenticated(port);
-    const result = { ...envelope("browser.list_tab_moves"), moves: [], returnedCount: 0, totalCount: 0, truncated: false, nextCursor: null };
-    const seen = autoRespond(ws, result);
-    const { status, json } = await httpRequest({
-      port,
-      path: "/api/browser.list_tab_moves?maxResults=5&cursor=20",
-      headers: { authorization: `Bearer ${TOKEN}` },
-    });
-    assert.equal(status, 200);
-    assert.deepEqual(json.result, result);
-    assert.deepEqual(seen.map(({ method, params }) => ({ method, params })), [
-      { method: "browser.list_tab_moves", params: { maxResults: 5, cursor: 20 } },
-    ]);
-    ws.close();
-  });
-});
-
 test("GET /api/browser.query_history treats an empty numeric query value as malformed, never as 0", async () => {
   await withService({}, async (_service, port) => {
     const ws = await openAuthenticated(port);
@@ -792,7 +773,7 @@ test("GET /api/browser.list_tabs treats an empty windowId query value as malform
   });
 });
 
-test("the public browser API is exactly the documented reads and mutations; removed routes are not found and never forwarded", async () => {
+test("the public browser API is exactly the five reads and three mutations; removed routes are not found and never forwarded", async () => {
   await withService({}, async (_service, port) => {
     const ws = await openAuthenticated(port);
     const seen = autoRespond(ws);

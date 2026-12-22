@@ -1,8 +1,10 @@
-import { MAX_TAB_MOVES_STORED, MAX_TAB_MOVE_TITLE_LENGTH, MAX_TAB_MOVE_URL_LENGTH, TAB_GROUP_ID_NONE, tabGroupMembership } from "./protocol.js";
+import { MAX_TAB_MOVES_HELD, MAX_TAB_MOVE_TITLE_LENGTH, MAX_TAB_MOVE_URL_LENGTH, TAB_GROUP_ID_NONE, tabGroupMembership } from "./protocol.js";
 
 const PLACEMENTS_KEY = "tabPlacements";
 const MOVES_KEY = "tabMoves";
 const DEFAULT_SETTLE_MS = 2000;
+// How long a move into an unnamed group is held back for the group to be named.
+const GROUP_NAME_WAIT_MS = 60_000;
 
 // Records tabs moved between groups or windows by hand. Browser events say
 // neither where a tab came from nor who moved it, and a single drag can pass
@@ -17,13 +19,15 @@ const DEFAULT_SETTLE_MS = 2000;
 // apart from a manual one.
 //
 // Placements live in storage.session: like tab IDs they mean nothing after a
-// browser restart, but they must survive service-worker eviction. Moves live
-// in storage.local, oldest dropped first.
+// browser restart, but they must survive service-worker eviction. Moves wait in
+// storage.local, oldest dropped first, until the service has saved them (see
+// sendTabMoves in service-client.js).
 export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs = DEFAULT_SETTLE_MS, log = () => {} }) {
   const { local, session } = browserApi.storage;
   let timer = null;
   let ownChanges = 0;
   let manualMovesRecorded;
+  let onRecorded = () => {};
   let queue = Promise.resolve();
 
   // Every read-modify-write of placements or moves runs one at a time.
@@ -79,7 +83,8 @@ export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs
         // A tab seen for the first time was opened, not moved.
         if (!from || (from.windowId === to.windowId && from.groupId === to.groupId)) continue;
         moved.push({
-          movedAt: Date.now(),
+          id: crypto.randomUUID(),
+          movedAt: new Date().toISOString(),
           browserSessionId,
           tabId: tab.id,
           url: tab.url?.slice(0, MAX_TAB_MOVE_URL_LENGTH) ?? null,
@@ -89,7 +94,7 @@ export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs
         });
       }
       // A new group is usually named after the tab is already in it, so the
-      // first name a group gets is added to the moves that went into it.
+      // first name a group gets is added to the moves into it still held here.
       const named = (groupId) => known.groups[groupId]?.title === "" && placements.groups[groupId]?.title;
       const anyNamed = Object.keys(placements.groups).some(named);
       if (moved.length > 0 || anyNamed) {
@@ -98,7 +103,7 @@ export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs
             ? { ...move, to: { ...move.to, groupTitle: placements.groups[move.to.groupId].title } }
             : move,
         );
-        await local.set({ [MOVES_KEY]: [...earlier, ...moved].slice(-MAX_TAB_MOVES_STORED) });
+        await local.set({ [MOVES_KEY]: [...earlier, ...moved].slice(-MAX_TAB_MOVES_HELD) });
       }
     }
     await session.set({ [PLACEMENTS_KEY]: placements });
@@ -120,7 +125,7 @@ export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (ownChanges > 0) schedule();
-      else enqueue(recordMoves).catch(logFailure);
+      else enqueue(recordMoves).then(onRecorded).catch(logFailure);
     }, settleMs);
   }
 
@@ -142,8 +147,9 @@ export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs
   }
 
   // Must be called while the worker's script first runs, so that these events
-  // can wake a terminated worker.
-  function start() {
+  // can wake a terminated worker. `recorded` runs after each comparison.
+  function start(recorded) {
+    onRecorded = recorded;
     browserApi.tabs.onCreated?.addListener(schedule);
     browserApi.tabs.onAttached?.addListener(schedule);
     browserApi.tabs.onUpdated?.addListener((_tabId, changes) => {
@@ -153,5 +159,20 @@ export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs
     schedule();
   }
 
-  return { start, duringOwnChange, list: () => enqueue(readMoves) };
+  // The held moves that are ready to be saved, oldest first.
+  function pending() {
+    return enqueue(async () =>
+      (await readMoves()).filter((move) => move.to.groupTitle !== "" || Date.now() - Date.parse(move.movedAt) >= GROUP_NAME_WAIT_MS),
+    );
+  }
+
+  // Forgets moves the service has saved.
+  function saved(ids) {
+    return enqueue(async () => {
+      const done = new Set(ids);
+      await local.set({ [MOVES_KEY]: (await readMoves()).filter((move) => !done.has(move.id)) });
+    });
+  }
+
+  return { start, duringOwnChange, pending, saved };
 }

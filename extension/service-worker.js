@@ -1,11 +1,9 @@
 import {
   DEFAULT_HISTORY_MAX_RESULTS,
-  DEFAULT_TAB_MOVES_RETURNED,
   ERROR_CODES,
   MAX_HISTORY_RESULTS,
   MAX_HISTORY_SCAN,
   MAX_TAB_GROUPS_RETURNED,
-  MAX_TAB_MOVES_RETURNED,
   MAX_TABS_RETURNED,
   MAX_TEXT_CHARACTERS,
   MAX_WINDOWS_RETURNED,
@@ -99,7 +97,6 @@ const tabMoveTracker =
         log: (message) => console.warn(message),
       })
     : null;
-tabMoveTracker?.start();
 
 function envelope(sourceOperation, status) {
   return captureEnvelope(browserSessionId, sourceOperation, status);
@@ -436,38 +433,6 @@ export async function queryHistory({ startTime, endTime, maxResults, cursor } = 
     };
   } catch (error) {
     return errorResult(op, ERROR_CODES.HISTORY_QUERY_FAILED, errMsg(error));
-  }
-}
-
-// Tabs moved between groups or windows by hand, newest first (see
-// extension/tab-moves.js). `cursor` is an offset into that list. Moves outlive
-// a browser restart, so no session is required: each carries its own.
-export async function listTabMoves({ maxResults = DEFAULT_TAB_MOVES_RETURNED, cursor = 0 } = {}) {
-  await sessionReady;
-  const op = "browser.list_tab_moves";
-  if (!tabMoveTracker) {
-    return { ...envelope(op, "unsupported"), code: ERROR_CODES.UNSUPPORTED_FEATURE, detail: "extension storage is not available in this browser" };
-  }
-  if (!Number.isSafeInteger(maxResults) || maxResults < 1 || maxResults > MAX_TAB_MOVES_RETURNED) {
-    return errorResult(op, ERROR_CODES.INVALID_PARAMS, `maxResults must be an integer between 1 and ${MAX_TAB_MOVES_RETURNED}`);
-  }
-  if (!isValidHandle(cursor)) {
-    return errorResult(op, ERROR_CODES.INVALID_PARAMS, "cursor must be a non-negative safe integer offset");
-  }
-  try {
-    const all = (await tabMoveTracker.list()).reverse();
-    const moves = all.slice(cursor, cursor + maxResults);
-    const truncated = all.length > cursor + maxResults;
-    return {
-      ...envelope(op, "ok"),
-      moves,
-      returnedCount: moves.length,
-      totalCount: all.length,
-      truncated,
-      nextCursor: truncated ? cursor + maxResults : null,
-    };
-  } catch (error) {
-    return errorResult(op, ERROR_CODES.LISTING_FAILED, errMsg(error));
   }
 }
 
@@ -875,8 +840,6 @@ export async function routeMessage(message) {
         maxResults: message.maxResults,
         cursor: message.cursor,
       });
-    case "browser.list_tab_moves":
-      return listTabMoves({ maxResults: message.maxResults, cursor: message.cursor });
     default:
       return errorResult(
         typeof message?.method === "string" ? message.method : "unknown",
@@ -935,8 +898,10 @@ if (browserApi.storage?.local) {
     // envelope instead of a second, unrelated validation failure masking
     // the original error.
     getBrowserSessionId: () => browserSessionId,
+    tabMoves: tabMoveTracker,
   });
   serviceClient.start();
+  tabMoveTracker?.start(() => serviceClient.sendTabMoves());
   browserApi.storage.onChanged?.addListener((changes, areaName) =>
     serviceClient.onStorageChanged(changes, areaName),
   );

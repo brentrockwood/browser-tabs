@@ -27,9 +27,9 @@ The main test files:
 | File | Covers |
 | --- | --- |
 | `test/protocol.test.mjs` | normalizers, envelopes, read-result validation |
-| `test/service-worker.test.mjs` | the reads, sessions, and popup-only organization messaging |
+| `test/service-worker.test.mjs` | the five reads, sessions, and popup-only organization messaging |
 | `test/tab-group-mutations.test.mjs` | change requests and results, and the extension's three changes against a stateful mock browser |
-| `test/tab-moves.test.mjs` | manual tab-move capture against a mock browser that fires tab events |
+| `test/tab-moves.test.mjs` | manual tab-move capture against a mock browser that fires tab events, the hand-over to the service, and the move file |
 | `test/bridge.test.mjs` | the service/extension transport, read routes, bounds, the exact route surface |
 | `test/tab-mutations.test.mjs` | create/pin validation, authenticated-only dispatch, state checks, and partial outcomes against a mock browser |
 | `test/mutation-routes.test.mjs` | the five change routes over HTTP: auth, body bounds, forwarding, `changed` on every response |
@@ -76,7 +76,7 @@ FIREFOX_PATH=/path/to/firefox GECKODRIVER_PATH=/path/to/geckodriver npm run test
 
 The bridge smoke runs the real service and extension: reads, group changes and refusals checked against the browser's own tabs and groups, survival past the service-worker idle window, recovery after a service restart and a browser restart, and session rotation. It takes several minutes because it waits out the idle window and the reconnect alarm on purpose. The new create/pin methods have mock-browser and HTTP tests; live-browser coverage is not yet included. The Firefox smoke installs the built package, checks the reads, and checks that all three group changes answer `unsupported` with `changed: false`.
 
-The popup smoke (`npm run test:smoke:popup`) uses service-owned jobs with a fake planner in an isolated Chrome for Testing profile. It checks a visible fallback warning, survival after closing the popup, a stale-snapshot stop, and persisted status. A second job creates a group and adds to an existing group, checking pins, existing memberships, leftovers, and conservation of every tab against the browser. It also confirms uncertain-status recovery requires a native dialog and sends no replacement request. It then moves tabs between groups and windows directly and checks that `browser.list_tab_moves` reports those moves and none of the job's own. It makes no model calls and changes only its disposable profile. The Luna-backed service is now active. The updated extension is built; its reload in the user browser remains unverified.
+The popup smoke (`npm run test:smoke:popup`) uses service-owned jobs with a fake planner in an isolated Chrome for Testing profile. It checks a visible fallback warning, survival after closing the popup, a stale-snapshot stop, and persisted status. A second job creates a group and adds to an existing group, checking pins, existing memberships, leftovers, and conservation of every tab against the browser. It also confirms uncertain-status recovery requires a native dialog and sends no replacement request. It then moves tabs between groups and windows directly and checks that the move file holds those moves and none of the job's own. It makes no model calls and changes only its disposable profile. The Luna-backed service is now active. The updated extension is built; its reload in the user browser remains unverified.
 
 Set `SMOKE_HEADLESS=false` for a headed run. The Chromium scripts also accept `CHROMIUM_PATH`. Each script ends with `SMOKE_PASS`, `SMOKE_FAIL` (a product assertion failed), or `SMOKE_BLOCKED` (the environment could not run it).
 

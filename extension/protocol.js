@@ -25,12 +25,11 @@ export const DEFAULT_HISTORY_MAX_RESULTS = 100;
 // a full page can be determined.
 export const MAX_HISTORY_SCAN = 5_000;
 
-// Manual tab moves the extension keeps (extension/tab-moves.js), and how many
-// one `browser.list_tab_moves` page returns. The URL and title limits keep a
-// full page well inside MAX_RESPONSE_BYTES.
-export const MAX_TAB_MOVES_STORED = 2_000;
-export const MAX_TAB_MOVES_RETURNED = 500;
-export const DEFAULT_TAB_MOVES_RETURNED = 100;
+// Manual tab moves (extension/tab-moves.js): how many the extension holds
+// while the service is away, how many one message carries, and the longest URL
+// and title kept.
+export const MAX_TAB_MOVES_HELD = 2_000;
+export const MAX_TAB_MOVES_PER_MESSAGE = 100;
 export const MAX_TAB_MOVE_URL_LENGTH = 1_000;
 export const MAX_TAB_MOVE_TITLE_LENGTH = 200;
 
@@ -68,8 +67,7 @@ export const MAX_WS_MESSAGE_BYTES = 8 * 1024 * 1024;
 // (`browser.create_tab_group`, `browser.update_tab_group`,
 // `browser.move_tabs`). Earlier versions carried preview/approval actions and
 // other methods that no longer exist, so the handshake refuses any older
-// extension outright. It also supports additive create-tab and pin mutations,
-// and the additive `browser.list_tab_moves` read.
+// extension outright. It also supports additive create-tab and pin mutations.
 export const PROTOCOL_VERSION = 7;
 
 // The most tabs one mutation request may name. Bounds the request body, the
@@ -215,6 +213,10 @@ export const WS_MESSAGE_TYPES = Object.freeze({
   RESPONSE: "response",
   PING: "ping",
   PONG: "pong",
+  // Manual tab moves, sent by the extension and resent until the service
+  // answers with the IDs it no longer needs to hold.
+  TAB_MOVES: "tab_moves",
+  TAB_MOVES_SAVED: "tab_moves_saved",
 });
 
 export function isValidHandle(value) {
@@ -495,11 +497,13 @@ function isValidTabPlacement(value) {
   );
 }
 
-function isValidTabMoveRecord(value) {
+export function isValidTabMove(value) {
   return (
     value !== null &&
     typeof value === "object" &&
-    isValidTimestamp(value.movedAt) &&
+    isNonEmptyString(value.id) &&
+    typeof value.movedAt === "string" &&
+    !Number.isNaN(Date.parse(value.movedAt)) &&
     isNonEmptyString(value.browserSessionId) &&
     isValidHandle(value.tabId) &&
     isNullableString(value.url) &&
@@ -583,15 +587,6 @@ const OK_SHAPE_VALIDATORS = {
     }
     return result.returnedCount === result.entries.length;
   },
-
-  "browser.list_tab_moves": (result) =>
-    isValidRecordList(result.moves, isValidTabMoveRecord) &&
-    isNonNegativeInteger(result.returnedCount) &&
-    isNonNegativeInteger(result.totalCount) &&
-    result.returnedCount === result.moves.length &&
-    result.totalCount >= result.returnedCount &&
-    typeof result.truncated === "boolean" &&
-    (result.nextCursor === null || isValidHandle(result.nextCursor)),
 
   // A fully observed new group: `group` and every entry of `tabs` (in the
   // order requested) are the browser's own answers after the mutation, not an

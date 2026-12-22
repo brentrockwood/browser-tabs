@@ -1,11 +1,19 @@
-// Manual tab-move capture: extension/tab-moves.js through the real worker
-// module, against a stateful mock browser that fires tab events.
+// Manual tab moves: capture (extension/tab-moves.js) through the real worker
+// module, against a stateful mock browser that fires tab events; then the
+// hand-over to the service and the file it writes.
 import assert from "node:assert/strict";
+import { appendFile, mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { WebSocket } from "ws";
 
-import { MAX_TAB_MOVES_STORED, validateMethodResult } from "../extension/protocol.js";
+import { MAX_TAB_MOVES_HELD, MAX_TAB_MOVES_PER_MESSAGE, isValidTabMove } from "../extension/protocol.js";
+import { createServiceClient } from "../extension/service-client.js";
+import { createTabMoveTracker } from "../extension/tab-moves.js";
+import { createService } from "../service/server.mjs";
+import { createTabMoveLog } from "../service/tab-move-log.mjs";
 
-const LIST = "browser.list_tab_moves";
 const SETTLE_MS = 2000;
 
 function event() {
@@ -83,10 +91,11 @@ async function loadWorker(t, browser) {
   const worker = await import(`../extension/service-worker.js?moves=${caseId}`);
   const settle = async () => {
     t.mock.timers.tick(SETTLE_MS);
-    await worker.listTabMoves(); // waits for the comparison the timer started
+    // Lets the comparison the timer started run to completion.
+    for (let i = 0; i < 20; i += 1) await new Promise((resolve) => setImmediate(resolve));
   };
   await settle(); // learns the starting placements
-  return { worker, settle, moves: async () => (await worker.listTabMoves({ maxResults: 500 })).moves };
+  return { worker, settle, moves: async () => browser.api.storage.local.data.tabMoves ?? [] };
 }
 
 function moveTest(name, fn, options) {
@@ -103,8 +112,8 @@ moveTest("a tab moved between groups is recorded once, with where it was and wen
   await settle();
   const [move, ...rest] = await moves();
   assert.deepEqual(rest, []);
-  const { movedAt, browserSessionId, ...detail } = move;
-  assert.equal(typeof movedAt, "number");
+  assert.equal(isValidTabMove(move), true);
+  const { id, movedAt, browserSessionId, ...detail } = move;
   assert.equal(browserSessionId, (await worker.listWindows()).browserSessionId);
   assert.deepEqual(detail, {
     tabId: 1,
@@ -206,22 +215,18 @@ moveTest("a browser restart keeps recorded moves and starts from fresh placement
   assert.deepEqual((await restarted.moves()).map((move) => move.tabId), [1]);
 });
 
-moveTest("the log is bounded and paged newest first", async ({ browser, worker, settle }) => {
-  const place = { windowId: 1, groupId: -1, groupTitle: null, groupColor: null };
-  browser.api.storage.local.data.tabMoves = Array.from({ length: MAX_TAB_MOVES_STORED }, (_, i) => ({
-    movedAt: i, browserSessionId: "old", tabId: i, url: null, title: null, from: place, to: { ...place, windowId: 2 },
-  }));
+const PLACE = { windowId: 1, groupId: -1, groupTitle: null, groupColor: null };
+const makeMove = (id, extra = {}) => ({
+  id, movedAt: "2026-01-01T00:00:00.000Z", browserSessionId: "s", tabId: 1, url: "https://example.com/", title: "t", from: PLACE, to: { ...PLACE, windowId: 2 }, ...extra,
+});
+
+moveTest("the oldest moves are dropped when too many are waiting", async ({ browser, settle, moves }) => {
+  browser.api.storage.local.data.tabMoves = Array.from({ length: MAX_TAB_MOVES_HELD }, (_, i) => makeMove(`old-${i}`));
   browser.setWindow(4, 1);
   await settle();
-  const first = await worker.listTabMoves({ maxResults: 2 });
-  assert.equal(validateMethodResult(LIST, first).valid, true);
-  assert.equal(first.totalCount, MAX_TAB_MOVES_STORED);
-  assert.deepEqual([first.moves[0].tabId, first.moves[1].tabId, first.nextCursor], [4, MAX_TAB_MOVES_STORED - 1, 2]);
-  const last = await worker.listTabMoves({ maxResults: 500, cursor: MAX_TAB_MOVES_STORED - 1 });
-  assert.deepEqual([last.moves[0].movedAt, last.truncated, last.nextCursor], [1, false, null], "the oldest move was dropped");
-  for (const bad of [{ maxResults: 0 }, { maxResults: 501 }, { maxResults: NaN }, { cursor: -1 }, { cursor: NaN }]) {
-    assert.equal((await worker.listTabMoves(bad)).code, "invalid_params", JSON.stringify(bad));
-  }
+  const held = await moves();
+  assert.equal(held.length, MAX_TAB_MOVES_HELD);
+  assert.deepEqual([held[0].id, held.at(-1).tabId], ["old-1", 4]);
 });
 
 moveTest("window moves are recorded in a browser without tab groups", async ({ browser, settle, moves }) => {
@@ -239,16 +244,112 @@ moveTest("a tracking failure is logged and never affects a change", async ({ t, 
   assert.match(warn.mock.calls[0].arguments[0], /storage unavailable/);
 });
 
-test("validateMethodResult checks each recorded move", () => {
-  const place = { windowId: 1, groupId: -1, groupTitle: null, groupColor: null };
-  const move = { movedAt: 1, browserSessionId: "s", tabId: 1, url: "u", title: "t", from: place, to: { ...place, windowId: 2 } };
-  const result = (moves, extra = {}) => ({
-    schemaVersion: 1, browserSessionId: "s", sourceOperation: LIST, capturedAt: 1, status: "ok",
-    moves, returnedCount: moves.length, totalCount: moves.length, truncated: false, nextCursor: null, ...extra,
-  });
-  assert.equal(validateMethodResult(LIST, result([move])).valid, true);
-  for (const bad of [{ ...move, movedAt: "1" }, { ...move, to: null }, { ...move, from: { ...place, groupId: -2 } }, null]) {
-    assert.equal(validateMethodResult(LIST, result([bad])).valid, false);
+test("a move is ready once its group is named, or a minute later, and is forgotten once saved", async () => {
+  const unnamed = { ...PLACE, groupId: 5, groupTitle: "", groupColor: "grey" };
+  const now = new Date().toISOString();
+  const { api } = mockBrowser();
+  api.storage.local.data.tabMoves = [makeMove("late", { to: unnamed }), makeMove("wait", { movedAt: now, to: unnamed }), makeMove("ready", { movedAt: now })];
+  const tracker = createTabMoveTracker({ browserApi: api, getBrowserSessionId: async () => "s" });
+  assert.deepEqual((await tracker.pending()).map((move) => move.id), ["late", "ready"]);
+  await tracker.saved(["late", "ready"]);
+  assert.deepEqual(api.storage.local.data.tabMoves.map((move) => move.id), ["wait"]);
+});
+
+test("isValidTabMove refuses malformed moves", () => {
+  assert.equal(isValidTabMove(makeMove("a")), true);
+  for (const bad of [null, makeMove(""), makeMove("a", { movedAt: "soon" }), makeMove("a", { to: null }), makeMove("a", { from: { ...PLACE, groupId: -2 } })]) {
+    assert.equal(isValidTabMove(bad), false, JSON.stringify(bad));
   }
-  assert.equal(validateMethodResult(LIST, result([move], { returnedCount: 0 })).valid, false);
+});
+
+async function withLog(fn) {
+  const dir = await mkdtemp(join(tmpdir(), "browser-tabs-moves-"));
+  const path = join(dir, "data", "tab-moves.jsonl");
+  const ids = async () => (await readFile(path, "utf8")).split("\n").slice(0, -1).map((line) => JSON.parse(line).id);
+  try {
+    await fn({ path, ids });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+test("the move file is private, appended to, and never repeats a move, also after a restart", async () => {
+  await withLog(async ({ path, ids }) => {
+    const save = createTabMoveLog({ path });
+    await Promise.all([save([makeMove("a"), makeMove("b")]), save([makeMove("b"), makeMove("c")])]);
+    assert.equal((await stat(path)).mode & 0o777, 0o600);
+    await createTabMoveLog({ path })([makeMove("c"), makeMove("d")]);
+    assert.deepEqual(await ids(), ["a", "b", "c", "d"]);
+  });
+});
+
+test("a line cut short by a crash does not damage the next move", async () => {
+  await withLog(async ({ path }) => {
+    await createTabMoveLog({ path })([makeMove("a")]);
+    await appendFile(path, '{"id":"b","mov');
+    await createTabMoveLog({ path })([makeMove("b")]);
+    const lines = (await readFile(path, "utf8")).split("\n");
+    assert.deepEqual([lines.length, JSON.parse(lines[2]).id], [4, "b"]);
+  });
+});
+
+// The real client and service over a real socket, with `held` standing in for
+// the extension's storage.
+async function handOver({ held, saveTabMoves }, fn) {
+  const service = createService({ credentialToken: "t".repeat(64), saveTabMoves });
+  const { port } = await service.listen();
+  const client = createServiceClient({
+    storage: { get: async () => ({ serviceToken: "t".repeat(64) }) },
+    routeMessage: async () => ({}),
+    WebSocketImpl: class extends WebSocket {
+      constructor(url) {
+        super(url, { origin: "chrome-extension://test" });
+      }
+    },
+    serviceUrl: `ws://127.0.0.1:${port}/extension`,
+    heartbeatIntervalMs: 20,
+    tabMoves: {
+      pending: async () => [...held],
+      saved: async (ids) => void held.splice(0, held.length, ...held.filter((move) => !ids.includes(move.id))),
+    },
+  });
+  const drained = async () => {
+    for (let i = 0; held.length > 0; i += 1) {
+      assert.ok(i < 200, "the moves were never handed over");
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+  };
+  try {
+    client.start();
+    await fn({ drained });
+  } finally {
+    client.stop();
+    await service.close();
+  }
+}
+
+test("held moves reach the file in order on connecting, across several messages, without malformed ones", async () => {
+  await withLog(async ({ path, ids }) => {
+    const held = Array.from({ length: MAX_TAB_MOVES_PER_MESSAGE + 5 }, (_, i) => makeMove(`m${i}`));
+    const expected = held.map((move) => move.id).filter((id) => id !== "m3");
+    held[3].to = null;
+    await handOver({ held, saveTabMoves: createTabMoveLog({ path }) }, async ({ drained }) => {
+      await drained();
+      assert.deepEqual(await ids(), expected);
+    });
+  });
+});
+
+test("a move stays with the extension until the service has really saved it", async () => {
+  const held = [makeMove("a")];
+  let attempts = 0;
+  const saveTabMoves = async () => {
+    attempts += 1;
+    assert.equal(held.length, 1);
+    if (attempts < 3) throw new Error("disk full");
+  };
+  await handOver({ held, saveTabMoves }, async ({ drained }) => {
+    await drained();
+    assert.equal(attempts, 3);
+  });
 });

@@ -8,6 +8,7 @@ import {
   HEARTBEAT_GRACE_MS,
   HEARTBEAT_INTERVAL_MS,
   MAX_RESPONSE_BYTES,
+  MAX_TAB_MOVES_PER_MESSAGE,
   MAX_WS_MESSAGE_BYTES,
   PROTOCOL_VERSION,
   RATE_LIMIT_MAX_REQUESTS,
@@ -16,6 +17,7 @@ import {
   WS_MESSAGE_TYPES,
   isValidHandle,
   isValidSessionId,
+  isValidTabMove,
   normalizeCreateTabGroupRequest,
   normalizeCreateTabRequest,
   normalizeSetTabPinnedRequest,
@@ -78,10 +80,6 @@ const API_ROUTES = new Map([
       maxResults: numberParam(url, "maxResults"),
       cursor: numberParam(url, "cursor"),
     }),
-  ],
-  [
-    "browser.list_tab_moves",
-    (url) => ({ maxResults: numberParam(url, "maxResults"), cursor: numberParam(url, "cursor") }),
   ],
 ]);
 
@@ -253,6 +251,8 @@ export function createService({
   // signaling a PID that might have been reused by an unrelated process.
   onControlStop = async () => {},
   planOrganization,
+  // Saves manual tab moves sent by the extension; rejects if it could not.
+  saveTabMoves,
   log = () => {},
 }) {
   const startedAt = Date.now();
@@ -421,6 +421,22 @@ export function createService({
       if (!(error.code in ERROR_STATUS)) body.error.detail = error.message;
       respondJson(res, status, body);
     }
+  }
+
+  // Answers only once the moves are saved; without an answer the extension
+  // keeps them and sends them again. A malformed move could never be saved, so
+  // it is dropped rather than resent forever.
+  async function handleTabMoves(ws, moves) {
+    if (!saveTabMoves || !Array.isArray(moves) || moves.length > MAX_TAB_MOVES_PER_MESSAGE) return;
+    const valid = moves.filter(isValidTabMove);
+    if (valid.length < moves.length) log(`dropped ${moves.length - valid.length} malformed tab moves`);
+    try {
+      await saveTabMoves(valid);
+    } catch (error) {
+      log(`could not save tab moves: ${error instanceof Error ? error.message : String(error)}`);
+      return;
+    }
+    ws.send(JSON.stringify({ type: WS_MESSAGE_TYPES.TAB_MOVES_SAVED, protocolVersion: PROTOCOL_VERSION, ids: moves.map((move) => move?.id) }));
   }
 
   // Reads a request body up to `maxBytes`, rejecting explicitly (never
@@ -854,6 +870,11 @@ export function createService({
 
         if (message?.type === WS_MESSAGE_TYPES.PING) {
           ws.send(JSON.stringify({ type: WS_MESSAGE_TYPES.PONG, protocolVersion: PROTOCOL_VERSION }));
+          return;
+        }
+
+        if (message?.type === WS_MESSAGE_TYPES.TAB_MOVES) {
+          handleTabMoves(ws, message.moves);
           return;
         }
 
