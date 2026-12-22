@@ -1,9 +1,11 @@
 import {
   DEFAULT_HISTORY_MAX_RESULTS,
+  DEFAULT_TAB_MOVES_RETURNED,
   ERROR_CODES,
   MAX_HISTORY_RESULTS,
   MAX_HISTORY_SCAN,
   MAX_TAB_GROUPS_RETURNED,
+  MAX_TAB_MOVES_RETURNED,
   MAX_TABS_RETURNED,
   MAX_TEXT_CHARACTERS,
   MAX_WINDOWS_RETURNED,
@@ -29,6 +31,7 @@ import {
 } from "./protocol.js";
 import { createServiceClient } from "./service-client.js";
 import { createAgentSubmission } from "./agent-submission.js";
+import { createTabMoveTracker } from "./tab-moves.js";
 
 const browserApi = globalThis.browser ?? globalThis.chrome;
 
@@ -86,6 +89,13 @@ let browserSessionId = null;
 const sessionReady = getOrCreateSessionId().then((id) => {
   browserSessionId = id;
 });
+
+// Absent where the browser gives no extension storage (the unit-test mocks).
+const tabMoveTracker =
+  browserApi.storage?.local && browserApi.storage.session
+    ? createTabMoveTracker({ browserApi, getBrowserSessionId: async () => { await sessionReady; return browserSessionId; } })
+    : null;
+tabMoveTracker?.start();
 
 function envelope(sourceOperation, status) {
   return captureEnvelope(browserSessionId, sourceOperation, status);
@@ -422,6 +432,38 @@ export async function queryHistory({ startTime, endTime, maxResults, cursor } = 
     };
   } catch (error) {
     return errorResult(op, ERROR_CODES.HISTORY_QUERY_FAILED, errMsg(error));
+  }
+}
+
+// Tabs moved between groups or windows by hand, newest first (see
+// extension/tab-moves.js). `cursor` is an offset into that list. Moves outlive
+// a browser restart, so no session is required: each carries its own.
+export async function listTabMoves({ maxResults = DEFAULT_TAB_MOVES_RETURNED, cursor = 0 } = {}) {
+  await sessionReady;
+  const op = "browser.list_tab_moves";
+  if (!tabMoveTracker) {
+    return { ...envelope(op, "unsupported"), code: ERROR_CODES.UNSUPPORTED_FEATURE, detail: "extension storage is not available in this browser" };
+  }
+  if (!Number.isSafeInteger(maxResults) || maxResults < 1 || maxResults > MAX_TAB_MOVES_RETURNED) {
+    return errorResult(op, ERROR_CODES.INVALID_PARAMS, `maxResults must be an integer between 1 and ${MAX_TAB_MOVES_RETURNED}`);
+  }
+  if (!isValidHandle(cursor)) {
+    return errorResult(op, ERROR_CODES.INVALID_PARAMS, "cursor must be a non-negative safe integer offset");
+  }
+  try {
+    const all = (await tabMoveTracker.list()).reverse();
+    const moves = all.slice(cursor, cursor + maxResults);
+    const truncated = all.length > cursor + maxResults;
+    return {
+      ...envelope(op, "ok"),
+      moves,
+      returnedCount: moves.length,
+      totalCount: all.length,
+      truncated,
+      nextCursor: truncated ? cursor + maxResults : null,
+    };
+  } catch (error) {
+    return errorResult(op, ERROR_CODES.LISTING_FAILED, errMsg(error));
   }
 }
 
@@ -829,6 +871,8 @@ export async function routeMessage(message) {
         maxResults: message.maxResults,
         cursor: message.cursor,
       });
+    case "browser.list_tab_moves":
+      return listTabMoves({ maxResults: message.maxResults, cursor: message.cursor });
     default:
       return errorResult(
         typeof message?.method === "string" ? message.method : "unknown",
@@ -846,11 +890,15 @@ export async function routeMessage(message) {
 // alongside `method`, which is not a request field and is dropped here.
 export async function routeServiceMessage(message) {
   const { method, ...params } = message ?? {};
-  if (method === "browser.create_tab") return createTab(params);
+  // Changes that can alter a tab's group run inside the move tracker, which
+  // keeps them out of the manual moves it records.
+  const ownChange = (change) =>
+    tabMoveTracker ? tabMoveTracker.duringOwnChange(Array.isArray(params.tabIds) ? params.tabIds : [], change) : change();
+  if (method === "browser.create_tab") return ownChange(() => createTab(params));
   if (method === "browser.set_tab_pinned") return setTabPinned(params);
-  if (method === "browser.create_tab_group") return createTabGroup(params);
+  if (method === "browser.create_tab_group") return ownChange(() => createTabGroup(params));
   if (method === "browser.update_tab_group") return updateTabGroup(params);
-  if (method === "browser.move_tabs") return moveTabs(params);
+  if (method === "browser.move_tabs") return ownChange(() => moveTabs(params));
   return routeMessage(message);
 }
 

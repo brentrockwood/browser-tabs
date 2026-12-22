@@ -6,7 +6,7 @@ The project started larger: a SQLite store of captures and derived records, a re
 
 ## Scope
 
-Ten browser methods, one pairing token, the operational `health`, `status`, and `stop`, and an optional [toolbar organization job API](toolbar-agent.md):
+Eleven browser methods, one pairing token, the operational `health`, `status`, and `stop`, and an optional [toolbar organization job API](toolbar-agent.md):
 
 ```text
 browser.list_windows        browser.create_tab_group
@@ -14,9 +14,10 @@ browser.list_tabs           browser.update_tab_group
 browser.read_tab            browser.move_tabs
 browser.list_tab_groups     browser.create_tab
 browser.query_history       browser.set_tab_pinned
+browser.list_tab_moves
 ```
 
-The [README](../README.md) documents each request and result. Chrome and Chromium support all ten; Firefox supports reads, tab creation, and pinning and reports tab-group methods unsupported.
+The [README](../README.md) documents each request and result. Chrome and Chromium support all eleven; Firefox supports reads (recording only moves between windows), tab creation, and pinning and reports tab-group methods unsupported.
 
 ## Trust model
 

@@ -76,6 +76,7 @@ const SOURCE_FILES = [
   "extension/service-worker.js",
   "extension/service-client.js",
   "extension/agent-submission.js",
+  "extension/tab-moves.js",
   "extension/protocol.js",
   "extension/options.html",
   "extension/options.js",

@@ -65,7 +65,7 @@ In category mode, batches run in parallel, so `modelSetupMs`, `inferenceMs` and 
 
 The service allows four active jobs globally and one per browser-session/window, retaining at most 100 job records in memory. Jobs are nonpersistent. Missing or expired IDs, including after a restart, return HTTP 404 with `error.code: "unknown_job"`; jobs are never replayed. Request IDs are correlation IDs, not durable idempotency keys. If submission or status becomes uncertain, inspect the service and browser before submitting again. The popup blocks blind resubmission and retains only the last status per window in browser-session storage, not a job history, snapshot, or plan. If a submission has no recoverable job handle, or the service confirms `unknown_job`, **Clear uncertain status…** becomes available. After inspecting the service and window, confirm to clear only the saved status. This does not cancel, undo, or retry prior work; starting another job requires a separate click. Known active jobs and unreachable jobs with retained handles must be refreshed, not cleared.
 
-Authentication, protocol, body-size, and rate-limit errors follow the browser API. An unconfigured planner returns `agent_not_configured`; start rejection returns `agent_dispatch_failed`. These routes do not use the browser mutation `changed` field. The ten browser methods are unchanged.
+Authentication, protocol, body-size, and rate-limit errors follow the browser API. An unconfigured planner returns `agent_not_configured`; start rejection returns `agent_dispatch_failed`. These routes do not use the browser mutation `changed` field. The browser methods are unchanged.
 
 ## Category mode (default)
 

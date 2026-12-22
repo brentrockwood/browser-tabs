@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 
-import { DEFAULT_SERVICE_PORT } from "../../extension/protocol.js";
+import { DEFAULT_SERVICE_PORT, PROTOCOL_VERSION } from "../../extension/protocol.js";
 import { createService } from "../../service/server.mjs";
 import {
   connectCdp, createAndWaitForTab, evaluate, findChromeExecutable,
@@ -244,6 +244,41 @@ async function main() {
     assert.ok(afterTabs.filter(tab => !assignedIds.has(tab.id)).every(tab => tab.groupId === -1));
     assert.equal(dispatches.length, 2);
     assert.equal(requests.length, 2, "each job must submit exactly once");
+
+    // Manual tab moves. Calling the browser directly, not through the service,
+    // is what a person's drag looks like to the extension.
+    const listMoves = async () => {
+      const response = await fetch(`http://127.0.0.1:${port}/api/browser.list_tab_moves`, {
+        headers: { Authorization: `Bearer ${token}`, "X-Protocol-Version": String(PROTOCOL_VERSION) },
+      });
+      const { result } = await response.json();
+      assert.equal(result?.status, "ok");
+      return result.moves.reverse();
+    };
+    const settled = () => delay(3000); // past the tracker's two-second quiet period
+    const summary = (moves) => moves.map(({ tabId, from, to }) => [tabId, from.groupTitle, to.groupTitle, from.windowId === to.windowId]);
+    await settled();
+    assert.deepEqual(await listMoves(), [], "Organize's own changes must not be recorded as manual moves");
+
+    const [firstId, secondId] = successfulFixture.newTabIds;
+    const { memberTabId, addedTabId, existingGroupId } = successfulFixture;
+    const expectedMoves = [];
+    const step = async (action, moves) => {
+      const value = await evaluate(worker, action);
+      await settled();
+      expectedMoves.push(...moves);
+      assert.deepEqual(summary(await listMoves()), expectedMoves, action);
+      return value;
+    };
+    await step(`chrome.tabs.group({ groupId: ${existingGroupId}, tabIds: [${firstId}] })`, [[firstId, "Smoke topic", "Existing smoke group", true]]);
+    await step(`chrome.tabs.ungroup(${firstId})`, [[firstId, "Existing smoke group", null, true]]);
+    const otherWindowId = await step(`chrome.windows.create({ tabId: ${firstId} }).then(window => window.id)`, [[firstId, null, null, false]]);
+    await step(`chrome.tabs.move(${secondId}, { windowId: ${otherWindowId}, index: -1 })`, [[secondId, "Smoke topic", null, false]]);
+    // A whole group changing windows is one move per tab.
+    await step(`chrome.tabGroups.move(${existingGroupId}, { windowId: ${otherWindowId}, index: -1 }).then(() => null)`,
+      [memberTabId, addedTabId].map((id) => [id, "Existing smoke group", "Existing smoke group", false]));
+    // Reordering within a group is not a move, nor is opening a tab.
+    await step(`chrome.tabs.move(${addedTabId}, { index: -1 }).then(() => chrome.tabs.group({ groupId: ${existingGroupId}, tabIds: [${addedTabId}] })).then(() => chrome.tabs.create({ windowId: ${otherWindowId}, url: "about:blank", active: false })).then(() => null)`, []);
     await evaluate(worker, `chrome.storage.session.set({ "agentSubmission:${tab.windowId}": { blocked: true, error: { code: "outcome_unknown", detail: "Synthetic lost submission response" } } })`);
     await evaluate(popup, 'document.getElementById("refresh").click()');
     await waitFor("explicit recovery offered", () => evaluate(popup, '!document.getElementById("clearStatus").hidden && !document.getElementById("clearStatus").disabled'));
@@ -258,7 +293,7 @@ async function main() {
     await waitFor("recovered without replay", () => evaluate(popup, 'document.getElementById("status").textContent === "Ready to organize this window." && !document.getElementById("submit").disabled'));
     assert.equal(dispatches.length, 2);
     assert.equal(requests.length, 2, "clearing uncertain status must not POST");
-    console.log("SMOKE_PASS: popup -> service -> planner -> executor; fallback warning, stale-state stop, closure survival, persisted status, successful create/add, protected pins/memberships, leftovers, tab conservation, and confirmed recovery without replay verified in a disposable profile without model calls.");
+    console.log("SMOKE_PASS: popup -> service -> planner -> executor; fallback warning, stale-state stop, closure survival, persisted status, successful create/add, protected pins/memberships, leftovers, tab conservation, confirmed recovery without replay, and capture of manual tab moves (but not Organize's own) verified in a disposable profile without model calls.");
   } finally {
     finishDispatch();
     popup?.close();

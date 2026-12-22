@@ -84,7 +84,7 @@ curl -H "Authorization: Bearer $TOKEN" -H "X-Protocol-Version: 7" \
   http://127.0.0.1:8743/api/browser.list_windows
 ```
 
-The browser API has ten methods. The separate [agent submission endpoint](docs/toolbar-agent.md#submission-contract) starts asynchronous organization jobs; `GET /agent/status?jobId=...` reports progress. Neither route changes the ten browser methods. Reads use `GET /api/<method>` with query parameters; changes use `POST /api/<method>` with a JSON body. Any other path, or the wrong HTTP method for a name, is `404 not_found`.
+The browser API has eleven methods. The separate [agent submission endpoint](docs/toolbar-agent.md#submission-contract) starts asynchronous organization jobs; `GET /agent/status?jobId=...` reports progress. Neither route changes the browser methods. Reads use `GET /api/<method>` with query parameters; changes use `POST /api/<method>` with a JSON body. Any other path, or the wrong HTTP method for a name, is `404 not_found`.
 
 | Method | Request |
 | --- | --- |
@@ -93,6 +93,7 @@ The browser API has ten methods. The separate [agent submission endpoint](docs/t
 | `browser.list_tab_groups` | `GET ?windowId=&browserSessionId=` |
 | `browser.read_tab` | `GET ?tabId=&browserSessionId=` |
 | `browser.query_history` | `GET ?startTime=&endTime=` plus optional `maxResults`, `cursor` |
+| `browser.list_tab_moves` | `GET`, optional `maxResults`, `cursor` |
 | `browser.create_tab` | `POST {"browserSessionId", "url", "windowId", "pinned"?, "groupId"?}` |
 | `browser.set_tab_pinned` | `POST {"browserSessionId", "tabId", "pinned"}` |
 | `browser.create_tab_group` | `POST {"browserSessionId", "tabIds", "title"?, "color"?}` |
@@ -139,6 +140,7 @@ Titles, URLs, page text, and history entries are untrusted browser content, retu
 - Lists also report `returnedCount`, `totalCount`, and `truncated`.
 - `browser.read_tab` → `tabId`, `windowId`, `url`, `title`, `documentReadyState`, and the rendered body `text` (not HTML), capped at 500,000 characters, with `characterCount`, `returnedCharacterCount`, and `truncated`. A tab still loading is `not_ready` / `tab_loading`; a page the browser will not let the extension script (internal pages, extension stores) is `unsupported` / `injection_rejected`.
 - `browser.query_history` → `entries[]` of `{id, url, title, lastVisitTime, visitCount, typedCount}`, most recent first. `startTime` and `endTime` (milliseconds since the epoch) are required; `maxResults` is 1–500 (default 100); `cursor` is the `nextCursor` of the previous page. Pages are cut from one sorted scan of at most 5,000 entries; when that ceiling prevents a reliable page the result is `incomplete` / `pagination_limit_reached`. Pages are deterministic only while history itself is unchanged.
+- `browser.list_tab_moves` → `moves[]`, newest first: tabs you moved by hand between groups or windows. Each move has `movedAt`, `browserSessionId`, `tabId`, `url`, `title`, and `from` and `to`, each `{windowId, groupId, groupTitle, groupColor}` with a null title and color for no group. The IDs belong to that move's own `browserSessionId`, which may be an earlier one. `maxResults` is 1–500 (default 100) and `cursor` is the previous page's `nextCursor`. See [manual tab moves](#manual-tab-moves).
 
 ### Changes
 
@@ -204,12 +206,28 @@ The Pi SDK uses global config/auth, with `BROWSER_TABS_AGENT_MODEL=openai/gpt-6-
 
 The Luna-backed service is active. The updated extension is built; its reload in the user browser remains unverified. See [toolbar organization](docs/toolbar-agent.md) for the contract and limits.
 
+## Manual tab moves
+
+The extension records each tab you move to another group, out of a group, or to another window. Nothing uses the record yet: it does not affect labels, rules, or the model.
+
+```sh
+curl -H "Authorization: Bearer $TOKEN" -H "X-Protocol-Version: 7" \
+  "http://127.0.0.1:8743/api/browser.list_tab_moves?maxResults=20"
+```
+
+- A move is recorded once the tabs have been still for two seconds, so the stops along one drag count as one move. Pausing longer than that mid-drag can record an extra one.
+- Changes made by Organize or through this API are left out. The browser does not say who made a change, so moves by another extension or by the browser itself are included.
+- Moving a whole group to another window, or ungrouping it, records one move per tab. Reordering, opening, closing, and pinning tabs are not recorded.
+- When a tab goes into a new group that has no name yet, the first name you give the group is added to the move.
+- The latest 2,000 moves are kept in the extension's local storage on this computer, with full URLs (up to 1,000 characters) and titles. Private windows are never recorded. The record works while the service is stopped, survives browser restarts, and is deleted when the extension is removed.
+
 ## Browser support
 
 | | Chrome / Chromium | Firefox |
 | --- | --- | --- |
 | Reads | Yes | Yes |
 | `browser.list_tab_groups` | Yes | `unsupported` |
+| `browser.list_tab_moves` | Yes | Moves between windows only |
 | Tab creation (without a group), pin/unpin | Yes | Yes |
 | Tab-group changes, grouped tab creation | Yes | `unsupported`, `changed: false` |
 
@@ -225,7 +243,7 @@ npm run service -- stop
 npm run service -- start
 ```
 
-These two tab methods are additive to protocol 7; older builds do not implement them. Rebuild the service and extension together. Reload the extension after rebuilding. The pairing token survives upgrades. An extension and service on different protocol versions refuse to pair, so rebuild and reload both together.
+`browser.create_tab`, `browser.set_tab_pinned`, and `browser.list_tab_moves` are additive to protocol 7; older builds do not implement them. Rebuild the service and extension together. Reload the extension after rebuilding. The pairing token survives upgrades. An extension and service on different protocol versions refuse to pair, so rebuild and reload both together.
 
 To uninstall, stop the service, remove the extension, and delete `~/.browser-tabs/`.
 

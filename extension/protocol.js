@@ -25,6 +25,15 @@ export const DEFAULT_HISTORY_MAX_RESULTS = 100;
 // a full page can be determined.
 export const MAX_HISTORY_SCAN = 5_000;
 
+// Manual tab moves the extension keeps (extension/tab-moves.js), and how many
+// one `browser.list_tab_moves` page returns. The URL and title limits keep a
+// full page well inside MAX_RESPONSE_BYTES.
+export const MAX_TAB_MOVES_STORED = 2_000;
+export const MAX_TAB_MOVES_RETURNED = 500;
+export const DEFAULT_TAB_MOVES_RETURNED = 100;
+export const MAX_TAB_MOVE_URL_LENGTH = 1_000;
+export const MAX_TAB_MOVE_TITLE_LENGTH = 200;
+
 // Conservative request-rate and response-size bounds enforced at the
 // service's HTTP boundary (service/server.mjs), independent of whatever an
 // individual browser operation itself bounds.
@@ -59,7 +68,8 @@ export const MAX_WS_MESSAGE_BYTES = 8 * 1024 * 1024;
 // (`browser.create_tab_group`, `browser.update_tab_group`,
 // `browser.move_tabs`). Earlier versions carried preview/approval actions and
 // other methods that no longer exist, so the handshake refuses any older
-// extension outright. It also supports additive create-tab and pin mutations.
+// extension outright. It also supports additive create-tab and pin mutations,
+// and the additive `browser.list_tab_moves` read.
 export const PROTOCOL_VERSION = 7;
 
 // The most tabs one mutation request may name. Bounds the request body, the
@@ -472,6 +482,33 @@ function isValidHistoryEntryRecord(value) {
   );
 }
 
+// Where a moved tab was, or went. The group title and color are null when the
+// tab was in no group.
+function isValidTabPlacement(value) {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    isValidHandle(value.windowId) &&
+    isValidMembership(value.groupId) &&
+    isNullableString(value.groupTitle) &&
+    isNullableString(value.groupColor)
+  );
+}
+
+function isValidTabMoveRecord(value) {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    isValidTimestamp(value.movedAt) &&
+    isNonEmptyString(value.browserSessionId) &&
+    isValidHandle(value.tabId) &&
+    isNullableString(value.url) &&
+    isNullableString(value.title) &&
+    isValidTabPlacement(value.from) &&
+    isValidTabPlacement(value.to)
+  );
+}
+
 // Per-method checks for a successful ("ok") result's method-specific fields,
 // beyond the common envelope validated by validateMethodResult below —
 // including each list's own entries (never merely "it is an array"),
@@ -546,6 +583,15 @@ const OK_SHAPE_VALIDATORS = {
     }
     return result.returnedCount === result.entries.length;
   },
+
+  "browser.list_tab_moves": (result) =>
+    isValidRecordList(result.moves, isValidTabMoveRecord) &&
+    isNonNegativeInteger(result.returnedCount) &&
+    isNonNegativeInteger(result.totalCount) &&
+    result.returnedCount === result.moves.length &&
+    result.totalCount >= result.returnedCount &&
+    typeof result.truncated === "boolean" &&
+    (result.nextCursor === null || isValidHandle(result.nextCursor)),
 
   // A fully observed new group: `group` and every entry of `tabs` (in the
   // order requested) are the browser's own answers after the mutation, not an

@@ -79,6 +79,10 @@ const API_ROUTES = new Map([
       cursor: numberParam(url, "cursor"),
     }),
   ],
+  [
+    "browser.list_tab_moves",
+    (url) => ({ maxResults: numberParam(url, "maxResults"), cursor: numberParam(url, "cursor") }),
+  ],
 ]);
 
 // The direct browser mutations, exposed as POST /api/<method> routes

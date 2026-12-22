@@ -39,6 +39,7 @@ const COPIED_FILES = [
   "extension/service-client.js",
   "extension/service-worker.js",
   "extension/agent-submission.js",
+  "extension/tab-moves.js",
   "extension/popup.html",
   "extension/popup.js",
   "extension/options.html",
