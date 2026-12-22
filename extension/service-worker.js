@@ -93,7 +93,11 @@ const sessionReady = getOrCreateSessionId().then((id) => {
 // Absent where the browser gives no extension storage (the unit-test mocks).
 const tabMoveTracker =
   browserApi.storage?.local && browserApi.storage.session
-    ? createTabMoveTracker({ browserApi, getBrowserSessionId: async () => { await sessionReady; return browserSessionId; } })
+    ? createTabMoveTracker({
+        browserApi,
+        getBrowserSessionId: async () => { await sessionReady; return browserSessionId; },
+        log: (message) => console.warn(message),
+      })
     : null;
 tabMoveTracker?.start();
 

@@ -217,7 +217,7 @@ curl -H "Authorization: Bearer $TOKEN" -H "X-Protocol-Version: 7" \
 
 - A move is recorded once the tabs have been still for two seconds, so the stops along one drag count as one move. Pausing longer than that mid-drag can record an extra one.
 - Changes made by Organize or through this API are left out. The browser does not say who made a change, so moves by another extension or by the browser itself are included.
-- Moving a whole group to another window, or ungrouping it, records one move per tab. Reordering, opening, closing, and pinning tabs are not recorded.
+- Moving a whole group to another window, or ungrouping it, records one move per tab. Reordering, opening, closing, and pinning tabs are not recorded, nor is moving a tab within about two seconds of opening it.
 - When a tab goes into a new group that has no name yet, the first name you give the group is added to the move.
 - The latest 2,000 moves are kept in the extension's local storage on this computer, with full URLs (up to 1,000 characters) and titles. Private windows are never recorded. The record works while the service is stopped, survives browser restarts, and is deleted when the extension is removed.
 

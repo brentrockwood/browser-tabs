@@ -158,6 +158,18 @@ moveTest("the extension's own changes are not recorded, and later manual ones ar
   assert.deepEqual(recorded.map((move) => [move.tabId, move.from.groupTitle, move.to.groupTitle]), [[3, "AI", "Dev"]]);
 });
 
+moveTest("overlapping changes by the extension are not recorded", async ({ browser, worker, settle, moves }) => {
+  const { browserSessionId } = await worker.listWindows();
+  const { query } = browser.api.tabs;
+  browser.api.tabs.query = async (...args) => {
+    await new Promise((resolve) => setImmediate(resolve)); // long enough for a second change to overtake
+    return query(...args);
+  };
+  await Promise.all([1, 3].map((id) => worker.routeServiceMessage({ method: "browser.move_tabs", browserSessionId, tabIds: [id], groupId: 20 })));
+  await settle();
+  assert.deepEqual(await moves(), []);
+});
+
 moveTest("a manual move still settling when the extension changes the same tab is kept", async ({ browser, worker, settle, moves }) => {
   const { browserSessionId } = await worker.listWindows();
   browser.setGroup(1, -1);
@@ -218,11 +230,13 @@ moveTest("window moves are recorded in a browser without tab groups", async ({ b
   assert.deepEqual((await moves()).map((move) => [move.from.windowId, move.to.windowId, move.to.groupTitle]), [[1, 2, null]]);
 }, { tabGroups: false });
 
-moveTest("a tracking failure never affects a change", async ({ browser, worker }) => {
+moveTest("a tracking failure is logged and never affects a change", async ({ t, browser, worker }) => {
+  const warn = t.mock.method(console, "warn", () => {});
   const { browserSessionId } = await worker.listWindows();
   browser.api.storage.session.get = async () => { throw new Error("storage unavailable"); };
   const result = await worker.routeServiceMessage({ method: "browser.move_tabs", browserSessionId, tabIds: [1], groupId: 20 });
   assert.equal(result.status, "ok");
+  assert.match(warn.mock.calls[0].arguments[0], /storage unavailable/);
 });
 
 test("validateMethodResult checks each recorded move", () => {

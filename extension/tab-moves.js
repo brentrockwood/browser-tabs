@@ -23,6 +23,7 @@ export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs
   const { local, session } = browserApi.storage;
   let timer = null;
   let ownChanges = 0;
+  let manualMovesRecorded;
   let queue = Promise.resolve();
 
   // Every read-modify-write of placements or moves runs one at a time.
@@ -125,11 +126,14 @@ export function createTabMoveTracker({ browserApi, getBrowserSessionId, settleMs
 
   // Runs one of the extension's own changes to `tabIds`. Manual moves still
   // waiting to settle are recorded first, so they are not absorbed with it.
+  // Overlapping changes all wait for that one recording: a change made while it
+  // is still reading the browser would be mistaken for a manual move.
   // Tracking problems are logged and never affect the change itself.
   async function duringOwnChange(tabIds, change) {
     ownChanges += 1;
     try {
-      if (ownChanges === 1) await enqueue(recordMoves).catch(logFailure);
+      if (ownChanges === 1) manualMovesRecorded = enqueue(recordMoves).catch(logFailure);
+      await manualMovesRecorded;
       return await change();
     } finally {
       await enqueue(() => acceptPlacements(tabIds)).catch(logFailure);
