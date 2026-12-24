@@ -65,11 +65,13 @@ export function createOrganizationJobs({ planner, call }) {
           ...(planned.classification ? { classification: planned.classification } : {}) });
         result.status = "executing";
         const execution = await timeOrganizationStage(timings, "executionMs", () =>
-          executeOrganization(snapshot, planned.plan, { readSnapshot, call: guardedCall }));
-        const { status, summary, groupsCreated, tabsAssigned, tabsLeftUngrouped, operations, error } = execution;
+          executeOrganization(snapshot, planned.plan, {
+            readSnapshot, call: guardedCall, merges: planned.merges, leftoverNote: planned.leftoverNote,
+          }));
+        const { status, summary, groupsCreated, groupsMerged, tabsAssigned, tabsLeftUngrouped, operations, error } = execution;
         const counts = planned.classification;
         const labelled = counts ? ` Labels: ${counts.rules} by host rule, ${counts.cache} from cache, ${counts.model} by model, ${counts.unclassified} unclassified.` : "";
-        Object.assign(result, { status, summary: `${summary}${labelled}`, groupsCreated, tabsAssigned, tabsLeftUngrouped, operations, ...(error ? { error } : {}) });
+        Object.assign(result, { status, summary: `${summary}${labelled}`, groupsCreated, groupsMerged, tabsAssigned, tabsLeftUngrouped, operations, ...(error ? { error } : {}) });
       } catch (error) {
         Object.assign(result, { status: "failed", error: { code: "organization_failed", detail: error.message },
           summary: "Organization stopped. No automatic retry was made. Refresh browser state before submitting again." });

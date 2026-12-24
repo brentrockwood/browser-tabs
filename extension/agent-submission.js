@@ -57,12 +57,13 @@ export function createAgentSubmission({ browserApi, getBrowserSessionId, fetchIm
         (expectedJobId && result.jobId !== expectedJobId) || (!active(result) && !terminal(result))) {
       throw new Error("Invalid job response");
     }
-    // Store status only, never snapshots, plan content, or operation payloads.
+    // Store status only, never snapshots, plans, or operation payloads. The
+    // summary names the groups that changed, but no tab titles or URLs.
     const clean = { jobId: result.jobId, status: result.status };
     for (const key of ["model", "warning", "summary"]) {
       if (result[key] !== undefined) clean[key] = text(result[key]);
     }
-    for (const key of ["groupsCreated", "tabsAssigned", "tabsLeftUngrouped"]) {
+    for (const key of ["groupsCreated", "groupsMerged", "tabsAssigned", "tabsLeftUngrouped"]) {
       if (result[key] === undefined) continue;
       if (!(key === "tabsLeftUngrouped" && result[key] === null) &&
           (!Number.isSafeInteger(result[key]) || result[key] < 0)) throw new Error("Invalid count");

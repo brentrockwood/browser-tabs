@@ -35,6 +35,7 @@ function fixture() {
       }
       const tabs = state.tabs.filter((t) => params.tabIds.includes(t.tabId));
       for (const tab of tabs) tab.groupId = group.groupId;
+      state.groups = state.groups.filter((g) => state.tabs.some((t) => t.groupId === g.groupId)); // Chrome removes emptied groups
       return structuredClone({ status: "ok", changed: true, group, tabs });
     },
   };
@@ -49,7 +50,7 @@ test("creates several groups, adds to existing group, preserves protected tabs a
   assert.equal(result.groupsCreated, 2);
   assert.equal(result.tabsAssigned, 4);
   assert.equal(result.tabsLeftUngrouped, 1);
-  assert.match(result.summary, /1 eligible tabs left ungrouped/);
+  assert.equal(result.summary, "Created 2 groups: First (2), Second (1). Added loose tabs to existing groups: Existing (1). 1 loose tab left ungrouped.");
   assert.equal(result.operations.length, 3);
   assert.equal(f.reads(), 4);
   assert.deepEqual(f.writes.map((w) => w.method), ["browser.create_tab_group", "browser.create_tab_group", "browser.move_tabs"]);
@@ -220,4 +221,91 @@ test("caller mutation of the original plan during a read cannot alter validated 
   const result = await executeOrganization(f.snapshot, f.plan, f.io);
   assert.equal(result.status, "completed");
   assert.deepEqual(f.writes[0].params.tabIds, [1, 2]);
+});
+
+// Groups 20 and 21 share a name; 21 holds `extra` tabs.
+function duplicateGroups(extra = 2) {
+  const f = fixture();
+  const group = { groupId: 21, windowId: 7, title: " existing ", color: "red", collapsed: true };
+  const tabs = Array.from({ length: extra }, (_, i) => ({ ...f.snapshot.tabs[6], tabId: 100 + i, groupId: 21 }));
+  for (const target of [f.snapshot, f.state]) {
+    target.groups.push(structuredClone(group));
+    target.tabs.push(...structuredClone(tabs));
+  }
+  return f;
+}
+const nothingToAssign = { newGroups: [], existingGroups: [], leaveUngrouped: [1, 2, 3, 4, 5].map((tabId) => ({ tabId, reason: "Later" })) };
+
+test("merges same-name groups after sorting loose tabs and reports where they went", async () => {
+  const f = duplicateGroups();
+  f.plan = { ...nothingToAssign, existingGroups: [{ groupId: 21, tabIds: [1] }], leaveUngrouped: nothingToAssign.leaveUngrouped.slice(1) };
+  const result = await executeOrganization(f.snapshot, f.plan, { ...f.io, merges: [{ groupId: 21, fromGroupIds: [20] }], leftoverNote: "4 fit no category" });
+  assert.equal(result.status, "completed");
+  assert.deepEqual(f.writes.map((w) => [w.params.groupId, w.params.tabIds]), [[21, [1]], [21, [7]]]);
+  assert.equal(result.groupsMerged, 1);
+  assert.equal(result.tabsAssigned, 1, "tabs moved by a merge are not counted as loose tabs");
+  assert.deepEqual(f.state.groups.map((g) => g.groupId), [21]);
+  assert.equal(result.summary, "Added loose tabs to existing groups: existing (1). Merged same-name groups, tabs moved: existing (1). 4 loose tabs left ungrouped: 4 fit no category.");
+});
+
+test("a merge above the per-operation tab limit is split and counted once", async () => {
+  const f = duplicateGroups(150);
+  f.plan = nothingToAssign;
+  for (const target of [f.snapshot, f.state]) {
+    target.tabs.push(...Array.from({ length: 160 }, (_, i) => ({ ...f.snapshot.tabs[6], tabId: 500 + i, groupId: 20 })));
+  }
+  const result = await executeOrganization(f.snapshot, f.plan, { ...f.io, merges: [{ groupId: 20, fromGroupIds: [21] }] });
+  assert.equal(result.status, "completed");
+  assert.deepEqual(f.writes.map((w) => w.params.tabIds.length), [100, 50]);
+  assert.equal(result.groupsMerged, 1);
+});
+
+test("merges of differently named, unknown or repeated groups cause zero writes", async () => {
+  for (const merges of [
+    [{ groupId: 20, fromGroupIds: [22] }], [{ groupId: 20, fromGroupIds: [99] }], [{ groupId: 20, fromGroupIds: [20] }],
+    [{ groupId: 21, fromGroupIds: [20] }, { groupId: 21, fromGroupIds: [20] }],
+  ]) {
+    const f = duplicateGroups();
+    f.plan = nothingToAssign;
+    for (const target of [f.snapshot, f.state]) {
+      target.groups.push({ groupId: 22, windowId: 7, title: "Different", color: "red" });
+      target.tabs.push({ ...f.snapshot.tabs[6], tabId: 300, groupId: 22 });
+    }
+    const result = await executeOrganization(f.snapshot, f.plan, { ...f.io, merges });
+    assert.equal(result.status, "stopped");
+    assert.match(result.error, /same-name groups/);
+    assert.equal(f.writes.length, 0);
+  }
+});
+
+test("a run that changes nothing says so and why", async () => {
+  const f = fixture();
+  f.plan = nothingToAssign;
+  assert.equal((await executeOrganization(f.snapshot, f.plan, { ...f.io, leftoverNote: "5 fit no category" })).summary,
+    "Nothing changed. 5 loose tabs left ungrouped: 5 fit no category.");
+  const g = fixture();
+  for (const target of [g.snapshot, g.state]) target.tabs = target.tabs.slice(5);
+  g.plan = { newGroups: [], existingGroups: [], leaveUngrouped: [] };
+  assert.equal((await executeOrganization(g.snapshot, g.plan, g.io)).summary,
+    "Nothing changed. There were no loose tabs to sort: every tab is pinned or already in a group.");
+});
+
+test("an unnamed destination group is labelled in the summary", async () => {
+  const f = fixture();
+  for (const target of [f.snapshot, f.state]) target.groups[0].title = null;
+  const result = await executeOrganization(f.snapshot, f.plan, f.io);
+  assert.equal(result.status, "completed");
+  assert.match(result.summary, /existing groups: Unnamed group \(1\)\./);
+});
+
+test("a source group that survives its merge is not counted as merged", async () => {
+  const f = duplicateGroups(); const read = f.io.readSnapshot;
+  f.plan = nothingToAssign;
+  f.io.readSnapshot = async () => {
+    if (f.writes.length === 1) f.state.groups.push(structuredClone(f.snapshot.groups[0]));
+    return read();
+  };
+  const result = await executeOrganization(f.snapshot, f.plan, { ...f.io, merges: [{ groupId: 21, fromGroupIds: [20] }] });
+  assert.equal(result.status, "stopped");
+  assert.equal(result.groupsMerged, 0);
 });

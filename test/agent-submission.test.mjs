@@ -73,7 +73,7 @@ test("captured request progresses via authenticated GET; reopening cannot submit
 for (const state of ["completed", "stopped", "failed"]) {
   test(`${state} is cached with counts, summary and failure detail; explicit new submission is allowed`, async () => {
     let calls = 0;
-    const result = job(state, { groupsCreated: 2, tabsAssigned: 5, tabsLeftUngrouped: null,
+    const result = job(state, { groupsCreated: 2, groupsMerged: 1, tabsAssigned: 5, tabsLeftUngrouped: null,
       summary: "Deterministic summary", ...(state === "completed" ? {} : { error: { code: "stopped", detail: "Window changed" } }) });
     const { route, reopen } = setup(async () => { calls++; return http(result); });
     assert.deepEqual((await route(message, sender)).result, result);

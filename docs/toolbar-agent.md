@@ -47,10 +47,10 @@ Poll `GET /agent/status?jobId=JOB_ID`. HTTP 200 returns the usual envelope with 
 
 ```text
 {result: {jobId, status, requestId, timings, model?, warning?, attempts?, summary?,
-          groupsCreated?, tabsAssigned?, tabsLeftUngrouped?, operations?, error?}}
+          groupsCreated?, groupsMerged?, tabsAssigned?, tabsLeftUngrouped?, operations?, error?}}
 ```
 
-The envelope request ID identifies the status request; `result.requestId` identifies the original submission. Status is `capturing`, `planning`, `executing`, `completed`, `stopped`, or `failed`. Model selection and planning fields appear as work progresses. Execution counts describe acknowledged operations; `tabsLeftUngrouped` describes the last observation and can be `null` when unknown. An execution error can be text; a job failure can carry `{code, detail}`. A stopped or failed job can have partial effects: inspect browser state rather than treating it as a rollback.
+The envelope request ID identifies the status request; `result.requestId` identifies the original submission. Status is `capturing`, `planning`, `executing`, `completed`, `stopped`, or `failed`. Model selection and planning fields appear as work progresses. Execution counts describe acknowledged operations; `tabsAssigned` counts loose tabs only, not tabs moved by a merge; `tabsLeftUngrouped` describes the last observation and can be `null` when unknown. An execution error can be text; a job failure can carry `{code, detail}`. A stopped or failed job can have partial effects: inspect browser state rather than treating it as a rollback.
 
 `timings` contains nonnegative milliseconds measured with monotonic `performance.now()`:
 
@@ -78,6 +78,10 @@ The model's only job is to pick one label per tab from a closed list. Identity a
 3. **Classifier.** Remaining tabs are deduplicated by page, split into batches of 20 and sent to the model four batches at a time, each in its own tool-free session. Each tab is numbered 1–20 within its batch; the model never sees a tab or group ID. It replies with a JSON object mapping each number to one label. A label outside the list leaves that tab unclassified (ungrouped) rather than failing the batch. A reply that is not JSON at all gets one correction. A failed batch leaves only its own tabs ungrouped and adds a warning; the job fails only if every batch fails.
 4. **Assembly.** Code builds the plan: one group per category in list order, with the category's fixed name and colour. If the window already has a group with that name (case-insensitive), tabs are added to it instead. The plan is validated with the same validator and applied by the same executor as the free-form planner.
 
+5. **Merging.** Groups in the window with the same name (ignoring case and surrounding spaces) are combined after the loose tabs are sorted. The group with the most tabs keeps its name and colour and receives the others' tabs; Chrome removes the emptied groups. Unnamed groups and groups with different names are left alone, so "Dev" and "Developer Tools" stay separate. The free-form planner does not merge groups.
+
+The popup says which groups were created, added to or merged, with the number of tabs moved to each. If nothing changed it says so, and why: no loose tabs, or how many matched no category, were left loose by a site rule, or got no usable label.
+
 `BROWSER_TABS_MODEL_TIMEOUT_MS` applies per batch in this mode. The job summary ends with how many tabs were labelled by host rule, from cache, by the model, and left unclassified.
 
 Default categories: Lab (grey), Dev (blue), AI (purple), Job (cyan), Shopping (yellow), Reading (green), 3D Models (orange), CAD & Printing (red), Electronics (pink), Crafts (cyan). Chrome has nine colours; Job and Crafts share cyan because they usually live in different windows.
@@ -96,7 +100,7 @@ Custom categories without custom `hostRules` keep the default rules whose catego
 
 ## Planning and execution
 
-The service captures complete tab and group lists for the specified browser session and window. Truncated, inconsistent, stale, or unsupported captures fail before planning. Only unpinned, ungrouped tabs are eligible. Existing memberships and pinned tabs are protected.
+The service captures complete tab and group lists for the specified browser session and window. Truncated, inconsistent, stale, or unsupported captures fail before planning. Only unpinned, ungrouped tabs are eligible. Existing memberships and pinned tabs are protected, apart from the same-name merges described above.
 
 The model returns bounded JSON with exactly three arrays:
 
@@ -104,7 +108,7 @@ The model returns bounded JSON with exactly three arrays:
 - `existingGroups`: `{groupId, tabIds}` to add eligible tabs to existing groups.
 - `leaveUngrouped`: `{tabId, reason}` to leave eligible tabs alone.
 
-Every eligible tab must occur exactly once. No other tabs, destinations, fields, or actions are accepted. The complete plan is validated before any mutation, with at most one model correction. This path cannot open, close, navigate, pin, unpin, rename existing groups, or move already-grouped tabs.
+Every eligible tab must occur exactly once. No other tabs, destinations, fields, or actions are accepted. The complete plan is validated before any mutation, with at most one model correction. This path cannot open, close, navigate, pin, unpin, rename existing groups, or move already-grouped tabs. The one exception is category mode merging same-name groups, which code derives from the snapshot, never from model output.
 
 The deterministic executor validates again, then rechecks relevant state before each mutation and after the last. A mismatch stops further changes. Failed, partial, or uncertain mutations trigger readback and stop; there is no retry, replay, or rollback. Multiple writes are not atomic, and the browser's check-to-write race remains.
 

@@ -3,6 +3,7 @@
 // Uses chrome-harness.mjs detection (CHROME_PATH / CHROMIUM_PATH) and
 // SMOKE_HEADLESS=false for headed runs. No real model adapter is imported.
 // Exit 2: missing runtime/browser; exit 1: smoke failure; exit 0: pass.
+import { findSameNameGroups } from "../../service/organization-merge.mjs";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -59,7 +60,7 @@ async function main() {
       if (successfulFixture) {
         const { newTabIds, existingGroupId, addedTabId } = successfulFixture;
         const assigned = new Set([...newTabIds, addedTabId]);
-        return { ...expected, attempts: 1, plan: {
+        return { ...expected, attempts: 1, merges: findSameNameGroups(snapshot), plan: {
           newGroups: [{ title: "Smoke topic", color: "blue", tabIds: newTabIds }],
           existingGroups: [{ groupId: existingGroupId, tabIds: [addedTabId] }],
           leaveUngrouped: snapshot.tabs.filter((tab) => !tab.pinned && tab.groupId === -1 && !assigned.has(tab.tabId))
@@ -211,23 +212,25 @@ async function main() {
     // Exercise real execution only in this disposable profile, with a deterministic plan.
     successfulFixture = await evaluate(worker, `(async () => {
       const tabs = [];
-      for (let i = 0; i < 5; i++) tabs.push(await chrome.tabs.create({ windowId: ${tab.windowId}, url: "about:blank", active: false, pinned: i === 4 }));
-      const existingGroupId = await chrome.tabs.group({ tabIds: [tabs[2].id] });
+      for (let i = 0; i < 7; i++) tabs.push(await chrome.tabs.create({ windowId: ${tab.windowId}, url: "about:blank", active: false, pinned: i === 4 }));
+      const existingGroupId = await chrome.tabs.group({ tabIds: [tabs[2].id, tabs[5].id] });
       await chrome.tabGroups.update(existingGroupId, { title: "Existing smoke group", color: "green" });
-      return { newTabIds: [tabs[0].id, tabs[1].id], existingGroupId, memberTabId: tabs[2].id, addedTabId: tabs[3].id, pinnedTabId: tabs[4].id };
+      const duplicateGroupId = await chrome.tabs.group({ tabIds: [tabs[6].id] });
+      await chrome.tabGroups.update(duplicateGroupId, { title: "existing smoke group", color: "red" });
+      return { newTabIds: [tabs[0].id, tabs[1].id], existingGroupId, memberTabId: tabs[2].id, addedTabId: tabs[3].id, pinnedTabId: tabs[4].id, secondMemberTabId: tabs[5].id, duplicateGroupId, duplicateTabId: tabs[6].id };
     })()`);
     await waitFor("synthetic tabs loaded", () => evaluate(worker, `chrome.tabs.query({ windowId: ${tab.windowId} }).then(tabs => tabs.every(tab => tab.status === "complete"))`));
     const beforeIds = await evaluate(worker, `chrome.tabs.query({ windowId: ${tab.windowId} }).then(tabs => tabs.map(tab => tab.id).sort((a, b) => a - b))`);
     await evaluate(popup, 'document.getElementById("submit").click()');
     const completed = await waitFor("completed organization", async () => {
       const result = await readResult();
-      if (!result.status.startsWith("Organization completed.")) {
+      if (!result.status.startsWith("Created 1 group")) {
         await evaluate(popup, 'document.getElementById("refresh").click()');
         return false;
       }
       return result;
     });
-    assert.ok(completed.status.includes("Groups created: 1. Tabs assigned: 3."));
+    assert.ok(completed.status.startsWith("Created 1 group: Smoke topic (2). Added loose tabs to existing groups: Existing smoke group (1). Merged same-name groups, tabs moved: Existing smoke group (1)."), completed.status);
     const afterTabs = await evaluate(worker, `chrome.tabs.query({ windowId: ${tab.windowId} })`);
     assert.deepEqual(afterTabs.map(tab => tab.id).sort((a, b) => a - b), beforeIds, "all tabs must survive");
     const findTab = id => afterTabs.find(tab => tab.id === id);
@@ -237,12 +240,15 @@ async function main() {
     assert.equal(findTab(successfulFixture.newTabIds[1]).groupId, newGroupId);
     assert.equal(findTab(successfulFixture.addedTabId).groupId, successfulFixture.existingGroupId);
     assert.equal(findTab(successfulFixture.memberTabId).groupId, successfulFixture.existingGroupId);
+    assert.equal(findTab(successfulFixture.secondMemberTabId).groupId, successfulFixture.existingGroupId);
+    assert.equal(findTab(successfulFixture.duplicateTabId).groupId, successfulFixture.existingGroupId, "the duplicate group must be merged");
     assert.equal(findTab(successfulFixture.pinnedTabId).pinned, true);
     assert.equal(findTab(successfulFixture.pinnedTabId).groupId, -1);
     const groups = await evaluate(worker, `chrome.tabGroups.query({ windowId: ${tab.windowId} })`);
     assert.equal(groups.find(group => group.id === newGroupId).title, "Smoke topic");
     assert.equal(groups.find(group => group.id === successfulFixture.existingGroupId).title, "Existing smoke group");
-    const assignedIds = new Set([...successfulFixture.newTabIds, successfulFixture.addedTabId, successfulFixture.memberTabId]);
+    assert.ok(!groups.some(group => group.id === successfulFixture.duplicateGroupId), "the emptied group must be gone");
+    const assignedIds = new Set([successfulFixture.secondMemberTabId, successfulFixture.duplicateTabId, ...successfulFixture.newTabIds, successfulFixture.addedTabId, successfulFixture.memberTabId]);
     assert.ok(afterTabs.filter(tab => !assignedIds.has(tab.id)).every(tab => tab.groupId === -1));
     assert.equal(dispatches.length, 2);
     assert.equal(requests.length, 2, "each job must submit exactly once");
@@ -258,6 +264,7 @@ async function main() {
     await settled();
     assert.deepEqual(await listMoves(), [], "Organize's own changes must not be recorded as manual moves");
 
+    await evaluate(worker, `chrome.tabs.remove([${successfulFixture.secondMemberTabId}, ${successfulFixture.duplicateTabId}])`);
     const [firstId, secondId] = successfulFixture.newTabIds;
     const { memberTabId, addedTabId, existingGroupId } = successfulFixture;
     const expectedMoves = [];
