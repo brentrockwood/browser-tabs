@@ -14,7 +14,7 @@ function relevant(snapshot) {
 }
 
 const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
-const listed = (entries) => entries.map(({ title, tabs }) => `${title.trim()} (${tabs})`).join(", ");
+const listed = (entries) => entries.map(({ title, tabs }) => `${title?.trim() || "Unnamed group"} (${tabs})`).join(", ");
 
 // `merges` lists same-name groups to combine: {groupId, fromGroupIds}.
 // `leftoverNote` says why the plan leaves tabs ungrouped.
@@ -25,6 +25,7 @@ export async function executeOrganization(snapshot, plan, { readSnapshot, call, 
   let observed = initial;
   let groupsCreated = 0;
   let groupsMerged = 0;
+  let emptiedGroups = 0; // counted as merged once a snapshot shows them gone
   let tabsAssigned = 0;
   // Acknowledged work by destination, for the summary.
   const done = { created: [], added: [], merged: [] };
@@ -104,6 +105,8 @@ export async function executeOrganization(snapshot, plan, { readSnapshot, call, 
     if (JSON.stringify(observed) !== JSON.stringify(relevant(expected))) {
       return finish("stopped", "Snapshot mismatch: relevant browser state changed; no further mutations attempted.");
     }
+    groupsMerged += emptiedGroups;
+    emptiedGroups = 0;
     if (index === work.length) return finish("completed");
 
     const { method, params, fromGroupId } = work[index];
@@ -154,7 +157,7 @@ export async function executeOrganization(snapshot, plan, { readSnapshot, call, 
       record(done.merged);
       if (!expected.tabs.some((tab) => tab.groupId === fromGroupId)) {
         expected.groups = expected.groups.filter((entry) => entry.groupId !== fromGroupId);
-        groupsMerged++;
+        emptiedGroups++;
       }
     }
   }

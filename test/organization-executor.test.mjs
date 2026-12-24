@@ -289,3 +289,23 @@ test("a run that changes nothing says so and why", async () => {
   assert.equal((await executeOrganization(g.snapshot, g.plan, g.io)).summary,
     "Nothing changed. There were no loose tabs to sort: every tab is pinned or already in a group.");
 });
+
+test("an unnamed destination group is labelled in the summary", async () => {
+  const f = fixture();
+  for (const target of [f.snapshot, f.state]) target.groups[0].title = null;
+  const result = await executeOrganization(f.snapshot, f.plan, f.io);
+  assert.equal(result.status, "completed");
+  assert.match(result.summary, /existing groups: Unnamed group \(1\)\./);
+});
+
+test("a source group that survives its merge is not counted as merged", async () => {
+  const f = duplicateGroups(); const read = f.io.readSnapshot;
+  f.plan = nothingToAssign;
+  f.io.readSnapshot = async () => {
+    if (f.writes.length === 1) f.state.groups.push(structuredClone(f.snapshot.groups[0]));
+    return read();
+  };
+  const result = await executeOrganization(f.snapshot, f.plan, { ...f.io, merges: [{ groupId: 21, fromGroupIds: [20] }] });
+  assert.equal(result.status, "stopped");
+  assert.equal(result.groupsMerged, 0);
+});
