@@ -6,15 +6,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  # Required checks on macOS and Linux. Runs the exact same commands on both —
-  # no OS-specific branching — so this is a real cross-platform proof, not
-  # merely a Linux-flavored label on a macOS-only job.
+  # Linux only: GitHub's macOS runners often never started, which failed the
+  # run without testing anything. Run these commands on a Mac before a release.
   unit-tests:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -102,7 +102,7 @@ The default output is `dist/release/` (ignored by git): Chrome and Firefox exten
 
 ## CI
 
-`.github/workflows/ci.yml` runs the version check, unit tests, `npm audit --omit=dev`, and the lifecycle check on macOS and Linux. A Linux browser-smoke job installs Chromium, Firefox, and geckodriver and runs all four smoke scripts, including toolbar organization. Both a failed assertion and a blocked browser runtime fail that job.
+`.github/workflows/ci.yml` runs the version check, unit tests, `npm audit --omit=dev`, and the lifecycle check on Linux only; run them on a Mac by hand before a release. A browser-smoke job installs Chromium, Firefox, and geckodriver and runs all four smoke scripts, including toolbar organization. Both a failed assertion and a blocked browser runtime fail that job.
 
 ## Alternative grouping experiment
 
