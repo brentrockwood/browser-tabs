@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const source = await readFile(new URL("../extension/popup.js", import.meta.url), "utf8");
 const html = await readFile(new URL("../extension/popup.html", import.meta.url), "utf8");
-const accepted = { result: { jobId: "job-1", status: "completed", model: "test-model", summary: "Done", groupsCreated: 2, tabsAssigned: 5, tabsLeftUngrouped: 1 } };
+const accepted = { result: { jobId: "job-1", status: "completed", model: "test-model", summary: "Created 2 groups: Dev (3), AI (2).", groupsCreated: 2, tabsAssigned: 5, tabsLeftUngrouped: 1 } };
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 
 async function popup(respond = () => ({ pending: false }), namespace = "browser", getCurrent = async () => ({ id: 42 }), confirm = () => false) {
@@ -36,7 +36,7 @@ async function popup(respond = () => ({ pending: false }), namespace = "browser"
 test("popup describes organization only, preserves tabs, and has no session links", () => {
   assert.match(html, /<label for="prompt">Organization preferences/);
   assert.match(html, /<textarea[^>]*required[^>]*>Organize the tabs in this window<\/textarea>/);
-  assert.match(html, /Pinned tabs and existing groups are preserved/);
+  assert.match(html, /Pinned tabs stay put, and tabs already in a group stay in it\..*groups with the same name are merged/);
   assert.match(html, /model labels tabs without tools/);
   assert.match(html, /role="status" aria-live="polite"/);
   assert.match(html, /src="popup.js" defer/);
@@ -51,7 +51,7 @@ for (const namespace of ["browser", "chrome"]) {
     ui.elements.prompt.value = "  Group my research  ";
     await ui.submit();
     assert.deepEqual(ui.messages[1], { method: "agent.submit", windowId: 42, prompt: "Group my research", requestId: "uuid-1" });
-    assert.match(ui.elements.status.textContent, /completed.*Groups created: 2.*Tabs assigned: 5.*left ungrouped: 1/);
+    assert.match(ui.elements.status.textContent, /^Created 2 groups: Dev \(3\), AI \(2\)\. Model: test-model\.$/);
     await ui.submit();
     assert.equal(ui.messages[2].requestId, "uuid-2");
     assert.equal(ui.windowReads(), 1);
@@ -88,11 +88,11 @@ for (const stage of ["capturing", "planning", "executing"]) {
     response = accepted;
     await ui.refresh();
     assert.equal(ui.elements.submit.disabled, false);
-    assert.match(ui.elements.status.textContent, /completed/);
+    assert.match(ui.elements.status.textContent, /^Created 2 groups/);
   });
 }
 
-for (const stage of ["completed", "stopped", "failed"]) {
+for (const stage of ["stopped", "failed"]) {
   test(`${stage} shows counts, leftovers and service detail as text`, async () => {
     const ui = await popup(() => ({ result: { ...accepted.result, status: stage,
       error: { code: "changed", detail: "<script>window changed</script>" }, tabsLeftUngrouped: null } }));
@@ -101,6 +101,18 @@ for (const stage of ["completed", "stopped", "failed"]) {
     assert.equal(ui.elements.submit.disabled, false);
   });
 }
+
+test("a completed job that changed nothing says so instead of reporting completion", async () => {
+  const summary = "Nothing changed. There were no loose tabs to sort: every tab is pinned or already in a group.";
+  const ui = await popup(() => ({ result: { ...accepted.result, summary, groupsCreated: 0, tabsAssigned: 0, tabsLeftUngrouped: 0 } }));
+  assert.equal(ui.elements.status.textContent, `${summary} Model: test-model.`);
+});
+
+test("a completed job without a summary falls back to counts", async () => {
+  const { summary, ...result } = accepted.result;
+  const ui = await popup(() => ({ result }));
+  assert.match(ui.elements.status.textContent, /^Organization completed\..*Groups created: 2.*Tabs assigned: 5.*left ungrouped: 1/);
+});
 
 test("unknown job shows lost-status detail and saved warning, blocks submission", async () => {
   const ui = await popup(() => ({ blocked: true, result: { jobId: "job-1", status: "planning", warning: "fallback" },

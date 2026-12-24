@@ -172,6 +172,20 @@ test("existing groups with a category's name receive its tabs", async () => {
   assert.deepEqual(result.plan.newGroups, []);
 });
 
+test("same-name groups merge into the largest, which also receives loose tabs", async () => {
+  const planner = createCategoryPlanner({ openModel: fakeModel({}).openModel });
+  const member = (tabId, groupId) => tab(tabId, `t${tabId}`, `https://old.example/${tabId}`, { groupId });
+  const group = (groupId, title) => ({ groupId, windowId: 1, title, color: "blue" });
+  const result = await planner({ snapshot: snapshotOf(
+    [tab(1, "Repo", "https://github.com/a/b"), tab(2, "Inbox", "https://mail.google.com/"), member(3, 10), member(4, 11), member(5, 11),
+      member(6, 12), member(7, 13), member(8, 14), member(9, 15)],
+    [group(10, "Dev"), group(11, "dev "), group(12, "Developer Tools"), group(13, ""), group(14, ""), group(15, "Dev")]) });
+  assert.deepEqual(result.merges, [{ groupId: 11, fromGroupIds: [10, 15] }]);
+  assert.deepEqual(result.plan.existingGroups, [{ groupId: 11, tabIds: [1] }]);
+  assert.deepEqual(result.plan.newGroups, []);
+  assert.equal(result.leftoverNote, "1 left loose by a site rule");
+});
+
 test("search pages are classified by their query, including Google's rate-limit page", () => {
   assert.equal(searchQuery("https://www.google.com/search?q=esp32+rotary+encoder&oq=x"), "esp32 rotary encoder");
   const sorry = `https://www.google.com/sorry/index?continue=${encodeURIComponent("https://www.google.com/search?q=gridfinity+baseplate")}&q=EgQ`;

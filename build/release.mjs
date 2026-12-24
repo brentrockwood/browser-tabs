@@ -85,6 +85,7 @@ const SOURCE_FILES = [
   "service/server.mjs",
   "service/pi-model.mjs",
   "service/organization-plan.mjs",
+  "service/organization-merge.mjs",
   "service/organization-planner.mjs",
   "service/organization-executor.mjs",
   "service/organization-jobs.mjs",

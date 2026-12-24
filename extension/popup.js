@@ -40,7 +40,9 @@ function render(response, isStatus) {
       throw new Error("Invalid job response.");
     }
     blocked = ["capturing", "planning", "executing"].includes(result.status) || response.blocked === true;
-    statusEl.textContent = `Organization ${result.status}.`;
+    // A completed job's summary already says what changed, or that nothing did.
+    const summarized = result.status === "completed" && typeof result.summary === "string" && result.summary !== "";
+    statusEl.textContent = summarized ? result.summary : `Organization ${result.status}.`;
     if (result.model !== undefined) {
       if (typeof result.model !== "string") throw new Error("Invalid model.");
       statusEl.textContent += ` Model: ${result.model}.`;
@@ -49,14 +51,15 @@ function render(response, isStatus) {
     else {
       if (result.summary !== undefined) {
         if (typeof result.summary !== "string") throw new Error("Invalid summary.");
-        statusEl.textContent += ` ${result.summary}`;
+        if (!summarized) statusEl.textContent += ` ${result.summary}`;
       }
       const count = (value) => {
         if (value === undefined || value === null) return "unknown";
         if (!Number.isSafeInteger(value) || value < 0) throw new Error("Invalid count.");
         return value;
       };
-      statusEl.textContent += ` Groups created: ${count(result.groupsCreated)}. Tabs assigned: ${count(result.tabsAssigned)}. Eligible tabs left ungrouped: ${count(result.tabsLeftUngrouped)}.`;
+      const counts = ` Groups created: ${count(result.groupsCreated)}. Tabs assigned: ${count(result.tabsAssigned)}. Eligible tabs left ungrouped: ${count(result.tabsLeftUngrouped)}.`;
+      if (!summarized) statusEl.textContent += counts;
       if (result.error !== undefined) {
         const detail = typeof result.error === "string" ? result.error : result.error?.detail ?? result.error?.code;
         if (typeof detail !== "string") throw new Error("Invalid job error.");

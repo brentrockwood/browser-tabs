@@ -1,4 +1,5 @@
-import { TAB_GROUP_ID_NONE, isValidHandle } from "../extension/protocol.js";
+import { MAX_TAB_IDS, TAB_GROUP_ID_NONE, isValidHandle } from "../extension/protocol.js";
+import { findSameNameGroups } from "./organization-merge.mjs";
 import { validateOrganizationPlan } from "./organization-plan.mjs";
 
 function relevant(snapshot) {
@@ -12,13 +13,21 @@ function relevant(snapshot) {
   };
 }
 
-export async function executeOrganization(snapshot, plan, { readSnapshot, call }) {
+const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+const listed = (entries) => entries.map(({ title, tabs }) => `${title.trim()} (${tabs})`).join(", ");
+
+// `merges` lists same-name groups to combine: {groupId, fromGroupIds}.
+// `leftoverNote` says why the plan leaves tabs ungrouped.
+export async function executeOrganization(snapshot, plan, { readSnapshot, call, merges = [], leftoverNote = "" }) {
   const checked = validateOrganizationPlan(snapshot, plan);
   const initial = relevant(snapshot);
   let expected = structuredClone(initial);
   let observed = initial;
   let groupsCreated = 0;
+  let groupsMerged = 0;
   let tabsAssigned = 0;
+  // Acknowledged work by destination, for the summary.
+  const done = { created: [], added: [], merged: [] };
   const operations = [];
   const eligible = new Set(initial.tabs.filter((tab) => !tab.pinned && tab.groupId === TAB_GROUP_ID_NONE).map((tab) => tab.tabId));
 
@@ -27,14 +36,29 @@ export async function executeOrganization(snapshot, plan, { readSnapshot, call }
     const tabsLeftUngrouped = sameScope
       ? observed.tabs.filter((tab) => eligible.has(tab.tabId) && tab.groupId === TAB_GROUP_ID_NONE).length
       : null;
-    const leftovers = tabsLeftUngrouped === null ? "unknown" : String(tabsLeftUngrouped);
     return {
       status,
-      summary: `${status === "completed" ? "Completed" : "Stopped"}: ${groupsCreated} groups created and ${tabsAssigned} tabs assigned by acknowledged operations; ${leftovers} eligible tabs left ungrouped in the last observation.${error ? ` ${error}` : ""}`,
-      groupsCreated, tabsAssigned, tabsLeftUngrouped, operations,
+      summary: summarize(status, tabsLeftUngrouped, error),
+      groupsCreated, groupsMerged, tabsAssigned, tabsLeftUngrouped, operations,
       ...(error ? { error } : {}),
       ...(observed ? { observed } : {}),
     };
+  }
+
+  function summarize(status, tabsLeftUngrouped, error) {
+    const completed = status === "completed";
+    const parts = [];
+    if (done.created.length) parts.push(`Created ${plural(done.created.length, "group")}: ${listed(done.created)}.`);
+    if (done.added.length) parts.push(`Added loose tabs to existing groups: ${listed(done.added)}.`);
+    if (done.merged.length) parts.push(`Merged same-name groups, tabs moved: ${listed(done.merged)}.`);
+    if (!parts.length) parts.push(completed ? "Nothing changed." : "No changes were confirmed.");
+    if (tabsLeftUngrouped === null) parts.push("Loose tabs remaining: unknown.");
+    else if (completed && eligible.size === 0) parts.push("There were no loose tabs to sort: every tab is pinned or already in a group.");
+    else if (tabsLeftUngrouped > 0) {
+      parts.push(`${plural(tabsLeftUngrouped, "loose tab")} left ungrouped${completed && leftoverNote ? `: ${leftoverNote}` : ""}.`);
+    }
+    if (error) parts.push(error);
+    return `${completed ? "" : "Stopped early. "}${parts.join(" ")}`;
   }
 
   async function read() {
@@ -52,10 +76,24 @@ export async function executeOrganization(snapshot, plan, { readSnapshot, call }
   }
 
   if (!checked.valid) return finish("stopped", `Invalid plan: ${checked.reason}`);
+  // Only the merges the snapshot itself implies are accepted.
+  const allowedMerges = findSameNameGroups(snapshot).map((merge) => JSON.stringify(merge));
+  if (new Set(merges.map((merge) => JSON.stringify(merge))).size !== merges.length ||
+      !merges.every((merge) => allowedMerges.includes(JSON.stringify(merge)))) {
+    return finish("stopped", "Invalid plan: merges must combine same-name groups in the window");
+  }
   // Copy before the first await so caller-owned objects cannot change the validated work.
   const work = [
     ...plan.newGroups.map((group) => ({ method: "browser.create_tab_group", params: structuredClone(group) })),
     ...plan.existingGroups.map((group) => ({ method: "browser.move_tabs", params: structuredClone(group) })),
+    // Loose tabs first, then merges. Moving a group's last tab removes the group.
+    ...merges.flatMap(({ groupId, fromGroupIds }) => fromGroupIds.flatMap((fromGroupId) => {
+      const tabIds = initial.tabs.filter((tab) => tab.groupId === fromGroupId).map((tab) => tab.tabId);
+      return Array.from({ length: Math.ceil(tabIds.length / MAX_TAB_IDS) }, (_, part) => ({
+        method: "browser.move_tabs", params: { groupId, tabIds: tabIds.slice(part * MAX_TAB_IDS, (part + 1) * MAX_TAB_IDS) },
+        fromGroupId,
+      }));
+    })),
   ];
   for (let index = 0; index <= work.length; index++) {
     try {
@@ -68,7 +106,7 @@ export async function executeOrganization(snapshot, plan, { readSnapshot, call }
     }
     if (index === work.length) return finish("completed");
 
-    const { method, params } = work[index];
+    const { method, params, fromGroupId } = work[index];
     params.browserSessionId = initial.browserSessionId;
     const operation = { method, params: structuredClone(params) };
     operations.push(operation);
@@ -104,6 +142,20 @@ export async function executeOrganization(snapshot, plan, { readSnapshot, call }
     for (const tab of expected.tabs) {
       if (params.tabIds.includes(tab.tabId)) tab.groupId = destination;
     }
-    tabsAssigned += params.tabIds.length;
+    const record = (entries) => {
+      const entry = entries.find((existing) => existing.groupId === destination);
+      if (entry) entry.tabs += params.tabIds.length;
+      else entries.push({ groupId: destination, title: metadata.title, tabs: params.tabIds.length });
+    };
+    if (fromGroupId === undefined) {
+      tabsAssigned += params.tabIds.length;
+      record(creating ? done.created : done.added);
+    } else {
+      record(done.merged);
+      if (!expected.tabs.some((tab) => tab.groupId === fromGroupId)) {
+        expected.groups = expected.groups.filter((entry) => entry.groupId !== fromGroupId);
+        groupsMerged++;
+      }
+    }
   }
 }
